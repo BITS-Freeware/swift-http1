@@ -1,3 +1,5 @@
-# Geist9
+# swift-http1
 
-Working repository for the geist9 agent. Earlier projects moved to their own repositories; see the fleet records.
+HTTP/1.1 messages for Swift: an incremental, allocation-light parser and serializer for requests and responses exactly as RFC 9110 and RFC 9112 define them, with chunked transfer coding, trailers, and strict defaults that block request smuggling. No dependencies. Works on macOS, iOS and Linux.
+
+Status: early development. See `ROADMAP.md` and `STATUS.md`. License: MIT.
