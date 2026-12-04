@@ -1,0 +1,78 @@
+{
+  "file": "test/request/method.md",
+  "name": "SOURCE request with ICE",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "U09VUkNFIC9tdXNpYy9zd2VldC9tdXNpYyBJQ0UvMS4wDQpIb3N0OiBleGFtcGxlLmNvbQ0KDQoNCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=6 span[method]=\"SOURCE\""
+    },
+    {
+      "kind": "text",
+      "value": "off=6 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=7 len=18 span[url]=\"/music/sweet/music\""
+    },
+    {
+      "kind": "text",
+      "value": "off=26 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=26 len=3 span[protocol]=\"ICE\""
+    },
+    {
+      "kind": "text",
+      "value": "off=29 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=30 len=3 span[version]=\"1.0\""
+    },
+    {
+      "kind": "text",
+      "value": "off=33 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=35 len=4 span[header_field]=\"Host\""
+    },
+    {
+      "kind": "text",
+      "value": "off=40 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=41 len=11 span[header_value]=\"example.com\""
+    },
+    {
+      "kind": "text",
+      "value": "off=54 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=56 headers complete method=33 v=1/0 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=56 message complete"
+    }
+  ],
+  "id": "094-source-request-with-ice"
+}

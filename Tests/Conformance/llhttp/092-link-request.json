@@ -1,0 +1,94 @@
+{
+  "file": "test/request/method.md",
+  "name": "LINK request",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "VU5MSU5LIC9pbWFnZXMvbXlfZG9nLmpwZyBIVFRQLzEuMQ0KSG9zdDogZXhhbXBsZS5jb20NCkxpbms6IDxodHRwOi8vZXhhbXBsZS5jb20vcHJvZmlsZXMvc2FsbHk+OyByZWw9InRhZyINCg0KDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=6 span[method]=\"UNLINK\""
+    },
+    {
+      "kind": "text",
+      "value": "off=6 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=7 len=18 span[url]=\"/images/my_dog.jpg\""
+    },
+    {
+      "kind": "text",
+      "value": "off=26 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=26 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=30 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=31 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=34 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=36 len=4 span[header_field]=\"Host\""
+    },
+    {
+      "kind": "text",
+      "value": "off=41 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=42 len=11 span[header_value]=\"example.com\""
+    },
+    {
+      "kind": "text",
+      "value": "off=55 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=55 len=4 span[header_field]=\"Link\""
+    },
+    {
+      "kind": "text",
+      "value": "off=60 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=61 len=46 span[header_value]=\"<http://example.com/profiles/sally>; rel=\"tag\"\""
+    },
+    {
+      "kind": "text",
+      "value": "off=109 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=111 headers complete method=32 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=111 message complete"
+    }
+  ],
+  "id": "092-link-request"
+}

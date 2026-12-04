@@ -1,0 +1,174 @@
+{
+  "file": "test/response/connection.md",
+  "name": "HTTP 103 first, then 200",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC8xLjEgMTAzIEVhcmx5IEhpbnRzDQpMaW5rOiA8L3N0eWxlcy5jc3M+OyByZWw9cHJlbG9hZDsgYXM9c3R5bGUNCg0KSFRUUC8xLjEgMjAwIE9LDQpEYXRlOiBXZWQsIDEzIFNlcCAyMDIzIDExOjA5OjQxIEdNVA0KQ29ubmVjdGlvbjoga2VlcC1hbGl2ZQ0KS2VlcC1BbGl2ZTogdGltZW91dD01DQpDb250ZW50LUxlbmd0aDogMTcNCg0KcmVzcG9uc2UgY29udGVudA0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=11 span[status]=\"Early Hints\""
+    },
+    {
+      "kind": "text",
+      "value": "off=26 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=26 len=4 span[header_field]=\"Link\""
+    },
+    {
+      "kind": "text",
+      "value": "off=31 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=32 len=36 span[header_value]=\"</styles.css>; rel=preload; as=style\""
+    },
+    {
+      "kind": "text",
+      "value": "off=70 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=72 headers complete status=103 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=72 message complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=72 reset"
+    },
+    {
+      "kind": "text",
+      "value": "off=72 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=72 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=76 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=77 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=80 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=85 len=2 span[status]=\"OK\""
+    },
+    {
+      "kind": "text",
+      "value": "off=89 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=89 len=4 span[header_field]=\"Date\""
+    },
+    {
+      "kind": "text",
+      "value": "off=94 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=95 len=29 span[header_value]=\"Wed, 13 Sep 2023 11:09:41 GMT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=126 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=126 len=10 span[header_field]=\"Connection\""
+    },
+    {
+      "kind": "text",
+      "value": "off=137 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=138 len=10 span[header_value]=\"keep-alive\""
+    },
+    {
+      "kind": "text",
+      "value": "off=150 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=150 len=10 span[header_field]=\"Keep-Alive\""
+    },
+    {
+      "kind": "text",
+      "value": "off=161 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=162 len=9 span[header_value]=\"timeout=5\""
+    },
+    {
+      "kind": "text",
+      "value": "off=173 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=173 len=14 span[header_field]=\"Content-Length\""
+    },
+    {
+      "kind": "text",
+      "value": "off=188 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=189 len=2 span[header_value]=\"17\""
+    },
+    {
+      "kind": "text",
+      "value": "off=193 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=195 headers complete status=200 v=1/1 flags=21 content_length=17"
+    },
+    {
+      "kind": "text",
+      "value": "off=195 len=16 span[body]=\"response content\""
+    }
+  ],
+  "id": "196-http-103-first-then-200"
+}

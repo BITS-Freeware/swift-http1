@@ -1,0 +1,110 @@
+{
+  "file": "test/request/method.md",
+  "name": "LINK request",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "TElOSyAvaW1hZ2VzL215X2RvZy5qcGcgSFRUUC8xLjENCkhvc3Q6IGV4YW1wbGUuY29tDQpMaW5rOiA8aHR0cDovL2V4YW1wbGUuY29tL3Byb2ZpbGVzL2pvZT47IHJlbD0idGFnIg0KTGluazogPGh0dHA6Ly9leGFtcGxlLmNvbS9wcm9maWxlcy9zYWxseT47IHJlbD0idGFnIg0KDQoNCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[method]=\"LINK\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=18 span[url]=\"/images/my_dog.jpg\""
+    },
+    {
+      "kind": "text",
+      "value": "off=24 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=24 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=28 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=29 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=32 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=34 len=4 span[header_field]=\"Host\""
+    },
+    {
+      "kind": "text",
+      "value": "off=39 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=40 len=11 span[header_value]=\"example.com\""
+    },
+    {
+      "kind": "text",
+      "value": "off=53 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=53 len=4 span[header_field]=\"Link\""
+    },
+    {
+      "kind": "text",
+      "value": "off=58 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=59 len=44 span[header_value]=\"<http://example.com/profiles/joe>; rel=\"tag\"\""
+    },
+    {
+      "kind": "text",
+      "value": "off=105 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=105 len=4 span[header_field]=\"Link\""
+    },
+    {
+      "kind": "text",
+      "value": "off=110 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=111 len=46 span[header_value]=\"<http://example.com/profiles/sally>; rel=\"tag\"\""
+    },
+    {
+      "kind": "text",
+      "value": "off=159 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=161 headers complete method=31 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=161 message complete"
+    }
+  ],
+  "id": "091-link-request"
+}

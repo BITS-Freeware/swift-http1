@@ -1,0 +1,142 @@
+{
+  "file": "test/request/transfer-encoding.md",
+  "name": "Trailing headers",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "UE9TVCAvY2h1bmtlZF93X3RyYWlsaW5nX2hlYWRlcnMgSFRUUC8xLjENClRyYW5zZmVyLUVuY29kaW5nOiBjaHVua2VkDQoNCjUNCmhlbGxvDQo2DQogd29ybGQNCjANClZhcnk6ICoNCkNvbnRlbnQtVHlwZTogdGV4dC9wbGFpbg0KDQoNCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[method]=\"POST\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=27 span[url]=\"/chunked_w_trailing_headers\""
+    },
+    {
+      "kind": "text",
+      "value": "off=33 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=33 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=37 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=38 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=41 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=43 len=17 span[header_field]=\"Transfer-Encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=61 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=62 len=7 span[header_value]=\"chunked\""
+    },
+    {
+      "kind": "text",
+      "value": "off=71 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=73 headers complete method=3 v=1/1 flags=208 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=76 chunk header len=5"
+    },
+    {
+      "kind": "text",
+      "value": "off=76 len=5 span[body]=\"hello\""
+    },
+    {
+      "kind": "text",
+      "value": "off=83 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=86 chunk header len=6"
+    },
+    {
+      "kind": "text",
+      "value": "off=86 len=6 span[body]=\" world\""
+    },
+    {
+      "kind": "text",
+      "value": "off=94 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=97 chunk header len=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=97 len=4 span[header_field]=\"Vary\""
+    },
+    {
+      "kind": "text",
+      "value": "off=102 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=103 len=1 span[header_value]=\"*\""
+    },
+    {
+      "kind": "text",
+      "value": "off=106 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=106 len=12 span[header_field]=\"Content-Type\""
+    },
+    {
+      "kind": "text",
+      "value": "off=119 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=120 len=10 span[header_value]=\"text/plain\""
+    },
+    {
+      "kind": "text",
+      "value": "off=132 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=134 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=134 message complete"
+    }
+  ],
+  "id": "140-trailing-headers"
+}

@@ -1,0 +1,98 @@
+{
+  "file": "test/request/connection.md",
+  "name": "Multiple tokens with folding and LWS",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "R0VUIC9kZW1vIEhUVFAvMS4xDQpDb25uZWN0aW9uOiBrZWVwLWFsaXZlLCB1cGdyYWRlDQpVcGdyYWRlOiBXZWJTb2NrZXQNCg0KSG90IGRpZ2dpdHkgZG9nZw0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=5 span[url]=\"/demo\""
+    },
+    {
+      "kind": "text",
+      "value": "off=10 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=10 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=14 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=15 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=18 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=20 len=10 span[header_field]=\"Connection\""
+    },
+    {
+      "kind": "text",
+      "value": "off=31 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=32 len=19 span[header_value]=\"keep-alive, upgrade\""
+    },
+    {
+      "kind": "text",
+      "value": "off=53 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=53 len=7 span[header_field]=\"Upgrade\""
+    },
+    {
+      "kind": "text",
+      "value": "off=61 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=62 len=9 span[header_value]=\"WebSocket\""
+    },
+    {
+      "kind": "text",
+      "value": "off=73 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=75 headers complete method=1 v=1/1 flags=15 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=75 message complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=75 error code=22 reason=\"Pause on CONNECT/Upgrade\""
+    }
+  ],
+  "id": "018-multiple-tokens-with-folding-and-lws"
+}

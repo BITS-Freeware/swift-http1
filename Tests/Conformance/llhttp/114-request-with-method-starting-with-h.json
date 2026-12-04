@@ -1,0 +1,62 @@
+{
+  "file": "test/request/sample.md",
+  "name": "Request with method starting with `H`",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": true,
+  "pause": null,
+  "skipBody": false,
+  "input": "SEVBRCAvdXJsIEhUVFAvMS4xDQoNCg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[method]=\"HEAD\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=4 span[url]=\"/url\""
+    },
+    {
+      "kind": "text",
+      "value": "off=10 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=10 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=14 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=15 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=18 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=22 headers complete method=2 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=22 message complete"
+    }
+  ],
+  "id": "114-request-with-method-starting-with-h"
+}

@@ -1,0 +1,78 @@
+{
+  "file": "test/request/method.md",
+  "name": "ANNOUNCE request with RTSP",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "QU5OT1VOQ0UgL211c2ljL3N3ZWV0L211c2ljIFJUU1AvMS4wDQpIb3N0OiBleGFtcGxlLmNvbQ0KDQoNCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=8 span[method]=\"ANNOUNCE\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=9 len=18 span[url]=\"/music/sweet/music\""
+    },
+    {
+      "kind": "text",
+      "value": "off=28 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=28 len=4 span[protocol]=\"RTSP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=32 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=33 len=3 span[version]=\"1.0\""
+    },
+    {
+      "kind": "text",
+      "value": "off=36 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=38 len=4 span[header_field]=\"Host\""
+    },
+    {
+      "kind": "text",
+      "value": "off=43 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=44 len=11 span[header_value]=\"example.com\""
+    },
+    {
+      "kind": "text",
+      "value": "off=57 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=59 headers complete method=36 v=1/0 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=59 message complete"
+    }
+  ],
+  "id": "096-announce-request-with-rtsp"
+}

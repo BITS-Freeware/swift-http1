@@ -1,0 +1,70 @@
+{
+  "file": "test/response/connection.md",
+  "name": "HTTP/1.0 with keep-alive and EOF-terminated 200 status",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC8xLjAgMjAwIE9LDQpDb25uZWN0aW9uOiBrZWVwLWFsaXZlDQoNCkhUVFAvMS4wIDIwMCBPSw0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=3 span[version]=\"1.0\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=2 span[status]=\"OK\""
+    },
+    {
+      "kind": "text",
+      "value": "off=17 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=17 len=10 span[header_field]=\"Connection\""
+    },
+    {
+      "kind": "text",
+      "value": "off=28 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=29 len=10 span[header_value]=\"keep-alive\""
+    },
+    {
+      "kind": "text",
+      "value": "off=41 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=43 headers complete status=200 v=1/0 flags=1 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=43 len=15 span[body]=\"HTTP/1.0 200 OK\""
+    }
+  ],
+  "id": "179-http-1-0-with-keep-alive-and-eof-terminated-200-status"
+}

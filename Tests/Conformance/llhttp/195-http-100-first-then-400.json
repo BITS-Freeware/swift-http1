@@ -1,0 +1,162 @@
+{
+  "file": "test/response/connection.md",
+  "name": "HTTP 100 first, then 400",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC8xLjEgMTAwIENvbnRpbnVlDQoNCg0KSFRUUC8xLjEgNDA0IE5vdCBGb3VuZA0KQ29udGVudC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PXV0Zi04DQpDb250ZW50LUxlbmd0aDogMTQNCkRhdGU6IEZyaSwgMTUgU2VwIDIwMjMgMTk6NDc6MjMgR01UDQpTZXJ2ZXI6IFB5dGhvbi8zLjEwIGFpb2h0dHAvNC4wLjBhMi5kZXYwDQoNCjQwNDogTm90IEZvdW5kDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=8 span[status]=\"Continue\""
+    },
+    {
+      "kind": "text",
+      "value": "off=23 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=25 headers complete status=100 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=25 message complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=27 reset"
+    },
+    {
+      "kind": "text",
+      "value": "off=27 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=27 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=31 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=32 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=35 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=40 len=9 span[status]=\"Not Found\""
+    },
+    {
+      "kind": "text",
+      "value": "off=51 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=51 len=12 span[header_field]=\"Content-Type\""
+    },
+    {
+      "kind": "text",
+      "value": "off=64 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=65 len=25 span[header_value]=\"text/plain; charset=utf-8\""
+    },
+    {
+      "kind": "text",
+      "value": "off=92 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=92 len=14 span[header_field]=\"Content-Length\""
+    },
+    {
+      "kind": "text",
+      "value": "off=107 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=108 len=2 span[header_value]=\"14\""
+    },
+    {
+      "kind": "text",
+      "value": "off=112 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=112 len=4 span[header_field]=\"Date\""
+    },
+    {
+      "kind": "text",
+      "value": "off=117 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=118 len=29 span[header_value]=\"Fri, 15 Sep 2023 19:47:23 GMT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=149 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=149 len=6 span[header_field]=\"Server\""
+    },
+    {
+      "kind": "text",
+      "value": "off=156 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=157 len=32 span[header_value]=\"Python/3.10 aiohttp/4.0.0a2.dev0\""
+    },
+    {
+      "kind": "text",
+      "value": "off=191 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=193 headers complete status=404 v=1/1 flags=20 content_length=14"
+    },
+    {
+      "kind": "text",
+      "value": "off=193 len=14 span[body]=\"404: Not Found\""
+    },
+    {
+      "kind": "text",
+      "value": "off=207 message complete"
+    }
+  ],
+  "id": "195-http-100-first-then-400"
+}

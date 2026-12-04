@@ -1,0 +1,84 @@
+{
+  "file": "test/request/lenient-header-value-relaxed.md",
+  "name": "CR without LF in header value should be rejected even with relaxed flag",
+  "kind": "request",
+  "finish": false,
+  "lenient": [
+    "lenientHeaderValueRelaxed"
+  ],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "UE9TVCAvIEhUVFAvMS4xDQpIb3N0OiBsb2NhbGhvc3Q6NTAwMA0KeDoNVHJhbnNmZXItRW5jb2Rpbmc6IGNodW5rZWQNCg0KMQ0KQQ0KMA0KDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[method]=\"POST\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=1 span[url]=\"/\""
+    },
+    {
+      "kind": "text",
+      "value": "off=7 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=7 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=11 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=12 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=15 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=17 len=4 span[header_field]=\"Host\""
+    },
+    {
+      "kind": "text",
+      "value": "off=22 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=23 len=14 span[header_value]=\"localhost:5000\""
+    },
+    {
+      "kind": "text",
+      "value": "off=39 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=39 len=1 span[header_field]=\"x\""
+    },
+    {
+      "kind": "text",
+      "value": "off=41 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=42 error code=2 reason=\"Expected LF after CR\""
+    }
+  ],
+  "id": "076-cr-without-lf-in-header-value-should-be-rejected-even-with-r"
+}

@@ -1,0 +1,164 @@
+{
+  "file": "test/request/sample.md",
+  "name": "Line folding in header value with CRLF",
+  "kind": "request",
+  "finish": false,
+  "lenient": [
+    "lenientHeaders"
+  ],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "R0VUIC8gSFRUUC8xLjENCkxpbmUxOiAgIGFiYw0KCWRlZg0KIGdoaQ0KCQlqa2wNCiAgbW5vIA0KCSAJcXJzDQpMaW5lMjogCSBsaW5lMgkNCkxpbmUzOg0KIGxpbmUzDQpMaW5lNDogDQogDQpDb25uZWN0aW9uOg0KIGNsb3NlDQoNCg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=1 span[url]=\"/\""
+    },
+    {
+      "kind": "text",
+      "value": "off=6 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=6 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=10 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=11 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=14 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=16 len=5 span[header_field]=\"Line1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=22 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=25 len=3 span[header_value]=\"abc\""
+    },
+    {
+      "kind": "text",
+      "value": "off=30 len=4 span[header_value]=\"\tdef\""
+    },
+    {
+      "kind": "text",
+      "value": "off=36 len=4 span[header_value]=\" ghi\""
+    },
+    {
+      "kind": "text",
+      "value": "off=42 len=5 span[header_value]=\"\t\tjkl\""
+    },
+    {
+      "kind": "text",
+      "value": "off=49 len=6 span[header_value]=\"  mno \""
+    },
+    {
+      "kind": "text",
+      "value": "off=57 len=6 span[header_value]=\"\t \tqrs\""
+    },
+    {
+      "kind": "text",
+      "value": "off=65 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=65 len=5 span[header_field]=\"Line2\""
+    },
+    {
+      "kind": "text",
+      "value": "off=71 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=74 len=6 span[header_value]=\"line2\t\""
+    },
+    {
+      "kind": "text",
+      "value": "off=82 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=82 len=5 span[header_field]=\"Line3\""
+    },
+    {
+      "kind": "text",
+      "value": "off=88 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=91 len=5 span[header_value]=\"line3\""
+    },
+    {
+      "kind": "text",
+      "value": "off=98 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=98 len=5 span[header_field]=\"Line4\""
+    },
+    {
+      "kind": "text",
+      "value": "off=104 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=110 len=0 span[header_value]=\"\""
+    },
+    {
+      "kind": "text",
+      "value": "off=110 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=110 len=10 span[header_field]=\"Connection\""
+    },
+    {
+      "kind": "text",
+      "value": "off=121 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=124 len=5 span[header_value]=\"close\""
+    },
+    {
+      "kind": "text",
+      "value": "off=131 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=133 headers complete method=1 v=1/1 flags=2 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=133 message complete"
+    }
+  ],
+  "id": "125-line-folding-in-header-value-with-crlf"
+}

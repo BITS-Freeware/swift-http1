@@ -1,0 +1,144 @@
+{
+  "file": "test/request/lenient-headers.md",
+  "name": "Second request header value (lenient)",
+  "kind": "request",
+  "finish": false,
+  "lenient": [
+    "lenientHeaders"
+  ],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "R0VUIC91cmwgSFRUUC8xLjENCkhlYWRlcjE6IE9rYXkNCg0KDQpHRVQgL3VybCBIVFRQLzEuMQ0KSGVhZGVyMTogDA0KDQoNCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=4 span[url]=\"/url\""
+    },
+    {
+      "kind": "text",
+      "value": "off=9 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=9 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=13 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=14 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=17 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=19 len=7 span[header_field]=\"Header1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=27 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=28 len=4 span[header_value]=\"Okay\""
+    },
+    {
+      "kind": "text",
+      "value": "off=34 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=36 headers complete method=1 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=36 message complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=38 reset"
+    },
+    {
+      "kind": "text",
+      "value": "off=38 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=38 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=41 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=42 len=4 span[url]=\"/url\""
+    },
+    {
+      "kind": "text",
+      "value": "off=47 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=47 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=51 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=52 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=55 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=57 len=7 span[header_field]=\"Header1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=65 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=66 len=1 span[header_value]=\"\f\""
+    },
+    {
+      "kind": "text",
+      "value": "off=69 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=71 headers complete method=1 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=71 message complete"
+    }
+  ],
+  "id": "079-second-request-header-value-lenient"
+}

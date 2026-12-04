@@ -1,0 +1,112 @@
+{
+  "file": "test/request/transfer-encoding.md",
+  "name": "POST with `chunked` and duplicate transfer-encoding (lenient)",
+  "kind": "request",
+  "finish": false,
+  "lenient": [
+    "lenientTransferEncoding"
+  ],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "UE9TVCAvcG9zdF9pZGVudGl0eV9ib2R5X3dvcmxkP3E9c2VhcmNoI2hleSBIVFRQLzEuMQ0KQWNjZXB0OiAqLyoNClRyYW5zZmVyLUVuY29kaW5nOiBjaHVua2VkDQpUcmFuc2Zlci1FbmNvZGluZzogZGVmbGF0ZQ0KDQpXb3JsZA0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[method]=\"POST\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=38 span[url]=\"/post_identity_body_world?q=search#hey\""
+    },
+    {
+      "kind": "text",
+      "value": "off=44 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=44 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=48 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=49 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=52 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=54 len=6 span[header_field]=\"Accept\""
+    },
+    {
+      "kind": "text",
+      "value": "off=61 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=62 len=3 span[header_value]=\"*/*\""
+    },
+    {
+      "kind": "text",
+      "value": "off=67 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=67 len=17 span[header_field]=\"Transfer-Encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=85 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=86 len=7 span[header_value]=\"chunked\""
+    },
+    {
+      "kind": "text",
+      "value": "off=95 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=95 len=17 span[header_field]=\"Transfer-Encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=113 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=114 len=7 span[header_value]=\"deflate\""
+    },
+    {
+      "kind": "text",
+      "value": "off=123 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=125 headers complete method=3 v=1/1 flags=200 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=125 len=5 span[body]=\"World\""
+    }
+  ],
+  "id": "154-post-with-chunked-and-duplicate-transfer-encoding-lenient"
+}

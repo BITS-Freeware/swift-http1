@@ -1,0 +1,102 @@
+{
+  "file": "test/response/sample.md",
+  "name": "Response starting with CRLF",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "DQpIVFRQLzEuMSAyMDAgT0sNCkhlYWRlcjE6IFZhbHVlMQ0KSGVhZGVyMjoJIFZhbHVlMg0KQ29udGVudC1MZW5ndGg6IDANCg0KDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=2 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=2 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=6 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=7 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=10 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=15 len=2 span[status]=\"OK\""
+    },
+    {
+      "kind": "text",
+      "value": "off=19 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=19 len=7 span[header_field]=\"Header1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=27 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=28 len=6 span[header_value]=\"Value1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=36 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=36 len=7 span[header_field]=\"Header2\""
+    },
+    {
+      "kind": "text",
+      "value": "off=44 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=46 len=6 span[header_value]=\"Value2\""
+    },
+    {
+      "kind": "text",
+      "value": "off=54 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=54 len=14 span[header_field]=\"Content-Length\""
+    },
+    {
+      "kind": "text",
+      "value": "off=69 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=70 len=1 span[header_value]=\"0\""
+    },
+    {
+      "kind": "text",
+      "value": "off=73 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=75 headers complete status=200 v=1/1 flags=20 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=75 message complete"
+    }
+  ],
+  "id": "253-response-starting-with-crlf"
+}

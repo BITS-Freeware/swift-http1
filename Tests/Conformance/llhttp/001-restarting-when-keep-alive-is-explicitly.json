@@ -1,0 +1,142 @@
+{
+  "file": "test/request/connection.md",
+  "name": "Restarting when keep-alive is explicitly",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "UFVUIC91cmwgSFRUUC8xLjENCkNvbm5lY3Rpb246IGtlZXAtYWxpdmUNCg0KUFVUIC91cmwgSFRUUC8xLjENCkNvbm5lY3Rpb246IGtlZXAtYWxpdmUNCg0KDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"PUT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=4 span[url]=\"/url\""
+    },
+    {
+      "kind": "text",
+      "value": "off=9 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=9 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=13 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=14 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=17 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=19 len=10 span[header_field]=\"Connection\""
+    },
+    {
+      "kind": "text",
+      "value": "off=30 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=31 len=10 span[header_value]=\"keep-alive\""
+    },
+    {
+      "kind": "text",
+      "value": "off=43 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=45 headers complete method=4 v=1/1 flags=1 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=45 message complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=45 reset"
+    },
+    {
+      "kind": "text",
+      "value": "off=45 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=45 len=3 span[method]=\"PUT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=48 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=49 len=4 span[url]=\"/url\""
+    },
+    {
+      "kind": "text",
+      "value": "off=54 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=54 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=58 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=59 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=62 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=64 len=10 span[header_field]=\"Connection\""
+    },
+    {
+      "kind": "text",
+      "value": "off=75 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=76 len=10 span[header_value]=\"keep-alive\""
+    },
+    {
+      "kind": "text",
+      "value": "off=88 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=90 headers complete method=4 v=1/1 flags=1 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=90 message complete"
+    }
+  ],
+  "id": "001-restarting-when-keep-alive-is-explicitly"
+}

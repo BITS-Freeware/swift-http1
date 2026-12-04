@@ -1,0 +1,30 @@
+{
+  "file": "test/response/invalid.md",
+  "name": "Incomplete HTTP protocol",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRQLzEuMSAyMDAgT0sNCg0KDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=2 span[protocol]=\"HT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=2 error code=8 reason=\"Expected HTTP/, RTSP/ or ICE/\""
+    }
+  ],
+  "id": "202-incomplete-http-protocol"
+}

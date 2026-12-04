@@ -1,0 +1,110 @@
+{
+  "file": "test/request/sample.md",
+  "name": "Apache bench GET",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "R0VUIC90ZXN0IEhUVFAvMS4wDQpIb3N0OiAwLjAuMC4wOjUwMDANClVzZXItQWdlbnQ6IEFwYWNoZUJlbmNoLzIuMw0KQWNjZXB0OiAqLyoNCg0KDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=5 span[url]=\"/test\""
+    },
+    {
+      "kind": "text",
+      "value": "off=10 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=10 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=14 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=15 len=3 span[version]=\"1.0\""
+    },
+    {
+      "kind": "text",
+      "value": "off=18 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=20 len=4 span[header_field]=\"Host\""
+    },
+    {
+      "kind": "text",
+      "value": "off=25 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=26 len=12 span[header_value]=\"0.0.0.0:5000\""
+    },
+    {
+      "kind": "text",
+      "value": "off=40 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=40 len=10 span[header_field]=\"User-Agent\""
+    },
+    {
+      "kind": "text",
+      "value": "off=51 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=52 len=15 span[header_value]=\"ApacheBench/2.3\""
+    },
+    {
+      "kind": "text",
+      "value": "off=69 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=69 len=6 span[header_field]=\"Accept\""
+    },
+    {
+      "kind": "text",
+      "value": "off=76 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=77 len=3 span[header_value]=\"*/*\""
+    },
+    {
+      "kind": "text",
+      "value": "off=82 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=84 headers complete method=1 v=1/0 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=84 message complete"
+    }
+  ],
+  "id": "120-apache-bench-get"
+}

@@ -1,0 +1,58 @@
+{
+  "file": "test/response/transfer-encoding.md",
+  "name": "Empty `Transfer-Encoding` with `Content-Length`",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC8xLjEgMjAwIE9LDQpUcmFuc2Zlci1FbmNvZGluZzoNCkNvbnRlbnQtTGVuZ3RoOiA1DQoNCmhlbGxvDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=2 span[status]=\"OK\""
+    },
+    {
+      "kind": "text",
+      "value": "off=17 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=17 len=17 span[header_field]=\"Transfer-Encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=35 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=37 error code=15 reason=\"Empty Transfer-Encoding\""
+    }
+  ],
+  "id": "254-empty-transfer-encoding-with-content-length"
+}

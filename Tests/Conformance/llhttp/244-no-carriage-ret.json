@@ -1,0 +1,46 @@
+{
+  "file": "test/response/sample.md",
+  "name": "No carriage ret",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC8xLjEgMjAwIE9LCkNvbnRlbnQtVHlwZTogdGV4dC9odG1sOyBjaGFyc2V0PXV0Zi04CkNvbm5lY3Rpb246IGNsb3NlCgp0aGVzZSBoZWFkZXJzIGFyZSBmcm9tIGh0dHA6Ly9uZXdzLnljb21iaW5hdG9yLmNvbS8NCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=2 span[status]=\"OK\""
+    },
+    {
+      "kind": "text",
+      "value": "off=16 error code=25 reason=\"Missing expected CR after response line\""
+    }
+  ],
+  "id": "244-no-carriage-ret"
+}

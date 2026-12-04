@@ -1,0 +1,82 @@
+{
+  "file": "test/response/connection.md",
+  "name": "HTTP/1.1 with 204 status",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC8xLjEgMjA0IE5vIGNvbnRlbnQNCg0KSFRUUC8xLjEgMjAwIE9LDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=10 span[status]=\"No content\""
+    },
+    {
+      "kind": "text",
+      "value": "off=25 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=27 headers complete status=204 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=27 message complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=27 reset"
+    },
+    {
+      "kind": "text",
+      "value": "off=27 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=27 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=31 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=32 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=35 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=40 len=2 span[status]=\"OK\""
+    }
+  ],
+  "id": "182-http-1-1-with-204-status"
+}

@@ -1,0 +1,204 @@
+{
+  "file": "test/request/transfer-encoding.md",
+  "name": "Chunk header not terminated by CRLF (lenient)",
+  "kind": "request",
+  "finish": false,
+  "lenient": [
+    "lenientOptionalLfAfterCr"
+  ],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "R0VUIC8gSFRUUC8xLjENCkhvc3Q6IGENCkNvbm5lY3Rpb246IGNsb3NlIA0KVHJhbnNmZXItRW5jb2Rpbmc6IGNodW5rZWQgDQoNCjYNDTtBQkNEDQozMw0KRQ0KMA0KDQpHRVQgLyBIVFRQLzEuMSANCkhvc3Q6IGENCkNvbnRlbnQtTGVuZ3RoOiA1DQowDQoNCg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=1 span[url]=\"/\""
+    },
+    {
+      "kind": "text",
+      "value": "off=6 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=6 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=10 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=11 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=14 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=16 len=4 span[header_field]=\"Host\""
+    },
+    {
+      "kind": "text",
+      "value": "off=21 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=22 len=1 span[header_value]=\"a\""
+    },
+    {
+      "kind": "text",
+      "value": "off=25 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=25 len=10 span[header_field]=\"Connection\""
+    },
+    {
+      "kind": "text",
+      "value": "off=36 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=37 len=6 span[header_value]=\"close \""
+    },
+    {
+      "kind": "text",
+      "value": "off=45 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=45 len=17 span[header_field]=\"Transfer-Encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=63 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=64 len=8 span[header_value]=\"chunked \""
+    },
+    {
+      "kind": "text",
+      "value": "off=74 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=76 headers complete method=1 v=1/1 flags=20a content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=78 chunk header len=6"
+    },
+    {
+      "kind": "text",
+      "value": "off=78 len=1 span[body]=cr"
+    },
+    {
+      "kind": "text",
+      "value": "off=79 len=5 span[body]=\";ABCD\""
+    },
+    {
+      "kind": "text",
+      "value": "off=86 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=90 chunk header len=51"
+    },
+    {
+      "kind": "text",
+      "value": "off=90 len=1 span[body]=\"E\""
+    },
+    {
+      "kind": "text",
+      "value": "off=91 len=1 span[body]=cr"
+    },
+    {
+      "kind": "text",
+      "value": "off=92 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=93 len=1 span[body]=\"0\""
+    },
+    {
+      "kind": "text",
+      "value": "off=94 len=1 span[body]=cr"
+    },
+    {
+      "kind": "text",
+      "value": "off=95 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=96 len=1 span[body]=cr"
+    },
+    {
+      "kind": "text",
+      "value": "off=97 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=98 len=15 span[body]=\"GET / HTTP/1.1 \""
+    },
+    {
+      "kind": "text",
+      "value": "off=113 len=1 span[body]=cr"
+    },
+    {
+      "kind": "text",
+      "value": "off=114 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=115 len=7 span[body]=\"Host: a\""
+    },
+    {
+      "kind": "text",
+      "value": "off=122 len=1 span[body]=cr"
+    },
+    {
+      "kind": "text",
+      "value": "off=123 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=124 len=17 span[body]=\"Content-Length: 5\""
+    },
+    {
+      "kind": "text",
+      "value": "off=143 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=146 chunk header len=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=148 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=148 message complete"
+    }
+  ],
+  "id": "162-chunk-header-not-terminated-by-crlf-lenient"
+}

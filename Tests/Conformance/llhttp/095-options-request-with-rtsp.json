@@ -1,0 +1,78 @@
+{
+  "file": "test/request/method.md",
+  "name": "OPTIONS request with RTSP",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "T1BUSU9OUyAvbXVzaWMvc3dlZXQvbXVzaWMgUlRTUC8xLjANCkhvc3Q6IGV4YW1wbGUuY29tDQoNCg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=7 span[method]=\"OPTIONS\""
+    },
+    {
+      "kind": "text",
+      "value": "off=7 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=8 len=18 span[url]=\"/music/sweet/music\""
+    },
+    {
+      "kind": "text",
+      "value": "off=27 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=27 len=4 span[protocol]=\"RTSP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=31 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=32 len=3 span[version]=\"1.0\""
+    },
+    {
+      "kind": "text",
+      "value": "off=35 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=37 len=4 span[header_field]=\"Host\""
+    },
+    {
+      "kind": "text",
+      "value": "off=42 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=43 len=11 span[header_value]=\"example.com\""
+    },
+    {
+      "kind": "text",
+      "value": "off=56 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=58 headers complete method=6 v=1/0 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=58 message complete"
+    }
+  ],
+  "id": "095-options-request-with-rtsp"
+}

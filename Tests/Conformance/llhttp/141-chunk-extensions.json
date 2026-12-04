@@ -1,0 +1,158 @@
+{
+  "file": "test/request/transfer-encoding.md",
+  "name": "Chunk extensions",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "UE9TVCAvY2h1bmtlZF93X3VuaWNvcm5zX2FmdGVyX2xlbmd0aCBIVFRQLzEuMQ0KVHJhbnNmZXItRW5jb2Rpbmc6IGNodW5rZWQNCg0KNTtpbG92ZXczO3NvbXVjaGxvdmU9YXJldGhlc2VwYXJhbWV0ZXJzZm9yO2Fub3RoZXI9d2l0aHZhbHVlDQpoZWxsbw0KNjtibGFoYmxhaDtibGFoDQogd29ybGQNCjANCg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[method]=\"POST\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=32 span[url]=\"/chunked_w_unicorns_after_length\""
+    },
+    {
+      "kind": "text",
+      "value": "off=38 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=38 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=42 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=43 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=46 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=48 len=17 span[header_field]=\"Transfer-Encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=66 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=67 len=7 span[header_value]=\"chunked\""
+    },
+    {
+      "kind": "text",
+      "value": "off=76 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=78 headers complete method=3 v=1/1 flags=208 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=80 len=7 span[chunk_extension_name]=\"ilovew3\""
+    },
+    {
+      "kind": "text",
+      "value": "off=88 chunk_extension_name complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=88 len=10 span[chunk_extension_name]=\"somuchlove\""
+    },
+    {
+      "kind": "text",
+      "value": "off=99 chunk_extension_name complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=99 len=21 span[chunk_extension_value]=\"aretheseparametersfor\""
+    },
+    {
+      "kind": "text",
+      "value": "off=121 chunk_extension_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=121 len=7 span[chunk_extension_name]=\"another\""
+    },
+    {
+      "kind": "text",
+      "value": "off=129 chunk_extension_name complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=129 len=9 span[chunk_extension_value]=\"withvalue\""
+    },
+    {
+      "kind": "text",
+      "value": "off=139 chunk_extension_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=140 chunk header len=5"
+    },
+    {
+      "kind": "text",
+      "value": "off=140 len=5 span[body]=\"hello\""
+    },
+    {
+      "kind": "text",
+      "value": "off=147 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=149 len=8 span[chunk_extension_name]=\"blahblah\""
+    },
+    {
+      "kind": "text",
+      "value": "off=158 chunk_extension_name complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=158 len=4 span[chunk_extension_name]=\"blah\""
+    },
+    {
+      "kind": "text",
+      "value": "off=163 chunk_extension_name complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=164 chunk header len=6"
+    },
+    {
+      "kind": "text",
+      "value": "off=164 len=6 span[body]=\" world\""
+    },
+    {
+      "kind": "text",
+      "value": "off=172 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=175 chunk header len=0"
+    }
+  ],
+  "id": "141-chunk-extensions"
+}

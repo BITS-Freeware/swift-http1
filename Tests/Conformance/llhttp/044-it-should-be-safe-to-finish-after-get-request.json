@@ -1,0 +1,66 @@
+{
+  "file": "test/request/finish.md",
+  "name": "It should be safe to finish after GET request",
+  "kind": "request",
+  "finish": true,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "R0VUIC8gSFRUUC8xLjENCg0KDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=1 span[url]=\"/\""
+    },
+    {
+      "kind": "text",
+      "value": "off=6 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=6 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=10 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=11 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=14 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=18 headers complete method=1 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=18 message complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=NULL finish=0"
+    }
+  ],
+  "id": "044-it-should-be-safe-to-finish-after-get-request"
+}

@@ -1,0 +1,50 @@
+{
+  "file": "test/response/sample.md",
+  "name": "ICE response",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SUNFLzEuMSAyMDAgT0sNCg0KDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[protocol]=\"ICE\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=7 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=12 len=2 span[status]=\"OK\""
+    },
+    {
+      "kind": "text",
+      "value": "off=16 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=18 headers complete status=200 v=1/1 flags=0 content_length=0"
+    }
+  ],
+  "id": "236-ice-response"
+}

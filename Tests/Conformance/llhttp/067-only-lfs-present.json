@@ -1,0 +1,58 @@
+{
+  "file": "test/request/invalid.md",
+  "name": "Only LFs present",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "UE9TVCAvIEhUVFAvMS4xClRyYW5zZmVyLUVuY29kaW5nOiBjaHVua2VkClRyYWlsZXI6IEJheg0KRm9vOiBhYmMKQmFyOiBkZWYKCjEKQQoxO2FiYwpCCjE7ZGVmPWdoaQpDCjE7amtsPSJtbm8iCkQKMAoKQmF6OiBnaGkKCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[method]=\"POST\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=1 span[url]=\"/\""
+    },
+    {
+      "kind": "text",
+      "value": "off=7 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=7 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=11 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=12 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=15 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=16 error code=9 reason=\"Expected CRLF after version\""
+    }
+  ],
+  "id": "067-only-lfs-present"
+}

@@ -1,0 +1,226 @@
+{
+  "file": "test/response/sample.md",
+  "name": "Google 301",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC8xLjEgMzAxIE1vdmVkIFBlcm1hbmVudGx5DQpMb2NhdGlvbjogaHR0cDovL3d3dy5nb29nbGUuY29tLw0KQ29udGVudC1UeXBlOiB0ZXh0L2h0bWw7IGNoYXJzZXQ9VVRGLTgNCkRhdGU6IFN1biwgMjYgQXByIDIwMDkgMTE6MTE6NDkgR01UDQpFeHBpcmVzOiBUdWUsIDI2IE1heSAyMDA5IDExOjExOjQ5IEdNVA0KWC0kUHJvdG90eXBlQkktVmVyc2lvbjogMS42LjAuMw0KQ2FjaGUtQ29udHJvbDogcHVibGljLCBtYXgtYWdlPTI1OTIwMDANClNlcnZlcjogZ3dzDQpDb250ZW50LUxlbmd0aDogIDIxOSAgDQoNCjxIVE1MPjxIRUFEPjxtZXRhIGh0dHAtZXF1aXY9Y29udGVudC10eXBlIGNvbnRlbnQ9dGV4dC9odG1sO2NoYXJzZXQ9dXRmLTg+CjxUSVRMRT4zMDEgTW92ZWQ8L1RJVExFPjwvSEVBRD48Qk9EWT4KPEgxPjMwMSBNb3ZlZDwvSDE+ClRoZSBkb2N1bWVudCBoYXMgbW92ZWQKPEEgSFJFRj0iaHR0cDovL3d3dy5nb29nbGUuY29tLyI+aGVyZTwvQT4uDQo8L0JPRFk+PC9IVE1MPg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=17 span[status]=\"Moved Permanently\""
+    },
+    {
+      "kind": "text",
+      "value": "off=32 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=32 len=8 span[header_field]=\"Location\""
+    },
+    {
+      "kind": "text",
+      "value": "off=41 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=42 len=22 span[header_value]=\"http://www.google.com/\""
+    },
+    {
+      "kind": "text",
+      "value": "off=66 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=66 len=12 span[header_field]=\"Content-Type\""
+    },
+    {
+      "kind": "text",
+      "value": "off=79 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=80 len=24 span[header_value]=\"text/html; charset=UTF-8\""
+    },
+    {
+      "kind": "text",
+      "value": "off=106 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=106 len=4 span[header_field]=\"Date\""
+    },
+    {
+      "kind": "text",
+      "value": "off=111 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=112 len=29 span[header_value]=\"Sun, 26 Apr 2009 11:11:49 GMT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=143 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=143 len=7 span[header_field]=\"Expires\""
+    },
+    {
+      "kind": "text",
+      "value": "off=151 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=152 len=29 span[header_value]=\"Tue, 26 May 2009 11:11:49 GMT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=183 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=183 len=22 span[header_field]=\"X-$PrototypeBI-Version\""
+    },
+    {
+      "kind": "text",
+      "value": "off=206 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=207 len=7 span[header_value]=\"1.6.0.3\""
+    },
+    {
+      "kind": "text",
+      "value": "off=216 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=216 len=13 span[header_field]=\"Cache-Control\""
+    },
+    {
+      "kind": "text",
+      "value": "off=230 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=231 len=23 span[header_value]=\"public, max-age=2592000\""
+    },
+    {
+      "kind": "text",
+      "value": "off=256 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=256 len=6 span[header_field]=\"Server\""
+    },
+    {
+      "kind": "text",
+      "value": "off=263 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=264 len=3 span[header_value]=\"gws\""
+    },
+    {
+      "kind": "text",
+      "value": "off=269 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=269 len=14 span[header_field]=\"Content-Length\""
+    },
+    {
+      "kind": "text",
+      "value": "off=284 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=286 len=5 span[header_value]=\"219  \""
+    },
+    {
+      "kind": "text",
+      "value": "off=293 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=295 headers complete status=301 v=1/1 flags=20 content_length=219"
+    },
+    {
+      "kind": "text",
+      "value": "off=295 len=74 span[body]=\"<HTML><HEAD><meta http-equiv=content-type content=text/html;charset=utf-8>\""
+    },
+    {
+      "kind": "text",
+      "value": "off=369 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=370 len=37 span[body]=\"<TITLE>301 Moved</TITLE></HEAD><BODY>\""
+    },
+    {
+      "kind": "text",
+      "value": "off=407 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=408 len=18 span[body]=\"<H1>301 Moved</H1>\""
+    },
+    {
+      "kind": "text",
+      "value": "off=426 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=427 len=22 span[body]=\"The document has moved\""
+    },
+    {
+      "kind": "text",
+      "value": "off=449 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=450 len=42 span[body]=\"<A HREF=\"http://www.google.com/\">here</A>.\""
+    },
+    {
+      "kind": "text",
+      "value": "off=492 len=1 span[body]=cr"
+    },
+    {
+      "kind": "text",
+      "value": "off=493 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=494 len=14 span[body]=\"</BODY></HTML>\""
+    }
+  ],
+  "id": "239-google-301"
+}

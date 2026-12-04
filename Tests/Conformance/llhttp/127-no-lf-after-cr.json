@@ -1,0 +1,58 @@
+{
+  "file": "test/request/sample.md",
+  "name": "No LF after CR",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "R0VUIC8gSFRUUC8xLjENTGluZTogMQ0KDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=1 span[url]=\"/\""
+    },
+    {
+      "kind": "text",
+      "value": "off=6 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=6 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=10 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=11 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=14 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=15 error code=2 reason=\"Expected CRLF after version\""
+    }
+  ],
+  "id": "127-no-lf-after-cr"
+}

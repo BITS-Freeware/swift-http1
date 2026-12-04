@@ -1,0 +1,102 @@
+{
+  "file": "test/response/transfer-encoding.md",
+  "name": "multiple transfer-encoding where chunked is not the last one",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC8xLjEgMjAwIE9LDQpBY2NlcHQ6ICovKg0KVHJhbnNmZXItRW5jb2Rpbmc6IGNodW5rZWQNClRyYW5zZmVyLUVuY29kaW5nOiBpZGVudGl0eQ0KDQpXb3JsZA0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=2 span[status]=\"OK\""
+    },
+    {
+      "kind": "text",
+      "value": "off=17 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=17 len=6 span[header_field]=\"Accept\""
+    },
+    {
+      "kind": "text",
+      "value": "off=24 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=25 len=3 span[header_value]=\"*/*\""
+    },
+    {
+      "kind": "text",
+      "value": "off=30 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=30 len=17 span[header_field]=\"Transfer-Encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=48 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=49 len=7 span[header_value]=\"chunked\""
+    },
+    {
+      "kind": "text",
+      "value": "off=58 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=58 len=17 span[header_field]=\"Transfer-Encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=76 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=77 len=8 span[header_value]=\"identity\""
+    },
+    {
+      "kind": "text",
+      "value": "off=87 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=89 headers complete status=200 v=1/1 flags=200 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=89 len=5 span[body]=\"World\""
+    }
+  ],
+  "id": "258-multiple-transfer-encoding-where-chunked-is-not-the-last-one"
+}

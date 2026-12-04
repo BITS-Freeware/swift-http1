@@ -1,0 +1,98 @@
+{
+  "file": "test/request/transfer-encoding.md",
+  "name": "Parse chunks with uppercase size",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "UFVUIC91cmwgSFRUUC8xLjENClRyYW5zZmVyLUVuY29kaW5nOiBjaHVua2VkDQoNCkENCjAxMjM0NTY3ODkNCjANCg0KDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"PUT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=4 span[url]=\"/url\""
+    },
+    {
+      "kind": "text",
+      "value": "off=9 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=9 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=13 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=14 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=17 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=19 len=17 span[header_field]=\"Transfer-Encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=37 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=38 len=7 span[header_value]=\"chunked\""
+    },
+    {
+      "kind": "text",
+      "value": "off=47 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=49 headers complete method=4 v=1/1 flags=208 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=52 chunk header len=10"
+    },
+    {
+      "kind": "text",
+      "value": "off=52 len=10 span[body]=\"0123456789\""
+    },
+    {
+      "kind": "text",
+      "value": "off=64 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=67 chunk header len=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=69 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=69 message complete"
+    }
+  ],
+  "id": "137-parse-chunks-with-uppercase-size"
+}

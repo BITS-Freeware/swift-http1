@@ -1,0 +1,106 @@
+{
+  "file": "test/request/pausing.md",
+  "name": "on_chunk_header",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": "on_chunk_header",
+  "skipBody": false,
+  "input": "UFVUIC8gSFRUUC8xLjENClRyYW5zZmVyLUVuY29kaW5nOiBjaHVua2VkDQoNCmENCjAxMjM0NTY3ODkNCjANCg0KDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"PUT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=1 span[url]=\"/\""
+    },
+    {
+      "kind": "text",
+      "value": "off=6 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=6 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=10 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=11 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=14 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=16 len=17 span[header_field]=\"Transfer-Encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=34 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=35 len=7 span[header_value]=\"chunked\""
+    },
+    {
+      "kind": "text",
+      "value": "off=44 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=46 headers complete method=4 v=1/1 flags=208 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=49 chunk header len=10"
+    },
+    {
+      "kind": "text",
+      "value": "off=49 pause"
+    },
+    {
+      "kind": "text",
+      "value": "off=49 len=10 span[body]=\"0123456789\""
+    },
+    {
+      "kind": "text",
+      "value": "off=61 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=64 chunk header len=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=64 pause"
+    },
+    {
+      "kind": "text",
+      "value": "off=66 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=66 message complete"
+    }
+  ],
+  "id": "108-on-chunk-header"
+}

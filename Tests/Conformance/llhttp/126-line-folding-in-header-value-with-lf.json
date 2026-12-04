@@ -1,0 +1,70 @@
+{
+  "file": "test/request/sample.md",
+  "name": "Line folding in header value with LF",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "R0VUIC8gSFRUUC8xLjENCkxpbmUxOiAgIGFiYwoJZGVmCiBnaGkKCQlqa2wKICBtbm8gCgkgCXFycwpMaW5lMjogCSBsaW5lMgkKTGluZTM6CiBsaW5lMwpMaW5lNDogCiAKQ29ubmVjdGlvbjoKIGNsb3NlCgoNCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=1 span[url]=\"/\""
+    },
+    {
+      "kind": "text",
+      "value": "off=6 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=6 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=10 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=11 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=14 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=16 len=5 span[header_field]=\"Line1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=22 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=25 len=3 span[header_value]=\"abc\""
+    },
+    {
+      "kind": "text",
+      "value": "off=28 error code=25 reason=\"Missing expected CR after header value\""
+    }
+  ],
+  "id": "126-line-folding-in-header-value-with-lf"
+}

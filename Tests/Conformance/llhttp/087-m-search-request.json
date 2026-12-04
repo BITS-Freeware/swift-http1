@@ -1,0 +1,110 @@
+{
+  "file": "test/request/method.md",
+  "name": "M-SEARCH request",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "TS1TRUFSQ0ggKiBIVFRQLzEuMQ0KSE9TVDogMjM5LjI1NS4yNTUuMjUwOjE5MDANCk1BTjogInNzZHA6ZGlzY292ZXIiDQpTVDogInNzZHA6YWxsIg0KDQoNCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=8 span[method]=\"M-SEARCH\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=9 len=1 span[url]=\"*\""
+    },
+    {
+      "kind": "text",
+      "value": "off=11 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=11 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=15 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=16 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=19 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=21 len=4 span[header_field]=\"HOST\""
+    },
+    {
+      "kind": "text",
+      "value": "off=26 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=27 len=20 span[header_value]=\"239.255.255.250:1900\""
+    },
+    {
+      "kind": "text",
+      "value": "off=49 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=49 len=3 span[header_field]=\"MAN\""
+    },
+    {
+      "kind": "text",
+      "value": "off=53 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=54 len=15 span[header_value]=\"\"ssdp:discover\"\""
+    },
+    {
+      "kind": "text",
+      "value": "off=71 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=71 len=2 span[header_field]=\"ST\""
+    },
+    {
+      "kind": "text",
+      "value": "off=74 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=75 len=10 span[header_value]=\"\"ssdp:all\"\""
+    },
+    {
+      "kind": "text",
+      "value": "off=87 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=89 headers complete method=24 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=89 message complete"
+    }
+  ],
+  "id": "087-m-search-request"
+}

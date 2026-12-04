@@ -1,0 +1,198 @@
+{
+  "file": "test/response/content-length.md",
+  "name": "Response without `Content-Length`, but with body",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC8xLjEgMjAwIE9LDQpEYXRlOiBUdWUsIDA0IEF1ZyAyMDA5IDA3OjU5OjMyIEdNVA0KU2VydmVyOiBBcGFjaGUNClgtUG93ZXJlZC1CeTogU2VydmxldC8yLjUgSlNQLzIuMQ0KQ29udGVudC1UeXBlOiB0ZXh0L3htbDsgY2hhcnNldD11dGYtOA0KQ29ubmVjdGlvbjogY2xvc2UNCg0KPD94bWwgdmVyc2lvbj1cIjEuMFwiIGVuY29kaW5nPVwiVVRGLThcIj8+CjxTT0FQLUVOVjpFbnZlbG9wZSB4bWxuczpTT0FQLUVOVj1cImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3NvYXAvZW52ZWxvcGUvXCI+CiAgPFNPQVAtRU5WOkJvZHk+CiAgICA8U09BUC1FTlY6RmF1bHQ+CiAgICAgICA8ZmF1bHRjb2RlPlNPQVAtRU5WOkNsaWVudDwvZmF1bHRjb2RlPgogICAgICAgPGZhdWx0c3RyaW5nPkNsaWVudCBFcnJvcjwvZmF1bHRzdHJpbmc+CiAgICA8L1NPQVAtRU5WOkZhdWx0PgogIDwvU09BUC1FTlY6Qm9keT4KPC9TT0FQLUVOVjpFbnZlbG9wZT4NCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=2 span[status]=\"OK\""
+    },
+    {
+      "kind": "text",
+      "value": "off=17 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=17 len=4 span[header_field]=\"Date\""
+    },
+    {
+      "kind": "text",
+      "value": "off=22 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=23 len=29 span[header_value]=\"Tue, 04 Aug 2009 07:59:32 GMT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=54 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=54 len=6 span[header_field]=\"Server\""
+    },
+    {
+      "kind": "text",
+      "value": "off=61 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=62 len=6 span[header_value]=\"Apache\""
+    },
+    {
+      "kind": "text",
+      "value": "off=70 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=70 len=12 span[header_field]=\"X-Powered-By\""
+    },
+    {
+      "kind": "text",
+      "value": "off=83 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=84 len=19 span[header_value]=\"Servlet/2.5 JSP/2.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=105 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=105 len=12 span[header_field]=\"Content-Type\""
+    },
+    {
+      "kind": "text",
+      "value": "off=118 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=119 len=23 span[header_value]=\"text/xml; charset=utf-8\""
+    },
+    {
+      "kind": "text",
+      "value": "off=144 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=144 len=10 span[header_field]=\"Connection\""
+    },
+    {
+      "kind": "text",
+      "value": "off=155 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=156 len=5 span[header_value]=\"close\""
+    },
+    {
+      "kind": "text",
+      "value": "off=163 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=165 headers complete status=200 v=1/1 flags=2 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=165 len=42 span[body]=\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\""
+    },
+    {
+      "kind": "text",
+      "value": "off=207 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=208 len=80 span[body]=\"<SOAP-ENV:Envelope xmlns:SOAP-ENV=\\\"http://schemas.xmlsoap.org/soap/envelope/\\\">\""
+    },
+    {
+      "kind": "text",
+      "value": "off=288 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=289 len=17 span[body]=\"  <SOAP-ENV:Body>\""
+    },
+    {
+      "kind": "text",
+      "value": "off=306 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=307 len=20 span[body]=\"    <SOAP-ENV:Fault>\""
+    },
+    {
+      "kind": "text",
+      "value": "off=327 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=328 len=45 span[body]=\"       <faultcode>SOAP-ENV:Client</faultcode>\""
+    },
+    {
+      "kind": "text",
+      "value": "off=373 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=374 len=46 span[body]=\"       <faultstring>Client Error</faultstring>\""
+    },
+    {
+      "kind": "text",
+      "value": "off=420 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=421 len=21 span[body]=\"    </SOAP-ENV:Fault>\""
+    },
+    {
+      "kind": "text",
+      "value": "off=442 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=443 len=18 span[body]=\"  </SOAP-ENV:Body>\""
+    },
+    {
+      "kind": "text",
+      "value": "off=461 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=462 len=20 span[body]=\"</SOAP-ENV:Envelope>\""
+    }
+  ],
+  "id": "197-response-without-content-length-but-with-body"
+}

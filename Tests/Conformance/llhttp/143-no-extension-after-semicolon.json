@@ -1,0 +1,94 @@
+{
+  "file": "test/request/transfer-encoding.md",
+  "name": "No extension after semicolon",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "UE9TVCAvY2h1bmtlZF93X3VuaWNvcm5zX2FmdGVyX2xlbmd0aCBIVFRQLzEuMQ0KSG9zdDogbG9jYWxob3N0DQpUcmFuc2Zlci1lbmNvZGluZzogY2h1bmtlZA0KDQoyOw0KYWENCjANCg0KDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[method]=\"POST\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=32 span[url]=\"/chunked_w_unicorns_after_length\""
+    },
+    {
+      "kind": "text",
+      "value": "off=38 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=38 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=42 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=43 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=46 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=48 len=4 span[header_field]=\"Host\""
+    },
+    {
+      "kind": "text",
+      "value": "off=53 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=54 len=9 span[header_value]=\"localhost\""
+    },
+    {
+      "kind": "text",
+      "value": "off=65 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=65 len=17 span[header_field]=\"Transfer-encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=83 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=84 len=7 span[header_value]=\"chunked\""
+    },
+    {
+      "kind": "text",
+      "value": "off=93 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=95 headers complete method=3 v=1/1 flags=208 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=98 error code=2 reason=\"Invalid character in chunk extensions\""
+    }
+  ],
+  "id": "143-no-extension-after-semicolon"
+}

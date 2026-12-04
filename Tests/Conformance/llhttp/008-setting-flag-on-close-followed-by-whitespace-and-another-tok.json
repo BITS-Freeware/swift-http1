@@ -1,0 +1,78 @@
+{
+  "file": "test/request/connection.md",
+  "name": "Setting flag on `close` followed by whitespace and another token",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "UFVUIC91cmwgSFRUUC8xLjENCkNvbm5lY3Rpb246IGNsb3NlIGZvbw0KDQoNCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"PUT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=4 span[url]=\"/url\""
+    },
+    {
+      "kind": "text",
+      "value": "off=9 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=9 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=13 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=14 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=17 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=19 len=10 span[header_field]=\"Connection\""
+    },
+    {
+      "kind": "text",
+      "value": "off=30 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=31 len=9 span[header_value]=\"close foo\""
+    },
+    {
+      "kind": "text",
+      "value": "off=42 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=44 headers complete method=4 v=1/1 flags=2 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=44 message complete"
+    }
+  ],
+  "id": "008-setting-flag-on-close-followed-by-whitespace-and-another-tok"
+}

@@ -1,0 +1,98 @@
+{
+  "file": "test/request/invalid.md",
+  "name": "Empty headers separated by CR",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "UE9TVCAvIEhUVFAvMS4xDQpDb25uZWN0aW9uOiBDbG9zZQ0KSG9zdDogbG9jYWxob3N0OjUwMDANCng6DVRyYW5zZmVyLUVuY29kaW5nOiBjaHVua2VkDQoNCjENCkENCjANCg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[method]=\"POST\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=1 span[url]=\"/\""
+    },
+    {
+      "kind": "text",
+      "value": "off=7 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=7 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=11 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=12 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=15 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=17 len=10 span[header_field]=\"Connection\""
+    },
+    {
+      "kind": "text",
+      "value": "off=28 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=29 len=5 span[header_value]=\"Close\""
+    },
+    {
+      "kind": "text",
+      "value": "off=36 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=36 len=4 span[header_field]=\"Host\""
+    },
+    {
+      "kind": "text",
+      "value": "off=41 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=42 len=14 span[header_value]=\"localhost:5000\""
+    },
+    {
+      "kind": "text",
+      "value": "off=58 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=58 len=1 span[header_field]=\"x\""
+    },
+    {
+      "kind": "text",
+      "value": "off=60 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=61 error code=2 reason=\"Expected LF after CR\""
+    }
+  ],
+  "id": "055-empty-headers-separated-by-cr"
+}

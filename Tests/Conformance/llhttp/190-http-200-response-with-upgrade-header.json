@@ -1,0 +1,86 @@
+{
+  "file": "test/response/connection.md",
+  "name": "HTTP 200 response with Upgrade header",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC8xLjEgMjAwIE9LDQpDb25uZWN0aW9uOiB1cGdyYWRlDQpVcGdyYWRlOiBoMmMNCg0KYm9keQ0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=2 span[status]=\"OK\""
+    },
+    {
+      "kind": "text",
+      "value": "off=17 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=17 len=10 span[header_field]=\"Connection\""
+    },
+    {
+      "kind": "text",
+      "value": "off=28 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=29 len=7 span[header_value]=\"upgrade\""
+    },
+    {
+      "kind": "text",
+      "value": "off=38 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=38 len=7 span[header_field]=\"Upgrade\""
+    },
+    {
+      "kind": "text",
+      "value": "off=46 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=47 len=3 span[header_value]=\"h2c\""
+    },
+    {
+      "kind": "text",
+      "value": "off=52 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=54 headers complete status=200 v=1/1 flags=14 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=54 len=4 span[body]=\"body\""
+    }
+  ],
+  "id": "190-http-200-response-with-upgrade-header"
+}

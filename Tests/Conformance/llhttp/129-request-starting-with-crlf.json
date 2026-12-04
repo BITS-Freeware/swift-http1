@@ -1,0 +1,78 @@
+{
+  "file": "test/request/sample.md",
+  "name": "Request starting with CRLF",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "DQpHRVQgL3VybCBIVFRQLzEuMQ0KSGVhZGVyMTogVmFsdWUxDQoNCg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=2 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=2 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=5 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=6 len=4 span[url]=\"/url\""
+    },
+    {
+      "kind": "text",
+      "value": "off=11 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=11 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=15 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=16 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=19 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=21 len=7 span[header_field]=\"Header1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=29 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=30 len=6 span[header_value]=\"Value1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=38 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=40 headers complete method=1 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=40 message complete"
+    }
+  ],
+  "id": "129-request-starting-with-crlf"
+}

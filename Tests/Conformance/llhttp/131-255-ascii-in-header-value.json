@@ -1,0 +1,94 @@
+{
+  "file": "test/request/sample.md",
+  "name": "255 ASCII in header value",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": true,
+  "pause": null,
+  "skipBody": false,
+  "input": "T1BUSU9OUyAvdXJsIEhUVFAvMS4xDQpIZWFkZXIxOiBWYWx1ZTENCkhlYWRlcjI6IMO/VmFsdWUyDQoNCg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=7 span[method]=\"OPTIONS\""
+    },
+    {
+      "kind": "text",
+      "value": "off=7 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=8 len=4 span[url]=\"/url\""
+    },
+    {
+      "kind": "text",
+      "value": "off=13 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=17 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=18 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=21 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=23 len=7 span[header_field]=\"Header1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=31 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=32 len=6 span[header_value]=\"Value1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=40 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=40 len=7 span[header_field]=\"Header2\""
+    },
+    {
+      "kind": "text",
+      "value": "off=48 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=49 len=8 span[header_value]=\"ÿValue2\""
+    },
+    {
+      "kind": "text",
+      "value": "off=59 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=61 headers complete method=6 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=61 message complete"
+    }
+  ],
+  "id": "131-255-ascii-in-header-value"
+}

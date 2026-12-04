@@ -1,0 +1,62 @@
+{
+  "file": "test/request/finish.md",
+  "name": "It should be unsafe to finish inside of the header",
+  "kind": "request",
+  "finish": true,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "UFVUIC8gSFRUUC8xLjENCkNvbnRlbnQtTGVuZw0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"PUT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=1 span[url]=\"/\""
+    },
+    {
+      "kind": "text",
+      "value": "off=6 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=6 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=10 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=11 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=14 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=16 len=12 span[header_field]=\"Content-Leng\""
+    },
+    {
+      "kind": "text",
+      "value": "off=NULL finish=2"
+    }
+  ],
+  "id": "046-it-should-be-unsafe-to-finish-inside-of-the-header"
+}

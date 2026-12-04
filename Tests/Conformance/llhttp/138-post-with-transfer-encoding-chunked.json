@@ -1,0 +1,98 @@
+{
+  "file": "test/request/transfer-encoding.md",
+  "name": "POST with `Transfer-Encoding: chunked`",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "UE9TVCAvcG9zdF9jaHVua2VkX2FsbF95b3VyX2Jhc2UgSFRUUC8xLjENClRyYW5zZmVyLUVuY29kaW5nOiBjaHVua2VkDQoNCjFlDQphbGwgeW91ciBiYXNlIGFyZSBiZWxvbmcgdG8gdXMNCjANCg0KDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[method]=\"POST\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=27 span[url]=\"/post_chunked_all_your_base\""
+    },
+    {
+      "kind": "text",
+      "value": "off=33 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=33 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=37 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=38 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=41 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=43 len=17 span[header_field]=\"Transfer-Encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=61 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=62 len=7 span[header_value]=\"chunked\""
+    },
+    {
+      "kind": "text",
+      "value": "off=71 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=73 headers complete method=3 v=1/1 flags=208 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=77 chunk header len=30"
+    },
+    {
+      "kind": "text",
+      "value": "off=77 len=30 span[body]=\"all your base are belong to us\""
+    },
+    {
+      "kind": "text",
+      "value": "off=109 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=112 chunk header len=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=114 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=114 message complete"
+    }
+  ],
+  "id": "138-post-with-transfer-encoding-chunked"
+}

@@ -1,0 +1,214 @@
+{
+  "file": "test/request/pipelining.md",
+  "name": "Should parse multiple events",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "UE9TVCAvYWFhIEhUVFAvMS4xDQpDb250ZW50LUxlbmd0aDogMw0KDQpBQUENClBVVCAvYmJiIEhUVFAvMS4xDQpDb250ZW50LUxlbmd0aDogNA0KDQpCQkJCDQpQQVRDSCAvY2NjIEhUVFAvMS4xDQpDb250ZW50LUxlbmd0aDogNQ0KDQpDQ0NDDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[method]=\"POST\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=4 span[url]=\"/aaa\""
+    },
+    {
+      "kind": "text",
+      "value": "off=10 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=10 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=14 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=15 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=18 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=20 len=14 span[header_field]=\"Content-Length\""
+    },
+    {
+      "kind": "text",
+      "value": "off=35 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=36 len=1 span[header_value]=\"3\""
+    },
+    {
+      "kind": "text",
+      "value": "off=39 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=41 headers complete method=3 v=1/1 flags=20 content_length=3"
+    },
+    {
+      "kind": "text",
+      "value": "off=41 len=3 span[body]=\"AAA\""
+    },
+    {
+      "kind": "text",
+      "value": "off=44 message complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=46 reset"
+    },
+    {
+      "kind": "text",
+      "value": "off=46 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=46 len=3 span[method]=\"PUT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=49 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=50 len=4 span[url]=\"/bbb\""
+    },
+    {
+      "kind": "text",
+      "value": "off=55 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=55 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=59 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=60 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=63 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=65 len=14 span[header_field]=\"Content-Length\""
+    },
+    {
+      "kind": "text",
+      "value": "off=80 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=81 len=1 span[header_value]=\"4\""
+    },
+    {
+      "kind": "text",
+      "value": "off=84 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=86 headers complete method=4 v=1/1 flags=20 content_length=4"
+    },
+    {
+      "kind": "text",
+      "value": "off=86 len=4 span[body]=\"BBBB\""
+    },
+    {
+      "kind": "text",
+      "value": "off=90 message complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=92 reset"
+    },
+    {
+      "kind": "text",
+      "value": "off=92 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=92 len=5 span[method]=\"PATCH\""
+    },
+    {
+      "kind": "text",
+      "value": "off=97 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=98 len=4 span[url]=\"/ccc\""
+    },
+    {
+      "kind": "text",
+      "value": "off=103 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=103 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=107 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=108 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=111 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=113 len=14 span[header_field]=\"Content-Length\""
+    },
+    {
+      "kind": "text",
+      "value": "off=128 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=129 len=1 span[header_value]=\"5\""
+    },
+    {
+      "kind": "text",
+      "value": "off=132 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=134 headers complete method=28 v=1/1 flags=20 content_length=5"
+    },
+    {
+      "kind": "text",
+      "value": "off=134 len=4 span[body]=\"CCCC\""
+    }
+  ],
+  "id": "112-should-parse-multiple-events"
+}

@@ -1,0 +1,66 @@
+{
+  "file": "test/request/transfer-encoding.md",
+  "name": "Empty `Transfer-Encoding` with `Content-Length`",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "UE9TVCAvZmlyc3QgSFRUUC8xLjENClRyYW5zZmVyLUVuY29kaW5nOg0KQ29udGVudC1MZW5ndGg6IDUNCg0KaGVsbG8NCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[method]=\"POST\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=6 span[url]=\"/first\""
+    },
+    {
+      "kind": "text",
+      "value": "off=12 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=12 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=16 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=17 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=20 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=22 len=17 span[header_field]=\"Transfer-Encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=40 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=42 error code=15 reason=\"Empty Transfer-Encoding\""
+    }
+  ],
+  "id": "133-empty-transfer-encoding-with-content-length"
+}

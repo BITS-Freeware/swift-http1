@@ -1,0 +1,62 @@
+{
+  "file": "test/request/uri.md",
+  "name": "Fragment in URI",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "R0VUIC9mb3J1bXMvMS90b3BpY3MvMjM3NT9wYWdlPTEjcG9zdHMtMTc0MDggSFRUUC8xLjENCg0KDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=40 span[url]=\"/forums/1/topics/2375?page=1#posts-17408\""
+    },
+    {
+      "kind": "text",
+      "value": "off=45 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=45 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=49 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=50 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=53 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=57 headers complete method=1 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=57 message complete"
+    }
+  ],
+  "id": "174-fragment-in-uri"
+}

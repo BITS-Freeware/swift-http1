@@ -1,0 +1,106 @@
+{
+  "file": "test/response/invalid.md",
+  "name": "Only LFs present (lenient)",
+  "kind": "response",
+  "finish": false,
+  "lenient": [
+    "lenientHeaders",
+    "lenientHeaderValueRelaxed",
+    "lenientVersion",
+    "lenientKeepAlive",
+    "lenientChunkedLength",
+    "lenientTransferEncoding",
+    "lenientOptionalCrBeforeLf",
+    "lenientOptionalLfAfterCr",
+    "lenientOptionalCrlfAfterChunk",
+    "lenientSpacesAfterChunkSize",
+    "lenientDataAfterClose"
+  ],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC8xLjEgMjAwIE9LCkZvbzogYWJjCkJhcjogZGVmCgpCT0RZCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=2 span[status]=\"OK\""
+    },
+    {
+      "kind": "text",
+      "value": "off=16 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=16 len=3 span[header_field]=\"Foo\""
+    },
+    {
+      "kind": "text",
+      "value": "off=20 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=21 len=3 span[header_value]=\"abc\""
+    },
+    {
+      "kind": "text",
+      "value": "off=25 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=25 len=3 span[header_field]=\"Bar\""
+    },
+    {
+      "kind": "text",
+      "value": "off=29 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=30 len=3 span[header_value]=\"def\""
+    },
+    {
+      "kind": "text",
+      "value": "off=34 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=35 headers complete status=200 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=35 len=4 span[body]=\"BODY\""
+    },
+    {
+      "kind": "text",
+      "value": "off=39 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=40 len=1 span[body]=\"\\\""
+    }
+  ],
+  "id": "220-only-lfs-present-lenient"
+}

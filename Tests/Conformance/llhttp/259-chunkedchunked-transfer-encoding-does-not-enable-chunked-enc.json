@@ -1,0 +1,126 @@
+{
+  "file": "test/response/transfer-encoding.md",
+  "name": "`chunkedchunked` transfer-encoding does not enable chunked encoding",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC8xLjEgMjAwIE9LDQpBY2NlcHQ6ICovKg0KVHJhbnNmZXItRW5jb2Rpbmc6IGNodW5rZWRjaHVua2VkDQoNCjINCk9LDQowDQoNCg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=2 span[status]=\"OK\""
+    },
+    {
+      "kind": "text",
+      "value": "off=17 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=17 len=6 span[header_field]=\"Accept\""
+    },
+    {
+      "kind": "text",
+      "value": "off=24 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=25 len=3 span[header_value]=\"*/*\""
+    },
+    {
+      "kind": "text",
+      "value": "off=30 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=30 len=17 span[header_field]=\"Transfer-Encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=48 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=49 len=14 span[header_value]=\"chunkedchunked\""
+    },
+    {
+      "kind": "text",
+      "value": "off=65 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=67 headers complete status=200 v=1/1 flags=200 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=67 len=1 span[body]=\"2\""
+    },
+    {
+      "kind": "text",
+      "value": "off=68 len=1 span[body]=cr"
+    },
+    {
+      "kind": "text",
+      "value": "off=69 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=70 len=2 span[body]=\"OK\""
+    },
+    {
+      "kind": "text",
+      "value": "off=72 len=1 span[body]=cr"
+    },
+    {
+      "kind": "text",
+      "value": "off=73 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=74 len=1 span[body]=\"0\""
+    },
+    {
+      "kind": "text",
+      "value": "off=75 len=1 span[body]=cr"
+    },
+    {
+      "kind": "text",
+      "value": "off=76 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=77 len=1 span[body]=cr"
+    },
+    {
+      "kind": "text",
+      "value": "off=78 len=1 span[body]=lf"
+    }
+  ],
+  "id": "259-chunkedchunked-transfer-encoding-does-not-enable-chunked-enc"
+}

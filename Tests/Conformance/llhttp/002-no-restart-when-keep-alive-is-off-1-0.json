@@ -1,0 +1,66 @@
+{
+  "file": "test/request/connection.md",
+  "name": "No restart when keep-alive is off (1.0)",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "UFVUIC91cmwgSFRUUC8xLjANCg0KUFVUIC91cmwgSFRUUC8xLjENCg0KDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"PUT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=4 span[url]=\"/url\""
+    },
+    {
+      "kind": "text",
+      "value": "off=9 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=9 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=13 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=14 len=3 span[version]=\"1.0\""
+    },
+    {
+      "kind": "text",
+      "value": "off=17 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=21 headers complete method=4 v=1/0 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=21 message complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=22 error code=5 reason=\"Data after `Connection: close`\""
+    }
+  ],
+  "id": "002-no-restart-when-keep-alive-is-off-1-0"
+}

@@ -1,0 +1,34 @@
+{
+  "file": "test/response/sample.md",
+  "name": "Error on invalid response start",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUEVSLzEuMSAyMDAgT0sNCg0KDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 error code=8 reason=\"Expected HTTP/, RTSP/ or ICE/\""
+    }
+  ],
+  "id": "237-error-on-invalid-response-start"
+}

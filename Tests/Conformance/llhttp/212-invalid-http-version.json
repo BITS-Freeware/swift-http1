@@ -1,0 +1,38 @@
+{
+  "file": "test/response/invalid.md",
+  "name": "Invalid HTTP version",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC81LjYgMjAwIE9LDQoNCg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=3 span[version]=\"5.6\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 error code=9 reason=\"Invalid HTTP version\""
+    }
+  ],
+  "id": "212-invalid-http-version"
+}

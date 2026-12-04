@@ -1,0 +1,238 @@
+{
+  "file": "test/response/sample.md",
+  "name": "Spaces in header value",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC8xLjEgMjAwIE9LDQpEYXRlOiBUdWUsIDI4IFNlcCAyMDEwIDAxOjE0OjEzIEdNVA0KU2VydmVyOiBBcGFjaGUNCkNhY2hlLUNvbnRyb2w6IG5vLWNhY2hlLCBtdXN0LXJldmFsaWRhdGUNCkV4cGlyZXM6IE1vbiwgMjYgSnVsIDE5OTcgMDU6MDA6MDAgR01UDQouZXQtQ29va2llOiBQbGF4b0NTPTEyNzQ4MDQ2MjIzNTM2OTA1MjE7IHBhdGg9LzsgZG9tYWluPS5wbGF4by5jb20NClZhcnk6IEFjY2VwdC1FbmNvZGluZw0KX2VlcC1BbGl2ZTogdGltZW91dD00NQ0KX29ubmVjdGlvbjogS2VlcC1BbGl2ZQ0KVHJhbnNmZXItRW5jb2Rpbmc6IGNodW5rZWQNCkNvbnRlbnQtVHlwZTogdGV4dC9odG1sDQpDb25uZWN0aW9uOiBjbG9zZQ0KDQowDQoNCg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=2 span[status]=\"OK\""
+    },
+    {
+      "kind": "text",
+      "value": "off=17 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=17 len=4 span[header_field]=\"Date\""
+    },
+    {
+      "kind": "text",
+      "value": "off=22 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=23 len=29 span[header_value]=\"Tue, 28 Sep 2010 01:14:13 GMT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=54 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=54 len=6 span[header_field]=\"Server\""
+    },
+    {
+      "kind": "text",
+      "value": "off=61 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=62 len=6 span[header_value]=\"Apache\""
+    },
+    {
+      "kind": "text",
+      "value": "off=70 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=70 len=13 span[header_field]=\"Cache-Control\""
+    },
+    {
+      "kind": "text",
+      "value": "off=84 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=85 len=25 span[header_value]=\"no-cache, must-revalidate\""
+    },
+    {
+      "kind": "text",
+      "value": "off=112 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=112 len=7 span[header_field]=\"Expires\""
+    },
+    {
+      "kind": "text",
+      "value": "off=120 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=121 len=29 span[header_value]=\"Mon, 26 Jul 1997 05:00:00 GMT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=152 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=152 len=10 span[header_field]=\".et-Cookie\""
+    },
+    {
+      "kind": "text",
+      "value": "off=163 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=164 len=54 span[header_value]=\"PlaxoCS=1274804622353690521; path=/; domain=.plaxo.com\""
+    },
+    {
+      "kind": "text",
+      "value": "off=220 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=220 len=4 span[header_field]=\"Vary\""
+    },
+    {
+      "kind": "text",
+      "value": "off=225 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=226 len=15 span[header_value]=\"Accept-Encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=243 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=243 len=10 span[header_field]=\"_eep-Alive\""
+    },
+    {
+      "kind": "text",
+      "value": "off=254 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=255 len=10 span[header_value]=\"timeout=45\""
+    },
+    {
+      "kind": "text",
+      "value": "off=267 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=267 len=10 span[header_field]=\"_onnection\""
+    },
+    {
+      "kind": "text",
+      "value": "off=278 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=279 len=10 span[header_value]=\"Keep-Alive\""
+    },
+    {
+      "kind": "text",
+      "value": "off=291 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=291 len=17 span[header_field]=\"Transfer-Encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=309 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=310 len=7 span[header_value]=\"chunked\""
+    },
+    {
+      "kind": "text",
+      "value": "off=319 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=319 len=12 span[header_field]=\"Content-Type\""
+    },
+    {
+      "kind": "text",
+      "value": "off=332 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=333 len=9 span[header_value]=\"text/html\""
+    },
+    {
+      "kind": "text",
+      "value": "off=344 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=344 len=10 span[header_field]=\"Connection\""
+    },
+    {
+      "kind": "text",
+      "value": "off=355 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=356 len=5 span[header_value]=\"close\""
+    },
+    {
+      "kind": "text",
+      "value": "off=363 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=365 headers complete status=200 v=1/1 flags=20a content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=368 chunk header len=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=370 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=370 message complete"
+    }
+  ],
+  "id": "248-spaces-in-header-value"
+}

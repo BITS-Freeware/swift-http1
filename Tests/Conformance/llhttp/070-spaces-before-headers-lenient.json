@@ -1,0 +1,164 @@
+{
+  "file": "test/request/invalid.md",
+  "name": "Spaces before headers (lenient)",
+  "kind": "request",
+  "finish": false,
+  "lenient": [
+    "lenientHeaders"
+  ],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "UE9TVCAvaGVsbG8gSFRUUC8xLjENCkhvc3Q6IGxvY2FsaG9zdA0KRm9vOiBiYXINCiBDb250ZW50LUxlbmd0aDogMzgNCg0KR0VUIC9ieWUgSFRUUC8xLjENCkhvc3Q6IGxvY2FsaG9zdA0KDQoNCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[method]=\"POST\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=6 span[url]=\"/hello\""
+    },
+    {
+      "kind": "text",
+      "value": "off=12 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=12 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=16 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=17 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=20 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=22 len=4 span[header_field]=\"Host\""
+    },
+    {
+      "kind": "text",
+      "value": "off=27 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=28 len=9 span[header_value]=\"localhost\""
+    },
+    {
+      "kind": "text",
+      "value": "off=39 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=39 len=3 span[header_field]=\"Foo\""
+    },
+    {
+      "kind": "text",
+      "value": "off=43 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=44 len=3 span[header_value]=\"bar\""
+    },
+    {
+      "kind": "text",
+      "value": "off=49 len=19 span[header_value]=\" Content-Length: 38\""
+    },
+    {
+      "kind": "text",
+      "value": "off=70 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=72 headers complete method=3 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=72 message complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=72 reset"
+    },
+    {
+      "kind": "text",
+      "value": "off=72 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=72 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=75 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=76 len=4 span[url]=\"/bye\""
+    },
+    {
+      "kind": "text",
+      "value": "off=81 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=81 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=85 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=86 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=89 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=91 len=4 span[header_field]=\"Host\""
+    },
+    {
+      "kind": "text",
+      "value": "off=96 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=97 len=9 span[header_value]=\"localhost\""
+    },
+    {
+      "kind": "text",
+      "value": "off=108 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=110 headers complete method=1 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=110 message complete"
+    }
+  ],
+  "id": "070-spaces-before-headers-lenient"
+}

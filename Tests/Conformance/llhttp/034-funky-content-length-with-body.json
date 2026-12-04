@@ -1,0 +1,82 @@
+{
+  "file": "test/request/content-length.md",
+  "name": "Funky `Content-Length` with body",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "R0VUIC9nZXRfZnVua3lfY29udGVudF9sZW5ndGhfYm9keV9oZWxsbyBIVFRQLzEuMA0KY29uVEVOVC1MZW5ndGg6IDUNCg0KSEVMTE8NCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=36 span[url]=\"/get_funky_content_length_body_hello\""
+    },
+    {
+      "kind": "text",
+      "value": "off=41 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=41 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=45 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=46 len=3 span[version]=\"1.0\""
+    },
+    {
+      "kind": "text",
+      "value": "off=49 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=51 len=14 span[header_field]=\"conTENT-Length\""
+    },
+    {
+      "kind": "text",
+      "value": "off=66 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=67 len=1 span[header_value]=\"5\""
+    },
+    {
+      "kind": "text",
+      "value": "off=70 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=72 headers complete method=1 v=1/0 flags=20 content_length=5"
+    },
+    {
+      "kind": "text",
+      "value": "off=72 len=5 span[body]=\"HELLO\""
+    },
+    {
+      "kind": "text",
+      "value": "off=77 message complete"
+    }
+  ],
+  "id": "034-funky-content-length-with-body"
+}

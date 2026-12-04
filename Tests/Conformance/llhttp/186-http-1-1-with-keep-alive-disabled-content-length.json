@@ -1,0 +1,94 @@
+{
+  "file": "test/response/connection.md",
+  "name": "HTTP/1.1 with keep-alive disabled, content-length",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC8xLjEgMjAwIE5vIGNvbnRlbnQNCkNvbnRlbnQtTGVuZ3RoOiA1DQpDb25uZWN0aW9uOiBjbG9zZQ0KDQoyYWQ3MzFlMy00ZGNkLTRmNzAtYjg3MS0wYWQyODRiMjlmZmMNCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=10 span[status]=\"No content\""
+    },
+    {
+      "kind": "text",
+      "value": "off=25 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=25 len=14 span[header_field]=\"Content-Length\""
+    },
+    {
+      "kind": "text",
+      "value": "off=40 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=41 len=1 span[header_value]=\"5\""
+    },
+    {
+      "kind": "text",
+      "value": "off=44 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=44 len=10 span[header_field]=\"Connection\""
+    },
+    {
+      "kind": "text",
+      "value": "off=55 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=56 len=5 span[header_value]=\"close\""
+    },
+    {
+      "kind": "text",
+      "value": "off=63 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=65 headers complete status=200 v=1/1 flags=22 content_length=5"
+    },
+    {
+      "kind": "text",
+      "value": "off=65 len=5 span[body]=\"2ad73\""
+    },
+    {
+      "kind": "text",
+      "value": "off=70 message complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=71 error code=5 reason=\"Data after `Connection: close`\""
+    }
+  ],
+  "id": "186-http-1-1-with-keep-alive-disabled-content-length"
+}

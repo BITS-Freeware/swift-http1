@@ -1,0 +1,62 @@
+{
+  "file": "test/request/method.md",
+  "name": "REPORT request",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "UkVQT1JUIC90ZXN0IEhUVFAvMS4xDQoNCg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=6 span[method]=\"REPORT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=6 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=7 len=5 span[url]=\"/test\""
+    },
+    {
+      "kind": "text",
+      "value": "off=13 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=17 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=18 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=21 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=25 headers complete method=20 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=25 message complete"
+    }
+  ],
+  "id": "083-report-request"
+}

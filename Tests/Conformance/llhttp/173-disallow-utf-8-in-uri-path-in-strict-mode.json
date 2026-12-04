@@ -1,0 +1,34 @@
+{
+  "file": "test/request/uri.md",
+  "name": "Disallow UTF-8 in URI path in strict mode",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": true,
+  "pause": null,
+  "skipBody": false,
+  "input": "R0VUIC/OtMK2L860dC9wb3BlP3E9MSNuYXJmIEhUVFAvMS4xDQpIb3N0OiBnaXRodWIuY29tDQoNCg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 error code=7 reason=\"Invalid char in url path\""
+    }
+  ],
+  "id": "173-disallow-utf-8-in-uri-path-in-strict-mode"
+}

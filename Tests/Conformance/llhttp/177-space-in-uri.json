@@ -1,0 +1,46 @@
+{
+  "file": "test/request/uri.md",
+  "name": "Space in URI",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": true,
+  "pause": null,
+  "skipBody": false,
+  "input": "R0VUIC9mb28gYmFyLyBIVFRQLzEuMQ0KDQoNCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=4 span[url]=\"/foo\""
+    },
+    {
+      "kind": "text",
+      "value": "off=9 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=9 len=0 span[protocol]=\"\""
+    },
+    {
+      "kind": "text",
+      "value": "off=9 error code=8 reason=\"Expected HTTP/, RTSP/ or ICE/\""
+    }
+  ],
+  "id": "177-space-in-uri"
+}

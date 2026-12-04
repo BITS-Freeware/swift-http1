@@ -1,0 +1,150 @@
+{
+  "file": "test/request/content-length.md",
+  "name": "Content-Length reset when no body is received",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": true,
+  "input": "UFVUIC91cmwgSFRUUC8xLjENCkNvbnRlbnQtTGVuZ3RoOiAxMjMNCg0KUE9TVCAvdXJsIEhUVFAvMS4xDQpDb250ZW50LUxlbmd0aDogNDU2DQoNCg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"PUT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=4 span[url]=\"/url\""
+    },
+    {
+      "kind": "text",
+      "value": "off=9 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=9 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=13 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=14 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=17 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=19 len=14 span[header_field]=\"Content-Length\""
+    },
+    {
+      "kind": "text",
+      "value": "off=34 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=35 len=3 span[header_value]=\"123\""
+    },
+    {
+      "kind": "text",
+      "value": "off=40 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=42 headers complete method=4 v=1/1 flags=20 content_length=123"
+    },
+    {
+      "kind": "text",
+      "value": "off=42 skip body"
+    },
+    {
+      "kind": "text",
+      "value": "off=42 message complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=42 reset"
+    },
+    {
+      "kind": "text",
+      "value": "off=42 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=42 len=4 span[method]=\"POST\""
+    },
+    {
+      "kind": "text",
+      "value": "off=46 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=47 len=4 span[url]=\"/url\""
+    },
+    {
+      "kind": "text",
+      "value": "off=52 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=52 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=56 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=57 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=60 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=62 len=14 span[header_field]=\"Content-Length\""
+    },
+    {
+      "kind": "text",
+      "value": "off=77 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=78 len=3 span[header_value]=\"456\""
+    },
+    {
+      "kind": "text",
+      "value": "off=83 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=85 headers complete method=3 v=1/1 flags=20 content_length=456"
+    },
+    {
+      "kind": "text",
+      "value": "off=85 skip body"
+    },
+    {
+      "kind": "text",
+      "value": "off=85 message complete"
+    }
+  ],
+  "id": "041-content-length-reset-when-no-body-is-received"
+}

@@ -1,0 +1,116 @@
+{
+  "file": "test/response/transfer-encoding.md",
+  "name": "Invalid OBS fold after chunked value",
+  "kind": "response",
+  "finish": false,
+  "lenient": [
+    "lenientHeaders"
+  ],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC8xLjEgMjAwIE9LDQpUcmFuc2Zlci1FbmNvZGluZzogY2h1bmtlZA0KICBhYmMNCg0KNQ0KV29ybGQNCjANCg0KDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=2 span[status]=\"OK\""
+    },
+    {
+      "kind": "text",
+      "value": "off=17 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=17 len=17 span[header_field]=\"Transfer-Encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=35 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=36 len=7 span[header_value]=\"chunked\""
+    },
+    {
+      "kind": "text",
+      "value": "off=45 len=5 span[header_value]=\"  abc\""
+    },
+    {
+      "kind": "text",
+      "value": "off=52 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=54 headers complete status=200 v=1/1 flags=200 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=54 len=1 span[body]=\"5\""
+    },
+    {
+      "kind": "text",
+      "value": "off=55 len=1 span[body]=cr"
+    },
+    {
+      "kind": "text",
+      "value": "off=56 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=57 len=5 span[body]=\"World\""
+    },
+    {
+      "kind": "text",
+      "value": "off=62 len=1 span[body]=cr"
+    },
+    {
+      "kind": "text",
+      "value": "off=63 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=64 len=1 span[body]=\"0\""
+    },
+    {
+      "kind": "text",
+      "value": "off=65 len=1 span[body]=cr"
+    },
+    {
+      "kind": "text",
+      "value": "off=66 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=67 len=1 span[body]=cr"
+    },
+    {
+      "kind": "text",
+      "value": "off=68 len=1 span[body]=lf"
+    }
+  ],
+  "id": "265-invalid-obs-fold-after-chunked-value"
+}

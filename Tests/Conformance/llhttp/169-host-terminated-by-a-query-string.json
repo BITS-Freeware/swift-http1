@@ -1,0 +1,62 @@
+{
+  "file": "test/request/uri.md",
+  "name": "Host terminated by a query string",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "R0VUIGh0dHA6Ly9oeXBub3RvYWQub3JnP2hhaWw9YWxsIEhUVFAvMS4xDQoNCg0KDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=29 span[url]=\"http://hypnotoad.org?hail=all\""
+    },
+    {
+      "kind": "text",
+      "value": "off=34 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=34 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=38 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=39 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=42 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=46 headers complete method=1 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=46 message complete"
+    }
+  ],
+  "id": "169-host-terminated-by-a-query-string"
+}

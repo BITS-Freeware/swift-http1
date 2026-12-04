@@ -1,0 +1,48 @@
+{
+  "file": "test/request/sample.md",
+  "name": "No HTTP version with bare LF (lenient)",
+  "kind": "request",
+  "finish": false,
+  "lenient": [
+    "lenientOptionalCrBeforeLf"
+  ],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "R0VUIC8KCg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=1 span[url]=\"/\""
+    },
+    {
+      "kind": "text",
+      "value": "off=6 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=7 headers complete method=1 v=0/9 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=7 message complete"
+    }
+  ],
+  "id": "124-no-http-version-with-bare-lf-lenient"
+}

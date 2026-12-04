@@ -1,0 +1,98 @@
+{
+  "file": "test/request/uri.md",
+  "name": "Underscore in hostname",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "Q09OTkVDVCBob21lXzAubmV0c2NhcGUuY29tOjQ0MyBIVFRQLzEuMA0KVXNlci1hZ2VudDogTW96aWxsYS8xLjFODQpQcm94eS1hdXRob3JpemF0aW9uOiBiYXNpYyBhR1ZzYkc4NmQyOXliR1E9DQoNCg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=7 span[method]=\"CONNECT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=7 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=8 len=23 span[url]=\"home_0.netscape.com:443\""
+    },
+    {
+      "kind": "text",
+      "value": "off=32 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=32 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=36 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=37 len=3 span[version]=\"1.0\""
+    },
+    {
+      "kind": "text",
+      "value": "off=40 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=42 len=10 span[header_field]=\"User-agent\""
+    },
+    {
+      "kind": "text",
+      "value": "off=53 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=54 len=12 span[header_value]=\"Mozilla/1.1N\""
+    },
+    {
+      "kind": "text",
+      "value": "off=68 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=68 len=19 span[header_field]=\"Proxy-authorization\""
+    },
+    {
+      "kind": "text",
+      "value": "off=88 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=89 len=22 span[header_value]=\"basic aGVsbG86d29ybGQ=\""
+    },
+    {
+      "kind": "text",
+      "value": "off=113 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=115 headers complete method=5 v=1/0 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=115 message complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=115 error code=22 reason=\"Pause on CONNECT/Upgrade\""
+    }
+  ],
+  "id": "175-underscore-in-hostname"
+}

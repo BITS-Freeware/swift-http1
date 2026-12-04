@@ -1,0 +1,50 @@
+{
+  "file": "test/request/invalid.md",
+  "name": "HTTP protocol and ANNOUNCE method",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "QU5OT1VOQ0UgL211c2ljL3N3ZWV0L211c2ljIEhUVFAvMS4wDQpIb3N0OiBleGFtcGxlLmNvbQ0KDQoNCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=8 span[method]=\"ANNOUNCE\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=9 len=18 span[url]=\"/music/sweet/music\""
+    },
+    {
+      "kind": "text",
+      "value": "off=28 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=28 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=32 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=32 error code=8 reason=\"Invalid method for HTTP/x.x request\""
+    }
+  ],
+  "id": "050-http-protocol-and-announce-method"
+}

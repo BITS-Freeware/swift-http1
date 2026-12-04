@@ -1,0 +1,46 @@
+{
+  "file": "test/request/invalid.md",
+  "name": "ICE protocol, but not really",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "R0VUIC9tdXNpYy9zd2VldC9tdXNpYyBJSFRUUC8xLjANCkhvc3Q6IGV4YW1wbGUuY29tDQoNCg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=18 span[url]=\"/music/sweet/music\""
+    },
+    {
+      "kind": "text",
+      "value": "off=23 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=23 len=1 span[protocol]=\"I\""
+    },
+    {
+      "kind": "text",
+      "value": "off=24 error code=8 reason=\"Expected HTTP/, RTSP/ or ICE/\""
+    }
+  ],
+  "id": "048-ice-protocol-but-not-really"
+}

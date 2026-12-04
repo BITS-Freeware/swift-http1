@@ -1,0 +1,218 @@
+{
+  "file": "test/response/sample.md",
+  "name": "amazon.com",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC8xLjEgMzAxIE1vdmVkUGVybWFuZW50bHkNCkRhdGU6IFdlZCwgMTUgTWF5IDIwMTMgMTc6MDY6MzMgR01UDQpTZXJ2ZXI6IFNlcnZlcg0KeC1hbXotaWQtMTogMEdQSEtYU0pRODI2Uks3R1pFQjINCnAzcDogcG9saWN5cmVmPSJodHRwOi8vd3d3LmFtYXpvbi5jb20vdzNjL3AzcC54bWwiLENQPSJDQU8gRFNQIExBVyBDVVIgQURNIElWQW8gSVZEbyBDT05vIE9UUG8gT1VSIERFTGkgUFVCaSBPVFJpIEJVUyBQSFkgT05MIFVOSSBQVVIgRklOIENPTSBOQVYgSU5UIERFTSBDTlQgU1RBIEhFQSBQUkUgTE9DIEdPViBPVEMgIg0KeC1hbXotaWQtMjogU1RONjlWWnhJRlN6OVlKTGJ6MUdEYnhwYmpHNlFqbW1xNUUzRHhSaE9VdytFdDBwNGhyN2MvUThxTmN4NG9BRA0KTG9jYXRpb246IGh0dHA6Ly93d3cuYW1hem9uLmNvbS9EYW4tQnJvd24vZS9CMDAwQVA5RFNVL3JlZj1zOV9wb3BfZ3dfYWwxP19lbmNvZGluZz1VVEY4JnJlZmluZW1lbnRJZD02MTgwNzMwMTEmcGZfcmRfbT1BVFZQREtJS1gwREVSJnBmX3JkX3M9Y2VudGVyLTImcGZfcmRfcj0wU0hZWTVCWlhOM0tSMjBCTkZBWSZwZl9yZF90PTEwMSZwZl9yZF9wPTEyNjMzNDA5MjImcGZfcmRfaT01MDc4NDYNClZhcnk6IEFjY2VwdC1FbmNvZGluZyxVc2VyLUFnZW50DQpDb250ZW50LVR5cGU6IHRleHQvaHRtbDsgY2hhcnNldD1JU08tODg1OS0xDQpUcmFuc2Zlci1FbmNvZGluZzogY2h1bmtlZA0KDQoxDQoKDQowDQoNCg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=16 span[status]=\"MovedPermanently\""
+    },
+    {
+      "kind": "text",
+      "value": "off=31 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=31 len=4 span[header_field]=\"Date\""
+    },
+    {
+      "kind": "text",
+      "value": "off=36 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=37 len=29 span[header_value]=\"Wed, 15 May 2013 17:06:33 GMT\""
+    },
+    {
+      "kind": "text",
+      "value": "off=68 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=68 len=6 span[header_field]=\"Server\""
+    },
+    {
+      "kind": "text",
+      "value": "off=75 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=76 len=6 span[header_value]=\"Server\""
+    },
+    {
+      "kind": "text",
+      "value": "off=84 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=84 len=10 span[header_field]=\"x-amz-id-1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=95 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=96 len=20 span[header_value]=\"0GPHKXSJQ826RK7GZEB2\""
+    },
+    {
+      "kind": "text",
+      "value": "off=118 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=118 len=3 span[header_field]=\"p3p\""
+    },
+    {
+      "kind": "text",
+      "value": "off=122 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=123 len=178 span[header_value]=\"policyref=\"http://www.amazon.com/w3c/p3p.xml\",CP=\"CAO DSP LAW CUR ADM IVAo IVDo CONo OTPo OUR DELi PUBi OTRi BUS PHY ONL UNI PUR FIN COM NAV INT DEM CNT STA HEA PRE LOC GOV OTC \"\""
+    },
+    {
+      "kind": "text",
+      "value": "off=303 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=303 len=10 span[header_field]=\"x-amz-id-2\""
+    },
+    {
+      "kind": "text",
+      "value": "off=314 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=315 len=64 span[header_value]=\"STN69VZxIFSz9YJLbz1GDbxpbjG6Qjmmq5E3DxRhOUw+Et0p4hr7c/Q8qNcx4oAD\""
+    },
+    {
+      "kind": "text",
+      "value": "off=381 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=381 len=8 span[header_field]=\"Location\""
+    },
+    {
+      "kind": "text",
+      "value": "off=390 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=391 len=214 span[header_value]=\"http://www.amazon.com/Dan-Brown/e/B000AP9DSU/ref=s9_pop_gw_al1?_encoding=UTF8&refinementId=618073011&pf_rd_m=ATVPDKIKX0DER&pf_rd_s=center-2&pf_rd_r=0SHYY5BZXN3KR20BNFAY&pf_rd_t=101&pf_rd_p=1263340922&pf_rd_i=507846\""
+    },
+    {
+      "kind": "text",
+      "value": "off=607 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=607 len=4 span[header_field]=\"Vary\""
+    },
+    {
+      "kind": "text",
+      "value": "off=612 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=613 len=26 span[header_value]=\"Accept-Encoding,User-Agent\""
+    },
+    {
+      "kind": "text",
+      "value": "off=641 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=641 len=12 span[header_field]=\"Content-Type\""
+    },
+    {
+      "kind": "text",
+      "value": "off=654 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=655 len=29 span[header_value]=\"text/html; charset=ISO-8859-1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=686 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=686 len=17 span[header_field]=\"Transfer-Encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=704 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=705 len=7 span[header_value]=\"chunked\""
+    },
+    {
+      "kind": "text",
+      "value": "off=714 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=716 headers complete status=301 v=1/1 flags=208 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=719 chunk header len=1"
+    },
+    {
+      "kind": "text",
+      "value": "off=719 len=1 span[body]=lf"
+    },
+    {
+      "kind": "text",
+      "value": "off=722 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=725 chunk header len=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=727 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=727 message complete"
+    }
+  ],
+  "id": "240-amazon-com"
+}

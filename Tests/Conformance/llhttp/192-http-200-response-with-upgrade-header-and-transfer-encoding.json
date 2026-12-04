@@ -1,0 +1,134 @@
+{
+  "file": "test/response/connection.md",
+  "name": "HTTP 200 response with Upgrade header and Transfer-Encoding",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC8xLjEgMjAwIE9LDQpDb25uZWN0aW9uOiB1cGdyYWRlDQpVcGdyYWRlOiBoMmMNClRyYW5zZmVyLUVuY29kaW5nOiBjaHVua2VkDQoNCjINCmJvDQoyDQpkeQ0KMA0KDQoNCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=2 span[status]=\"OK\""
+    },
+    {
+      "kind": "text",
+      "value": "off=17 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=17 len=10 span[header_field]=\"Connection\""
+    },
+    {
+      "kind": "text",
+      "value": "off=28 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=29 len=7 span[header_value]=\"upgrade\""
+    },
+    {
+      "kind": "text",
+      "value": "off=38 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=38 len=7 span[header_field]=\"Upgrade\""
+    },
+    {
+      "kind": "text",
+      "value": "off=46 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=47 len=3 span[header_value]=\"h2c\""
+    },
+    {
+      "kind": "text",
+      "value": "off=52 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=52 len=17 span[header_field]=\"Transfer-Encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=70 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=71 len=7 span[header_value]=\"chunked\""
+    },
+    {
+      "kind": "text",
+      "value": "off=80 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=82 headers complete status=200 v=1/1 flags=21c content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=85 chunk header len=2"
+    },
+    {
+      "kind": "text",
+      "value": "off=85 len=2 span[body]=\"bo\""
+    },
+    {
+      "kind": "text",
+      "value": "off=89 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=92 chunk header len=2"
+    },
+    {
+      "kind": "text",
+      "value": "off=92 len=2 span[body]=\"dy\""
+    },
+    {
+      "kind": "text",
+      "value": "off=96 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=99 chunk header len=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=101 chunk complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=101 message complete"
+    }
+  ],
+  "id": "192-http-200-response-with-upgrade-header-and-transfer-encoding"
+}

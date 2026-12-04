@@ -1,0 +1,38 @@
+{
+  "file": "test/response/invalid.md",
+  "name": "Extra digit in HTTP major version #2",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC8xMS4xIDIwMCBPSw0KDQoNCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=1 span[version]=\"1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=6 error code=9 reason=\"Expected dot\""
+    }
+  ],
+  "id": "204-extra-digit-in-http-major-version-2"
+}

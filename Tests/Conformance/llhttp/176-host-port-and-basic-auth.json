@@ -1,0 +1,62 @@
+{
+  "file": "test/request/uri.md",
+  "name": "`host:port` and basic auth",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "R0VUIGh0dHA6Ly9hJTEyOmIhJiokQGh5cG5vdG9hZC5vcmc6MTIzNC90b3RvIEhUVFAvMS4xDQoNCg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=41 span[url]=\"http://a%12:b!&*$@hypnotoad.org:1234/toto\""
+    },
+    {
+      "kind": "text",
+      "value": "off=46 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=46 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=50 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=51 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=54 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=58 headers complete method=1 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=58 message complete"
+    }
+  ],
+  "id": "176-host-port-and-basic-auth"
+}

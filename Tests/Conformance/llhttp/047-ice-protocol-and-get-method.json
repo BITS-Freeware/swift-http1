@@ -1,0 +1,50 @@
+{
+  "file": "test/request/invalid.md",
+  "name": "ICE protocol and GET method",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "R0VUIC9tdXNpYy9zd2VldC9tdXNpYyBJQ0UvMS4wDQpIb3N0OiBleGFtcGxlLmNvbQ0KDQoNCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=18 span[url]=\"/music/sweet/music\""
+    },
+    {
+      "kind": "text",
+      "value": "off=23 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=23 len=3 span[protocol]=\"ICE\""
+    },
+    {
+      "kind": "text",
+      "value": "off=26 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=26 error code=8 reason=\"Expected SOURCE method for ICE/x.x request\""
+    }
+  ],
+  "id": "047-ice-protocol-and-get-method"
+}

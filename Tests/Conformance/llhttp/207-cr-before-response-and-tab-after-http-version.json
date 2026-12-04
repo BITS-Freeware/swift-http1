@@ -1,0 +1,42 @@
+{
+  "file": "test/response/invalid.md",
+  "name": "CR before response and tab after HTTP version",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "DUhUVFAvMS4xCTIwMCBPSw0KDQoNCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=1 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=1 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=5 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=6 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=9 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=9 error code=9 reason=\"Expected space after version\""
+    }
+  ],
+  "id": "207-cr-before-response-and-tab-after-http-version"
+}

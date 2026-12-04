@@ -1,0 +1,190 @@
+{
+  "file": "test/request/sample.md",
+  "name": "Firefox GET",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "R0VUIC9mYXZpY29uLmljbyBIVFRQLzEuMQ0KSG9zdDogMC4wLjAuMD01MDAwDQpVc2VyLUFnZW50OiBNb3ppbGxhLzUuMCAoWDExOyBVOyBMaW51eCBpNjg2OyBlbi1VUzsgcnY6MS45KSBHZWNrby8yMDA4MDYxMDE1IEZpcmVmb3gvMy4wDQpBY2NlcHQ6IHRleHQvaHRtbCxhcHBsaWNhdGlvbi94aHRtbCt4bWwsYXBwbGljYXRpb24veG1sO3E9MC45LCovKjtxPTAuOA0KQWNjZXB0LUxhbmd1YWdlOiBlbi11cyxlbjtxPTAuNQ0KQWNjZXB0LUVuY29kaW5nOiBnemlwLGRlZmxhdGUNCkFjY2VwdC1DaGFyc2V0OiBJU08tODg1OS0xLHV0Zi04O3E9MC43LCo7cT0wLjcNCktlZXAtQWxpdmU6IDMwMA0KQ29ubmVjdGlvbjoga2VlcC1hbGl2ZQ0KDQoNCg==",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=3 span[method]=\"GET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=3 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=4 len=12 span[url]=\"/favicon.ico\""
+    },
+    {
+      "kind": "text",
+      "value": "off=17 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=17 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=21 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=22 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=25 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=27 len=4 span[header_field]=\"Host\""
+    },
+    {
+      "kind": "text",
+      "value": "off=32 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=33 len=12 span[header_value]=\"0.0.0.0=5000\""
+    },
+    {
+      "kind": "text",
+      "value": "off=47 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=47 len=10 span[header_field]=\"User-Agent\""
+    },
+    {
+      "kind": "text",
+      "value": "off=58 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=59 len=76 span[header_value]=\"Mozilla/5.0 (X11; U; Linux i686; en-US; rv:1.9) Gecko/2008061015 Firefox/3.0\""
+    },
+    {
+      "kind": "text",
+      "value": "off=137 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=137 len=6 span[header_field]=\"Accept\""
+    },
+    {
+      "kind": "text",
+      "value": "off=144 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=145 len=63 span[header_value]=\"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\""
+    },
+    {
+      "kind": "text",
+      "value": "off=210 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=210 len=15 span[header_field]=\"Accept-Language\""
+    },
+    {
+      "kind": "text",
+      "value": "off=226 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=227 len=14 span[header_value]=\"en-us,en;q=0.5\""
+    },
+    {
+      "kind": "text",
+      "value": "off=243 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=243 len=15 span[header_field]=\"Accept-Encoding\""
+    },
+    {
+      "kind": "text",
+      "value": "off=259 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=260 len=12 span[header_value]=\"gzip,deflate\""
+    },
+    {
+      "kind": "text",
+      "value": "off=274 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=274 len=14 span[header_field]=\"Accept-Charset\""
+    },
+    {
+      "kind": "text",
+      "value": "off=289 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=290 len=30 span[header_value]=\"ISO-8859-1,utf-8;q=0.7,*;q=0.7\""
+    },
+    {
+      "kind": "text",
+      "value": "off=322 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=322 len=10 span[header_field]=\"Keep-Alive\""
+    },
+    {
+      "kind": "text",
+      "value": "off=333 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=334 len=3 span[header_value]=\"300\""
+    },
+    {
+      "kind": "text",
+      "value": "off=339 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=339 len=10 span[header_field]=\"Connection\""
+    },
+    {
+      "kind": "text",
+      "value": "off=350 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=351 len=10 span[header_value]=\"keep-alive\""
+    },
+    {
+      "kind": "text",
+      "value": "off=363 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=365 headers complete method=1 v=1/1 flags=1 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=365 message complete"
+    }
+  ],
+  "id": "116-firefox-get"
+}

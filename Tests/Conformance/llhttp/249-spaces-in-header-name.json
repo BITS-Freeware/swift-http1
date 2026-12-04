@@ -1,0 +1,82 @@
+{
+  "file": "test/response/sample.md",
+  "name": "Spaces in header name",
+  "kind": "response",
+  "finish": false,
+  "lenient": [],
+  "noScan": true,
+  "pause": null,
+  "skipBody": false,
+  "input": "SFRUUC8xLjEgMjAwIE9LDQpTZXJ2ZXI6IE1pY3Jvc29mdC1JSVMvNi4wDQpYLVBvd2VyZWQtQnk6IEFTUC5ORVQNCmVuLVVTIENvbnRlbnQtVHlwZTogdGV4dC94bWwNCkNvbnRlbnQtVHlwZTogdGV4dC94bWwNCkNvbnRlbnQtTGVuZ3RoOiAxNg0KRGF0ZTogRnJpLCAyMyBKdWwgMjAxMCAxODo0NTozOCBHTVQNCkNvbm5lY3Rpb246IGtlZXAtYWxpdmUNCg0KPHhtbD5oZWxsbzwveG1sPg0K",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=4 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=5 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=8 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=13 len=2 span[status]=\"OK\""
+    },
+    {
+      "kind": "text",
+      "value": "off=17 status complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=17 len=6 span[header_field]=\"Server\""
+    },
+    {
+      "kind": "text",
+      "value": "off=24 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=25 len=17 span[header_value]=\"Microsoft-IIS/6.0\""
+    },
+    {
+      "kind": "text",
+      "value": "off=44 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=44 len=12 span[header_field]=\"X-Powered-By\""
+    },
+    {
+      "kind": "text",
+      "value": "off=57 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=58 len=7 span[header_value]=\"ASP.NET\""
+    },
+    {
+      "kind": "text",
+      "value": "off=67 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=72 error code=10 reason=\"Invalid header token\""
+    }
+  ],
+  "id": "249-spaces-in-header-name"
+}

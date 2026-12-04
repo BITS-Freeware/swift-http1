@@ -1,0 +1,78 @@
+{
+  "file": "test/request/method.md",
+  "name": "PURGE request",
+  "kind": "request",
+  "finish": false,
+  "lenient": [],
+  "noScan": false,
+  "pause": null,
+  "skipBody": false,
+  "input": "UFVSR0UgL2ZpbGUudHh0IEhUVFAvMS4xDQpIb3N0OiB3d3cuZXhhbXBsZS5jb20NCg0KDQo=",
+  "expected": [
+    {
+      "kind": "text",
+      "value": ""
+    },
+    {
+      "kind": "text",
+      "value": "off=0 message begin"
+    },
+    {
+      "kind": "text",
+      "value": "off=0 len=5 span[method]=\"PURGE\""
+    },
+    {
+      "kind": "text",
+      "value": "off=5 method complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=6 len=9 span[url]=\"/file.txt\""
+    },
+    {
+      "kind": "text",
+      "value": "off=16 url complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=16 len=4 span[protocol]=\"HTTP\""
+    },
+    {
+      "kind": "text",
+      "value": "off=20 protocol complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=21 len=3 span[version]=\"1.1\""
+    },
+    {
+      "kind": "text",
+      "value": "off=24 version complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=26 len=4 span[header_field]=\"Host\""
+    },
+    {
+      "kind": "text",
+      "value": "off=31 header_field complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=32 len=15 span[header_value]=\"www.example.com\""
+    },
+    {
+      "kind": "text",
+      "value": "off=49 header_value complete"
+    },
+    {
+      "kind": "text",
+      "value": "off=51 headers complete method=29 v=1/1 flags=0 content_length=0"
+    },
+    {
+      "kind": "text",
+      "value": "off=51 message complete"
+    }
+  ],
+  "id": "089-purge-request"
+}
