@@ -12,6 +12,14 @@ let package = Package(
     ],
     targets: [
         .target(name: "HTTP1"),
-        .testTarget(name: "HTTP1Tests", dependencies: ["HTTP1"]),
+        .testTarget(
+            name: "HTTP1Tests",
+            dependencies: ["HTTP1"],
+            path: "Tests",
+            resources: [
+                .copy("Conformance/llhttp"),
+                .copy("Conformance/expected-failures.txt"),
+            ]
+        ),
     ]
 )
