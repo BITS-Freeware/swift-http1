@@ -19,3 +19,4 @@
   validation (origin/absolute/authority/asterisk), header-field parser,
   `Fields` type. 48 tests green (24 start-line, 13 header-field, 9 fields,
   1 smoke, 1 conformance). Covers RFC 9112 §2.3/§3/§4/§5 and RFC 9110 §5.
+  CI green (run 47554412448).
