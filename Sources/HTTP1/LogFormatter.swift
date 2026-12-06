@@ -12,8 +12,15 @@ public enum LogFormatter {
         switch event {
         case .messageBegin(let off):
             return "off=\(off) message begin"
-        case .span(let off, let len, let span, let value):
-            return "off=\(off) len=\(len) span[\(span.logName)]=\"\(value)\""
+        case .span(let off, let len, let span, let kind, let value):
+            switch kind {
+            case .value:
+                return "off=\(off) len=\(len) span[\(span.logName)]=\"\(value)\""
+            case .cr:
+                return "off=\(off) len=1 span[\(span.logName)]=cr"
+            case .lf:
+                return "off=\(off) len=1 span[\(span.logName)]=lf"
+            }
         case .methodComplete(let off):
             return "off=\(off) method complete"
         case .urlComplete(let off):
@@ -28,8 +35,15 @@ public enum LogFormatter {
             return "off=\(off) header_field complete"
         case .headerValueComplete(let off):
             return "off=\(off) header_value complete"
-        case .headersComplete(let off, let method, let major, let minor, let flags, let contentLength):
-            return "off=\(off) headers complete method=\(method) v=\(major)/\(minor) flags=\(flagsHex(flags)) content_length=\(contentLength)"
+        case .headersComplete(let off, let kind, let method, let status, let major, let minor, let flags, let contentLength):
+            let first: String
+            switch kind {
+            case .request:
+                first = "method=\(method)"
+            case .response:
+                first = "status=\(status)"
+            }
+            return "off=\(off) headers complete \(first) v=\(major)/\(minor) flags=\(flagsHex(flags)) content_length=\(contentLength)"
         case .messageComplete(let off):
             return "off=\(off) message complete"
         case .chunkHeader(let off, let len):

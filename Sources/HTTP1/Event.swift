@@ -30,6 +30,24 @@ public enum Span: Equatable {
     }
 }
 
+/// Whether a `headersComplete` event is for a request (logs `method=`) or a
+/// response (logs `status=`), matching llhttp's fixture callback.
+public enum HeaderKind: Equatable {
+    case request
+    case response
+}
+
+/// How a span's bytes are rendered in the log line.
+///
+/// llhttp's `llparse__print_span` splits a span at CR/LF: each run of other
+/// bytes is logged quoted (`span[name]="..."`), and each CR or LF byte is
+/// logged on its own unquoted line (`span[name]=cr` / `span[name]=lf`).
+public enum SpanKind: Equatable {
+    case value
+    case cr
+    case lf
+}
+
 /// A single parser event, matching one line of llhttp's test log.
 ///
 /// Each event carries the byte offset (`off`) at which it occurs, matching
@@ -42,7 +60,7 @@ public enum Span: Equatable {
 /// - `finish`: no offset (`off=NULL`).
 public enum Event: Equatable {
     case messageBegin(off: Int)
-    case span(off: Int, len: Int, Span, String)
+    case span(off: Int, len: Int, Span, SpanKind, String)
     case methodComplete(off: Int)
     case urlComplete(off: Int)
     case protocolComplete(off: Int)
@@ -50,7 +68,7 @@ public enum Event: Equatable {
     case statusComplete(off: Int)
     case headerFieldComplete(off: Int)
     case headerValueComplete(off: Int)
-    case headersComplete(off: Int, method: Int, versionMajor: Int, versionMinor: Int, flags: Int, contentLength: Int)
+    case headersComplete(off: Int, kind: HeaderKind, method: Int, status: Int, versionMajor: Int, versionMinor: Int, flags: Int, contentLength: Int)
     case messageComplete(off: Int)
     case chunkHeader(off: Int, len: Int)
     case chunkExtensionNameComplete(off: Int)
