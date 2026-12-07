@@ -137,7 +137,9 @@ GOTO_RE = re.compile(r"goto\s+(s_n_llhttp__internal__n_[a-z0-9_]+|s_error|s_star
 
 
 def _case_inc(inner):
-    return re.search(r"\bp\s*\+\s*1\s*;", inner) is not None
+    # llhttp's generated C advances the pointer with `p++;` (not `p += 1;`).
+    # Match both forms so no byte/lookup state silently drops its advance.
+    return re.search(r"\bp\s*(\+\+|\+\s*1)\s*;", inner) is not None
 
 
 def parse_byte_match(body):
@@ -242,7 +244,11 @@ def parse_span_end(body):
     cb = m.group(1)
     gm = GOTO_RE.search(body)
     next_state = gm.group(1) if gm else None
-    return (cb, next_state)
+    # span_end states consume one byte before the goto (e.g. the colon in
+    # span_end_llhttp__on_header_field_1). Record the increment so the
+    # generated state advances p.
+    inc = re.search(r"\bp\s*(\+\+|\+\s*1)\s*;", body) is not None
+    return (cb, next_state, inc)
 
 
 def parse_error(body):
@@ -427,6 +433,8 @@ def main():
     out.append("    var current: LLMachineState")
     out.append("    var emit: ((Event) -> Void)? = nil")
     out.append("    var bytes: [UInt8] = []")
+    out.append("    var skipBody: Bool = false")
+    out.append("    var pauseCallback: String? = nil")
     out.append("")
     out.append("    init(type: Int, lenientFlags: Int) {")
     out.append("        self.type = type")
@@ -446,7 +454,6 @@ def main():
     out.append("        while p < end {")
     out.append("            let next = self.step(state, &p, end, &match)")
     out.append("            if next == .error {")
-    out.append("                self.current = .error")
     out.append("                return self.error")
     out.append("            }")
     out.append("            state = next")
@@ -530,7 +537,7 @@ def main():
             out.append("            self.spanCb0 = %s" % swift_str(cb))
             out.append("            return .%s" % swift_state_name(next_state))
         elif kind == "span_end":
-            cb, next_state = info
+            cb, next_state, inc = info
             out.append("            let start = self.spanPos0 ?? p")
             out.append("            self.spanPos0 = nil")
             out.append("            let err = self.spanInvoke(%s, start: start, p: p)" % swift_str(cb))
@@ -540,6 +547,8 @@ def main():
             out.append("                self.current = .%s" % swift_state_name(next_state))
             out.append("                return .error")
             out.append("            }")
+            if inc:
+                out.append("            p += 1")
             out.append("            return .%s" % swift_state_name(next_state))
         elif kind == "consume_content_length":
             (next_state,) = info
@@ -640,6 +649,10 @@ def main():
     out.append("            emit?(.headersComplete(off: p, kind: .request, method: self.method, status: 0, versionMajor: self.httpMajor, versionMinor: self.httpMinor, flags: self.flags, contentLength: self.contentLength))")
     out.append("        } else {")
     out.append("            emit?(.headersComplete(off: p, kind: .response, method: 0, status: self.statusCode, versionMajor: self.httpMajor, versionMinor: self.httpMinor, flags: self.flags, contentLength: self.contentLength))")
+    out.append("        }")
+    out.append("        if self.skipBody {")
+    out.append("            emit?(.skipBody(off: p))")
+    out.append("            return 1")
     out.append("        }")
     out.append("        return 0")
     out.append("    }")
@@ -748,6 +761,31 @@ def main():
     for name, bit in sorted(lenient_bits.items()):
         suffix = name[len("llhttp__internal__c_test_lenient_flags"):]
         out.append(f"    private func hTestLenientFlags{suffix}(p: Int) -> Int {{ (self.lenientFlags & {bit}) == {bit} ? 1 : 0 }}")
+    out.append("    private func hTestFlags(p: Int) -> Int { (self.flags & 128) == 128 ? 1 : 0 }")
+    out.append("    private func hTestFlags2(p: Int) -> Int { (self.flags & 32) == 32 ? 1 : 0 }")
+    out.append("    private func hTestFlags3(p: Int) -> Int { (self.flags & 8) == 8 ? 1 : 0 }")
+    out.append("    private func hTestFlags4(p: Int) -> Int { (self.flags & 512) == 512 ? 1 : 0 }")
+    out.append("    private func hOrFlags1(p: Int) -> Int { self.flags |= 64; return 0 }")
+    out.append("    private func hOrFlags5(p: Int) -> Int { self.flags |= 1; return 0 }")
+    out.append("    private func hOrFlags6(p: Int) -> Int { self.flags |= 2; return 0 }")
+    out.append("    private func hOrFlags7(p: Int) -> Int { self.flags |= 4; return 0 }")
+    out.append("    private func hOrFlags8(p: Int) -> Int { self.flags |= 8; return 0 }")
+    out.append("    private func hOrFlags29(p: Int) -> Int { self.flags |= 32; return 0 }")
+    out.append("    private func hOrFlags30(p: Int) -> Int { self.flags |= 512; return 0 }")
+    out.append("    private func hOrFlags32(p: Int) -> Int { self.flags |= 16; return 0 }")
+    out.append("    private func hUpdateHeaderState(p: Int) -> Int { self.headerState = 1; return 0 }")
+    out.append("    private func hUpdateHeaderState1(p: Int) -> Int { self.headerState = 0; return 0 }")
+    out.append("    private func hUpdateHeaderState3(p: Int) -> Int { self.headerState = 6; return 0 }")
+    out.append("    private func hUpdateHeaderState8(p: Int) -> Int { self.headerState = 5; return 0 }")
+    out.append("    private func hUpdateHeaderState11(p: Int) -> Int { self.headerState = 7; return 0 }")
+    out.append("    private func hUpdateHeaderState12(p: Int) -> Int { self.headerState = 8; return 0 }")
+    out.append("    private func hUpdateHttpMajor(p: Int) -> Int { self.httpMajor = 0; return 0 }")
+    out.append("    private func hUpdateHttpMinor(p: Int) -> Int { self.httpMinor = 9; return 0 }")
+    out.append("    private func hUpdateInitialMessageCompleted(p: Int) -> Int { self.initialMessageCompleted = 1; return 0 }")
+    out.append("    private func hUpdateStatusCode(p: Int) -> Int { self.statusCode = 0; return 0 }")
+    out.append("    private func hUpdateType(p: Int) -> Int { self.type = 1; return 0 }")
+    out.append("    private func hUpdateType1(p: Int) -> Int { self.type = 2; return 0 }")
+    out.append("    private func hUpdateUpgrade(p: Int) -> Int { self.upgrade = 1; return 0 }")
     out.append("    private func hOrFlags(p: Int) -> Int { self.flags |= 128; return 0 }")
     out.append("    private func hAndFlags(p: Int) -> Int { self.flags &= -9; return 0 }")
     out.append("    private func hIsEqualUpgrade(p: Int) -> Int { self.upgrade == 1 ? 1 : 0 }")
@@ -757,6 +795,7 @@ def main():
 
     out.append("    // Dispatch: map a C callback/helper name to its Swift result.")
     out.append("    private func invoke(_ fn: String, p: Int, match: Int) -> Int {")
+    out.append("        if self.pauseCallback == fn { return 21 }")
     out.append("        switch fn {")
     out.append("        case \"llhttp__on_message_begin\": return cbMessageBegin(p: p)")
     out.append("        case \"llhttp__on_message_complete\": return cbMessageComplete(p: p)")
@@ -796,6 +835,31 @@ def main():
     for name, _bit in sorted(lenient_bits.items()):
         suffix = name[len("llhttp__internal__c_test_lenient_flags"):]
         out.append(f'        case "{name}": return hTestLenientFlags{suffix}(p: p)')
+    out.append("        case \"llhttp__internal__c_test_flags\": return hTestFlags(p: p)")
+    out.append("        case \"llhttp__internal__c_test_flags_2\": return hTestFlags2(p: p)")
+    out.append("        case \"llhttp__internal__c_test_flags_3\": return hTestFlags3(p: p)")
+    out.append("        case \"llhttp__internal__c_test_flags_4\": return hTestFlags4(p: p)")
+    out.append("        case \"llhttp__internal__c_or_flags_1\": return hOrFlags1(p: p)")
+    out.append("        case \"llhttp__internal__c_or_flags_5\": return hOrFlags5(p: p)")
+    out.append("        case \"llhttp__internal__c_or_flags_6\": return hOrFlags6(p: p)")
+    out.append("        case \"llhttp__internal__c_or_flags_7\": return hOrFlags7(p: p)")
+    out.append("        case \"llhttp__internal__c_or_flags_8\": return hOrFlags8(p: p)")
+    out.append("        case \"llhttp__internal__c_or_flags_29\": return hOrFlags29(p: p)")
+    out.append("        case \"llhttp__internal__c_or_flags_30\": return hOrFlags30(p: p)")
+    out.append("        case \"llhttp__internal__c_or_flags_32\": return hOrFlags32(p: p)")
+    out.append("        case \"llhttp__internal__c_update_header_state\": return hUpdateHeaderState(p: p)")
+    out.append("        case \"llhttp__internal__c_update_header_state_1\": return hUpdateHeaderState1(p: p)")
+    out.append("        case \"llhttp__internal__c_update_header_state_3\": return hUpdateHeaderState3(p: p)")
+    out.append("        case \"llhttp__internal__c_update_header_state_8\": return hUpdateHeaderState8(p: p)")
+    out.append("        case \"llhttp__internal__c_update_header_state_11\": return hUpdateHeaderState11(p: p)")
+    out.append("        case \"llhttp__internal__c_update_header_state_12\": return hUpdateHeaderState12(p: p)")
+    out.append("        case \"llhttp__internal__c_update_http_major\": return hUpdateHttpMajor(p: p)")
+    out.append("        case \"llhttp__internal__c_update_http_minor\": return hUpdateHttpMinor(p: p)")
+    out.append("        case \"llhttp__internal__c_update_initial_message_completed\": return hUpdateInitialMessageCompleted(p: p)")
+    out.append("        case \"llhttp__internal__c_update_status_code\": return hUpdateStatusCode(p: p)")
+    out.append("        case \"llhttp__internal__c_update_type\": return hUpdateType(p: p)")
+    out.append("        case \"llhttp__internal__c_update_type_1\": return hUpdateType1(p: p)")
+    out.append("        case \"llhttp__internal__c_update_upgrade\": return hUpdateUpgrade(p: p)")
     out.append('        case "llhttp__internal__c_or_flags": return hOrFlags(p: p)')
     out.append("        case \"llhttp__internal__c_and_flags\": return hAndFlags(p: p)")
     out.append("        case \"llhttp__internal__c_is_equal_upgrade\": return hIsEqualUpgrade(p: p)")

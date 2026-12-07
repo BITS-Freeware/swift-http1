@@ -68,9 +68,9 @@ public enum Event: Equatable {
     case statusComplete(off: Int)
     case headerFieldComplete(off: Int)
     case headerValueComplete(off: Int)
-    case headersComplete(off: Int, kind: HeaderKind, method: Int, status: Int, versionMajor: Int, versionMinor: Int, flags: Int, contentLength: Int)
+    case headersComplete(off: Int, kind: HeaderKind, method: Int, status: Int, versionMajor: Int, versionMinor: Int, flags: Int, contentLength: UInt64)
     case messageComplete(off: Int)
-    case chunkHeader(off: Int, len: Int)
+    case chunkHeader(off: Int, len: UInt64)
     case chunkExtensionNameComplete(off: Int)
     case chunkExtensionValueComplete(off: Int)
     case chunkComplete(off: Int)
@@ -122,22 +122,70 @@ public final class Parser {
     public let type: ParserType
     public let options: ParserOptions
 
+    private let machine: LLMachine
+    private var paused = false
+    private var errorState: (code: Int, reason: String)? = nil
+
+    /// When set, the parser emits a `skipBody` event after the headers
+    /// complete and treats the body as skipped, matching llhttp's test
+    /// fixture's skip-body mode.
+    public var skipBody: Bool = false {
+        didSet { machine.skipBody = skipBody }
+    }
+
+    /// When set, the named callback returns the pause code (21) instead of
+    /// its normal result, matching llhttp's test fixture's pause mode.
+    public var pauseCallback: String? = nil {
+        didSet { machine.pauseCallback = pauseCallback }
+    }
+
     public init(type: ParserType, options: ParserOptions = ParserOptions()) {
         self.type = type
         self.options = options
+        self.machine = LLMachine(type: type == .request ? 1 : 2, lenientFlags: options.lenientFlags)
     }
 
     /// Feed a chunk of bytes to the parser. Returns the events produced.
+    ///
+    /// A paused parser (one whose callback returned the pause code) resumes
+    /// from the pause point, matching llhttp's test fixture: the pause is
+    /// reported once, then parsing continues from the same byte.
     public func accept(_ bytes: [UInt8]) -> [Event] {
-        // M0 stub: no parser yet. Emits nothing.
-        _ = bytes
-        return []
+        var events: [Event] = []
+        machine.emit = { events.append($0) }
+        machine.bytes = bytes
+        var start = 0
+        let end = bytes.count
+        while start < end {
+            let code = machine.execute(start, end)
+            if code == 0 {
+                break
+            }
+            if code == 21 {
+                // HPE_PAUSED: report the pause, then resume from the pause
+                // point. The machine re-enters the paused state and reports
+                // again; the fixture's progress check stops that loop.
+                let pos = machine.errorPos
+                if self.paused && pos == start {
+                    break
+                }
+                self.paused = true
+                machine.error = 0
+                start = pos
+                continue
+            }
+            self.errorState = (code, machine.reason)
+            break
+        }
+        return events
     }
 
     /// Report the finish state. Call after the input is complete.
     public func finish() -> FinishState {
-        // M0 stub: no parser yet. Always unsafe.
-        .unsafe
+        if self.errorState != nil {
+            return .error
+        }
+        return FinishState(code: machine.finish) ?? .unsafe
     }
 }
 
@@ -145,4 +193,34 @@ public final class Parser {
 public enum ParserType: Equatable {
     case request
     case response
+}
+
+extension FinishState {
+    init?(code: Int) {
+        switch code {
+        case 0: self = .safe
+        case 1: self = .safeWithCallback
+        case 2: self = .unsafe
+        default: return nil
+        }
+    }
+}
+
+extension ParserOptions {
+    /// The llhttp lenient-flags bitmask for these options.
+    var lenientFlags: Int {
+        var f = 0
+        if lenientHeaders { f |= 1 }
+        if lenientChunkedLength { f |= 2 }
+        if lenientKeepAlive { f |= 4 }
+        if lenientTransferEncoding { f |= 8 }
+        if lenientVersion { f |= 16 }
+        if lenientDataAfterClose { f |= 32 }
+        if lenientOptionalLfAfterCr { f |= 64 }
+        if lenientOptionalCrlfAfterChunk { f |= 128 }
+        if lenientOptionalCrBeforeLf { f |= 256 }
+        if lenientSpacesAfterChunkSize { f |= 512 }
+        if lenientHeaderValueRelaxed { f |= 1024 }
+        return f
+    }
 }

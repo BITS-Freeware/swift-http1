@@ -3,7 +3,7 @@ import Foundation
 @testable import HTTP1
 
 /// A single converted llhttp conformance case.
-private struct ConformanceCase: Decodable {
+struct ConformanceCase: Decodable {
     struct ExpectedLine: Decodable {
         let kind: String
         let value: String
@@ -69,7 +69,7 @@ final class ConformanceTests: XCTestCase {
         }
     }
 
-    private static func conformanceDir() throws -> URL {
+    static func conformanceDir() throws -> URL {
         // The test target's path is Tests/, so the conformance data is at
         // Tests/Conformance/llhttp relative to the source root.
         #if SWIFT_PACKAGE
@@ -121,6 +121,12 @@ final class ConformanceTests: XCTestCase {
         }
         let options = Self.options(for: c)
         let parser = Parser(type: c.kind == "response" ? .response : .request, options: options)
+        if c.skipBody {
+            parser.skipBody = true
+        }
+        if let pause = c.pause {
+            parser.pauseCallback = Self.callbackName(for: pause)
+        }
         var events: [Event] = []
         events.append(contentsOf: parser.accept(Array(inputBytes)))
         if c.finish {
@@ -142,7 +148,14 @@ final class ConformanceTests: XCTestCase {
         return (false, detail)
     }
 
-    private static func options(for c: ConformanceCase) -> ParserOptions {
+    /// Map a case's pause name (e.g. `on_header_value_complete`) to the
+    /// llhttp callback name the machine dispatches (e.g.
+    /// `llhttp__on_header_value_complete`).
+    private static func callbackName(for pause: String) -> String {
+        "llhttp__" + pause
+    }
+
+    static func options(for c: ConformanceCase) -> ParserOptions {
         var o = ParserOptions()
         for name in c.lenient {
             switch name {
