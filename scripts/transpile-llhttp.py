@@ -818,7 +818,7 @@ def main():
     out.append("        let hasBody = (self.flags & 8) != 0 || self.contentLength > 0")
     out.append("        if (self.upgrade == 1 && (self.method == 5 || (self.flags & 64) != 0 || !hasBody)) || (self.type == 2 && self.statusCode == 101) { return 1 }")
     out.append("        if self.type == 2 && self.statusCode == 100 { return 0 }")
-    out.append("        if (self.flags & 64) != 0 || (self.type == 2 && (self.statusCode == 204 || self.statusCode == 304)) { return 0 }")
+    out.append("        if (self.flags & 64) != 0 || (self.type == 2 && (self.statusCode == 102 || self.statusCode == 103 || self.statusCode == 204 || self.statusCode == 304)) { return 0 }")
     out.append("        if (self.flags & 8) != 0 { return 2 }")
     out.append("        if (self.flags & 512) != 0 {")
     out.append("            if self.type == 1 && (self.lenientFlags & 2) == 0 && (self.lenientFlags & 8) == 0 { return 5 }")
