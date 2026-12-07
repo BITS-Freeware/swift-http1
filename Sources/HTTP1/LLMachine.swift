@@ -5482,6 +5482,54 @@ final class LLMachine {
     private func hIsEqualUpgrade(p: Int) -> Int { self.upgrade == 1 ? 1 : 0 }
     private func hIsEqualContentLength(p: Int) -> Int { self.contentLength == 0 ? 1 : 0 }
     private func hIsEqualMethod(p: Int) -> Int { self.method == 5 ? 1 : 0 }
+    private func hMessageNeedsEof() -> Int {
+        if self.type == 1 { return 0 }
+        if self.statusCode / 100 == 1 || self.statusCode == 204 || self.statusCode == 304 || (self.flags & 64) != 0 { return 0 }
+        if (self.flags & 512) != 0 && (self.flags & 8) == 0 { return 1 }
+        if (self.flags & 40) != 0 { return 0 }
+        return 1
+    }
+    private func hShouldKeepAlive() -> Int {
+        if self.httpMajor > 0 && self.httpMinor > 0 {
+            if (self.flags & 2) != 0 { return 0 }
+        } else {
+            if (self.flags & 1) == 0 { return 0 }
+        }
+        return self.hMessageNeedsEof() == 0 ? 1 : 0
+    }
+    private func hBeforeHeadersComplete(p: Int) -> Int {
+        if (self.flags & 16) != 0 && (self.flags & 4) != 0 {
+            self.upgrade = (self.type == 1 || self.statusCode == 101) ? 1 : 0
+        } else {
+            self.upgrade = (self.method == 5) ? 1 : 0
+        }
+        return 0
+    }
+    private func hAfterHeadersComplete(p: Int) -> Int {
+        let hasBody = (self.flags & 8) != 0 || self.contentLength > 0
+        if (self.upgrade == 1 && (self.method == 5 || (self.flags & 64) != 0 || !hasBody)) || (self.type == 2 && self.statusCode == 101) { return 1 }
+        if self.type == 2 && self.statusCode == 100 { return 0 }
+        if (self.flags & 64) != 0 || (self.type == 2 && (self.statusCode == 204 || self.statusCode == 304)) { return 0 }
+        if (self.flags & 8) != 0 { return 2 }
+        if (self.flags & 512) != 0 {
+            if self.type == 1 && (self.lenientFlags & 2) == 0 && (self.lenientFlags & 8) == 0 { return 5 }
+            return 4
+        }
+        if (self.flags & 32) == 0 {
+            if self.hMessageNeedsEof() == 0 { return 0 }
+            return 4
+        } else if self.contentLength == 0 {
+            return 0
+        } else {
+            return 3
+        }
+    }
+    private func hAfterMessageComplete(p: Int) -> Int {
+        let keepAlive = self.hShouldKeepAlive()
+        self.finish = 0
+        self.flags = 0
+        return keepAlive
+    }
 
     // Dispatch: map a C callback/helper name to its Swift result.
     private func invoke(_ fn: String, p: Int, match: Int) -> Int {
@@ -5501,6 +5549,9 @@ final class LLMachine {
         case "llhttp__on_chunk_extension_name_complete": return cbChunkExtensionNameComplete(p: p)
         case "llhttp__on_chunk_extension_value_complete": return cbChunkExtensionValueComplete(p: p)
         case "llhttp__on_headers_complete": return cbHeadersComplete(p: p)
+        case "llhttp__before_headers_complete": return hBeforeHeadersComplete(p: p)
+        case "llhttp__after_headers_complete": return hAfterHeadersComplete(p: p)
+        case "llhttp__after_message_complete": return hAfterMessageComplete(p: p)
         case "llhttp__on_chunk_header": return cbChunkHeader(p: p)
         case "llhttp__internal__c_load_method": return hLoadMethod(p: p)
         case "llhttp__internal__c_store_method": return hStoreMethod(p: p, match: match)

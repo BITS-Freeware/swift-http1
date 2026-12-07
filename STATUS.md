@@ -1,9 +1,11 @@
 # Status
 
 - **Current milestone:** M2 (Bodies and framing) — started.
-- **Last done:** M2 groundwork — transpiled llhttp state machine wired in (step/invoke
-  dispatch + flags/skipBody wiring); 68 stale expected-failure entries removed (all
-  now pass).
+- **Last done:** M2 groundwork — transpiler now emits missing top-level helpers
+  (`llhttp__before_headers_complete`, `llhttp__after_headers_complete`,
+  `llhttp__after_message_complete`, `llhttp_message_needs_eof`, `llhttp_should_keep_alive`);
+  one more stale expected-failure entry removed (204 status now passes). Conformance
+  harness green with 197 entries remaining.
 - **Next step:** M2 — wire the transpiled state machine into the parser and
   drive the conformance cases; bodies/framing (chunked, content-length,
   trailers).
@@ -15,8 +17,9 @@
 
 ## Log
 
-- 2026-12-07: M2 groundwork — transpiled llhttp state machine wired in; conformance
-  suite at 0 unexpected failures (68 stale expected-failures removed).
+- 2026-12-07: M2 groundwork — transpiler now emits the missing top-level helpers;
+  204-status case passes; conformance green with 197 expected-failure entries left
+  (down from 198).
 
 - 2026-12-04: repository set up with README, AGENTS, ROADMAP and STATUS.
 - 2026-12-04: M0 done — stub parser, event/log types, llhttp conformance

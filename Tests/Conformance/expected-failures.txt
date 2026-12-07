@@ -135,7 +135,6 @@
 179-http-1-0-with-keep-alive-and-eof-terminated-200-status M0: parser not implemented
 180-http-1-0-with-keep-alive-and-204-status M0: parser not implemented
 181-http-1-1-with-eof-terminated-200-status M0: parser not implemented
-182-http-1-1-with-204-status M0: parser not implemented
 183-http-1-1-with-keep-alive-disabled-and-204-status M0: parser not implemented
 184-http-1-1-with-malformed-close-continuation-and-204-status M0: parser not implemented
 185-http-1-1-with-keep-alive-disabled-content-length-lenient M0: parser not implemented
