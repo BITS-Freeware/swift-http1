@@ -5366,7 +5366,7 @@ final class LLMachine {
         default: return
         }
         if start == p {
-            emit?(.span(off: start, len: 0, span, .value, ""))
+            emit?(.span(off: start, len: 0, span, .value, []))
             return
         }
         var i = start
@@ -5382,15 +5382,15 @@ final class LLMachine {
             else if lf != -1 { e = lf }
             let len = e - i
             if len != 0 || (cr == -1 && lf == -1) {
-                let val = String(bytes: Array(bytes[i..<e]), encoding: .utf8) ?? ""
-                emit?(.span(off: i, len: len, span, .value, val))
+                let vals = Array(bytes[i..<e])
+                emit?(.span(off: i, len: len, span, .value, vals))
                 i = e
             }
             if lf != -1 && lf == e {
-                emit?(.span(off: i, len: 1, span, .lf, ""))
+                emit?(.span(off: i, len: 1, span, .lf, [0x0a]))
                 i += 1
             } else if cr != -1 && cr == e {
-                emit?(.span(off: i, len: 1, span, .cr, ""))
+                emit?(.span(off: i, len: 1, span, .cr, [0x0d]))
                 i += 1
             }
             if i == p { break }

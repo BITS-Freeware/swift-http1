@@ -62,7 +62,7 @@ public enum SpanKind: Equatable {
 /// - `finish`: no offset (`off=NULL`).
 public enum Event: Equatable {
     case messageBegin(off: Int)
-    case span(off: Int, len: Int, Span, SpanKind, String)
+    case span(off: Int, len: Int, Span, SpanKind, [UInt8])
     case methodComplete(off: Int)
     case urlComplete(off: Int)
     case protocolComplete(off: Int)
@@ -242,7 +242,7 @@ extension Event {
     func shifted(by k: Int) -> Event {
         switch self {
         case .messageBegin(let o): return .messageBegin(off: o + k)
-        case .span(let o, let l, let s, let kind, let v): return .span(off: o + k, len: l, s, kind, v)
+        case .span(let o, let l, let s, let kind, let bytes): return .span(off: o + k, len: l, s, kind, bytes)
         case .methodComplete(let o): return .methodComplete(off: o + k)
         case .urlComplete(let o): return .urlComplete(off: o + k)
         case .protocolComplete(let o): return .protocolComplete(off: o + k)

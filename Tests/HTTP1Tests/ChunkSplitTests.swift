@@ -12,7 +12,11 @@ final class ChunkSplitTests: XCTestCase {
     func testEverySplitPointGivesTheSameEvents() throws {
         var failures: [String] = []
         var checked = 0
-        for c in try Self.cases() where !c.noScan {
+        // llhttp marks these noScan; they still pass the split property,
+        // so they run too. The other noScan cases end in an error and are
+        // left out.
+        let noScanIncluded = ["130-extended-characters", "131-255-ascii-in-header-value", "250-non-ascii-in-status-line"]
+        for c in try Self.cases() where !c.noScan || noScanIncluded.contains(c.id) {
             guard let input = Data(base64Encoded: c.input).map(Array.init) else {
                 failures.append("\(c.id): input is not valid base64")
                 continue
@@ -63,9 +67,9 @@ final class ChunkSplitTests: XCTestCase {
     private static func joinSpanPieces(_ events: [Event]) -> [Event] {
         var out: [Event] = []
         for e in events {
-            if case .span(let o2, let l2, let s2, .value, let v2) = e, let last = out.last,
-               case .span(let o1, let l1, let s1, .value, let v1) = last, s1 == s2, o1 + l1 == o2 {
-                out[out.count - 1] = .span(off: o1, len: l1 + l2, s1, .value, v1 + v2)
+            if case .span(let o2, let l2, let s2, .value, let b2) = e, let last = out.last,
+               case .span(let o1, let l1, let s1, .value, let b1) = last, s1 == s2, o1 + l1 == o2 {
+                out[out.count - 1] = .span(off: o1, len: l1 + l2, s1, .value, b1 + b2)
                 continue
             }
             out.append(e)

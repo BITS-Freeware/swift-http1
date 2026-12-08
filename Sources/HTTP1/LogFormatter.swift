@@ -12,10 +12,10 @@ public enum LogFormatter {
         switch event {
         case .messageBegin(let off):
             return "off=\(off) message begin"
-        case .span(let off, let len, let span, let kind, let value):
+        case .span(let off, let len, let span, let kind, let bytes):
             switch kind {
             case .value:
-                return "off=\(off) len=\(len) span[\(span.logName)]=\"\(value)\""
+                return "off=\(off) len=\(len) span[\(span.logName)]=\"\(String(decoding: bytes, as: UTF8.self))\""
             case .cr:
                 return "off=\(off) len=1 span[\(span.logName)]=cr"
             case .lf:
