@@ -177,7 +177,8 @@ public final class MessageParser {
                 versionMajor = Int(parts[0]) ?? 0
                 versionMinor = Int(parts[1]) ?? 0
             }
-        case .span(_, _, .body, .value, let b):
+        case .span(_, _, .body, _, let b):
+            // Body spans split at CR/LF; accumulate every piece (value, cr, lf).
             body.append(contentsOf: b)
         case .span(_, _, .headerField, .value, let b):
             pendingName += String(decoding: b, as: UTF8.self)
