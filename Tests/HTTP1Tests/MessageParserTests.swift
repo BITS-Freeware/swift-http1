@@ -1,0 +1,54 @@
+import XCTest
+@testable import HTTP1
+
+final class MessageParserTests: XCTestCase {
+    func testSimpleRequest() {
+        let s = "GET /hello HTTP/1.1\r\nHost: example.com\r\n\r\n"
+        let mp = MessageParser(type: .request)
+        mp.accept(Array(s.utf8))
+        mp.finish()
+        let m = mp.message()
+        XCTAssertEqual(m.kind, .request)
+        XCTAssertEqual(m.method, "GET")
+        XCTAssertEqual(m.target, "/hello")
+        XCTAssertEqual(m.versionMajor, 1)
+        XCTAssertEqual(m.versionMinor, 1)
+        XCTAssertEqual(m.headers.first("Host"), "example.com")
+        XCTAssertTrue(m.finished)
+    }
+
+    func testSimpleResponseWithBody() {
+        let s = "HTTP/1.1 200 OK\r\nContent-Length: 5\r\n\r\nhello"
+        let mp = MessageParser(type: .response)
+        mp.accept(Array(s.utf8))
+        mp.finish()
+        let m = mp.message()
+        XCTAssertEqual(m.kind, .response)
+        XCTAssertEqual(m.status, 200)
+        XCTAssertEqual(m.reason, "OK")
+        XCTAssertEqual(String(decoding: m.body, as: UTF8.self), "hello")
+    }
+
+    func testChunkedWithTrailers() {
+        let s = "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nhello\r\n0\r\nX-Trailer: yes\r\n\r\n"
+        let mp = MessageParser(type: .response)
+        mp.accept(Array(s.utf8))
+        mp.finish()
+        let m = mp.message()
+        XCTAssertEqual(String(decoding: m.body, as: UTF8.self), "hello")
+        XCTAssertEqual(m.trailers?.first("X-Trailer"), "yes")
+        XCTAssertEqual(m.headers.first("Transfer-Encoding"), "chunked")
+    }
+
+    func testSplitAcrossChunks() {
+        let s = "HTTP/1.1 200 OK\r\nContent-Length: 5\r\n\r\nhello"
+        let bytes = Array(s.utf8)
+        let mp = MessageParser(type: .response)
+        mp.accept(Array(bytes[..<10]))
+        mp.accept(Array(bytes[10...]))
+        mp.finish()
+        let m = mp.message()
+        XCTAssertEqual(String(decoding: m.body, as: UTF8.self), "hello")
+        XCTAssertEqual(m.status, 200)
+    }
+}
