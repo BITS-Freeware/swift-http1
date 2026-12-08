@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M6 (Performance) — done. M7 (Docs + v0.1.0) next.
-- **Last done:** M6 — benchmark executable + docs/PERF.md; 91 tests green, DIAG 266/266, pushed (this commit).
-- **Next step:** M7 (README API guide + CHANGELOG + v0.1.0 tag).
+- **Current milestone:** M7 (Docs + v0.1.0) — README + CHANGELOG + tag v0.1.0.
+- **Last done:** M6 — benchmark executable + docs/PERF.md; 91 tests green, DIAG 266/266, pushed. M7 started — README rewritten with test-verified API examples, CHANGELOG.md added, version bumped to 0.1.0.
+- **Next step:** tag v0.1.0 and push, then list "Move to BITS-Freeware" under Needs the Maintainer.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
@@ -10,6 +10,7 @@
 - Nothing yet.
 
 ## Log
+- 2026-12-08: M7 — README rewritten (test-verified examples via ReadmeTests), CHANGELOG.md added, HTTP1.version bumped to 0.1.0, 99 tests green, DIAG 266/266
 - 2026-12-08: M6 — benchmark executable + docs/PERF.md; 91 tests green, DIAG 266/266, quick bench in check.sh
 - 2026-12-08: M5 — Limits struct + ParserOptions.strict + LimitChecker wired into MessageParser; 12 smuggling tests + 5k fuzz test added; 91 tests green, DIAG 266/266
 - 2026-12-08: M4 — Serializer + body-span accumulation fix; 78 tests green, DIAG 266/266, pushed 3672d38
