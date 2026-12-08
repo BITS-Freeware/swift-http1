@@ -13,6 +13,7 @@
 - Nothing yet.
 
 ## Log
+- 2026-12-08: M3 keep-alive/close — Message.shouldKeepAlive/closeRequested; 60 tests green, DIAG 266/266, pushed 0a4187d
 - 2026-12-08: M3 pipelined requests in one input stream — MessageParser.nextMessage() drains completed messages across reset; 57 tests green, DIAG 266/266, pushed ee31031
 
 - 2026-12-07: M2 closed — pauseCallback internal; STATUS updated.
