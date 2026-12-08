@@ -51,4 +51,16 @@ final class MessageParserTests: XCTestCase {
         XCTAssertEqual(String(decoding: m.body, as: UTF8.self), "hello")
         XCTAssertEqual(m.status, 200)
     }
+
+    func testPipelinedRequests() {
+        let p = MessageParser(type: .request)
+        let bytes = Array("GET /a HTTP/1.1\r\nHost: example.com\r\n\r\nGET /b HTTP/1.1\r\nHost: example.com\r\n\r\n".utf8)
+        p.accept(bytes)
+        p.finish()
+        let first = p.nextMessage()
+        let second = p.nextMessage()
+        XCTAssertEqual(first?.target, "/a")
+        XCTAssertEqual(second?.target, "/b")
+        XCTAssertNil(p.nextMessage())
+    }
 }

@@ -18,6 +18,10 @@ public struct Message: Equatable {
 
 /// High-level parser: feeds bytes to the fine-grained parser and builds
 /// a `Message` from the events. Strict mode is the default.
+///
+/// When the input stream carries several pipelined messages (HTTP keep-alive),
+/// the parser resets itself at each `reset` event. Call `nextMessage()` after
+/// `accept()` to drain each completed message in order.
 public final class MessageParser {
     private let machine: Parser
     private var kind: HeaderKind
@@ -40,6 +44,8 @@ public final class MessageParser {
     private var pendingValue = ""
     private var currentName: String? = nil
 
+    private var completedMessages: [Message] = []
+
     public init(type: ParserType = .request, options: ParserOptions = ParserOptions()) {
         self.machine = Parser(type: type, options: options)
         self.kind = type == .request ? .request : .response
@@ -57,6 +63,37 @@ public final class MessageParser {
         return finishState
     }
 
+    /// The next completed message, if any, in the order it was parsed.
+    /// Resets the internal state between calls.
+    public func nextMessage() -> Message? {
+        // Completed messages were pushed by `.reset` handling; the last
+        // message may still be in progress.
+        if !completedMessages.isEmpty {
+            return completedMessages.removeFirst()
+        }
+        // If the very last message completed before the stream ended, it has
+        // not been reset yet — return it and reset for the next call.
+        if finished {
+            let m = Message(
+                kind: kind,
+                method: kind == .request ? method : nil,
+                target: kind == .request ? target : nil,
+                status: kind == .response ? status : nil,
+                reason: kind == .response ? reason : nil,
+                versionMajor: versionMajor,
+                versionMinor: versionMinor,
+                headers: headers,
+                body: body,
+                trailers: inTrailers ? trailerFields : nil,
+                finished: true,
+                finishState: finishState
+            )
+            reset()
+            return m
+        }
+        return nil
+    }
+
     public func message() -> Message {
         Message(
             kind: kind,
@@ -72,6 +109,16 @@ public final class MessageParser {
             finished: finished,
             finishState: finishState
         )
+    }
+
+    private func reset() {
+        kind = machine.type == .request ? .request : .response
+        method = ""; target = ""; status = 0; reason = ""
+        versionMajor = 0; versionMinor = 0
+        headers = Fields(); body = []; trailerFields = Fields()
+        inTrailers = false; sawZeroChunk = false
+        finished = false; finishState = .unsafe
+        pendingName = ""; pendingValue = ""; currentName = nil
     }
 
     private func handle(_ e: Event) {
@@ -109,7 +156,6 @@ public final class MessageParser {
                 pendingValue = ""
             }
         case .chunkHeader(_, let len):
-            // Chunk with zero length = final chunk. Trailers follow.
             if len == 0 { sawZeroChunk = true; inTrailers = true }
         case .headersComplete(_, let kind, _, let s, let major, let minor, _, _):
             self.kind = kind
@@ -117,11 +163,27 @@ public final class MessageParser {
                 status = s
                 versionMajor = major
                 versionMinor = minor
-            } else {
-                // Request: version came from version span; keep.
             }
         case .messageComplete(_):
             finished = true
+        case .reset(_):
+            // A new message is being started; the previous one is complete.
+            let m = Message(
+                kind: kind,
+                method: kind == .request ? method : nil,
+                target: kind == .request ? target : nil,
+                status: kind == .response ? status : nil,
+                reason: kind == .response ? reason : nil,
+                versionMajor: versionMajor,
+                versionMinor: versionMinor,
+                headers: headers,
+                body: body,
+                trailers: inTrailers ? trailerFields : nil,
+                finished: true,
+                finishState: finishState
+            )
+            completedMessages.append(m)
+            reset()
         default:
             break
         }
