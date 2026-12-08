@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M5 (Safety: limits + fuzz + smuggling + docs/SECURITY.md) — in progress.
-- **Last done:** M5 groundwork — Limits struct, ParserOptions.strict/unlimited, LimitChecker wired into MessageParser; 91 tests green, DIAG 266/266.
-- **Next step:** Final check.sh + fuzz in quick mode; commit & push M5.
+- **Current milestone:** M5 (Safety) — done. M6 (Performance) next.
+- **Last done:** M5 — limits, strict option, fuzz + smuggling tests, docs/SECURITY.md; 91 tests green, DIAG 266/266, CI green, pushed 0c6e8ea.
+- **Next step:** M6 (Performance).
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
