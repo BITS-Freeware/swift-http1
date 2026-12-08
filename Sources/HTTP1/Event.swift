@@ -139,7 +139,7 @@ public final class Parser {
 
     /// When set, the named callback returns the pause code (21) instead of
     /// its normal result, matching llhttp's test fixture's pause mode.
-    public var pauseCallback: String? = nil {
+    var pauseCallback: String? = nil {
         didSet { machine.pauseCallback = pauseCallback }
     }
 
