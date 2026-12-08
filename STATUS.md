@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M5 (Safety) — done. M6 (Performance) next.
-- **Last done:** M5 — limits, strict option, fuzz + smuggling tests, docs/SECURITY.md; 91 tests green, DIAG 266/266, CI green, pushed 0c6e8ea.
-- **Next step:** M6 (Performance).
+- **Current milestone:** M6 (Performance) — done. M7 (Docs + v0.1.0) next.
+- **Last done:** M6 — benchmark executable + docs/PERF.md; 91 tests green, DIAG 266/266, pushed (this commit).
+- **Next step:** M7 (README API guide + CHANGELOG + v0.1.0 tag).
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
@@ -10,6 +10,7 @@
 - Nothing yet.
 
 ## Log
+- 2026-12-08: M6 — benchmark executable + docs/PERF.md; 91 tests green, DIAG 266/266, quick bench in check.sh
 - 2026-12-08: M5 — Limits struct + ParserOptions.strict + LimitChecker wired into MessageParser; 12 smuggling tests + 5k fuzz test added; 91 tests green, DIAG 266/266
 - 2026-12-08: M4 — Serializer + body-span accumulation fix; 78 tests green, DIAG 266/266, pushed 3672d38
 - 2026-12-08: M3 pipelined split-at-every-byte test; spans accumulate across chunk accepts; 64 tests green, DIAG 266/266, pushed ec92d8d

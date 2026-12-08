@@ -8,3 +8,7 @@ cd "$(dirname "$0")/.."
 swift build
 export HTTP1_FUZZ_INPUTS=${HTTP1_FUZZ_INPUTS:-5000}
 swift test
+
+# Quick benchmark in check.sh (full mode: HTTP1_BENCH_ITER=1000000).
+export HTTP1_BENCH_ITER=${HTTP1_BENCH_ITER:-10000}
+swift run --package-path . bench

@@ -12,6 +12,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "HTTP1"),
+        .executableTarget(name: "bench", dependencies: ["HTTP1"], path: "benchmarks"),
         .testTarget(
             name: "HTTP1Tests",
             dependencies: ["HTTP1"],
