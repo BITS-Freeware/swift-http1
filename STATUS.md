@@ -1,14 +1,11 @@
 # Status
 
 - **Current milestone:** M2 (Bodies and framing) — started.
-- **Last done:** M2 groundwork — transpiler now emits missing top-level helpers
-  (`llhttp__before_headers_complete`, `llhttp__after_headers_complete`,
-  `llhttp__after_message_complete`, `llhttp_message_needs_eof`, `llhttp_should_keep_alive`);
-  one more stale expected-failure entry removed (204 status now passes). Conformance
-  harness green with 197 entries remaining.
-- **Next step:** M2 — wire the transpiled state machine into the parser and
-  drive the conformance cases; bodies/framing (chunked, content-length,
-  trailers).
+- **Last done:** llhttp conformance at 266 of 266 with `expected-failures.txt`
+  empty, and the chunk-split property tested (`ChunkSplitTests`). The fixes were
+  in the transpiler, the fixture converter, and `Parser.accept` (decision 0003).
+- **Next step:** M2 step 1 in ROADMAP "How to do M2": spans carry bytes. Then
+  the high-level API (step 2), then close M2 (step 3).
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
@@ -17,6 +14,8 @@
 
 ## Log
 
+- 2026-12-08: llhttp cases 266 of 266 (from 69); transpiler, converter, and
+  pause fixes; chunk-split test added; llhttp license in THIRD_PARTY_NOTICES.md.
 - 2026-12-07: M2 groundwork — transpiler now emits the missing top-level helpers;
   204-status case passes; conformance green with 197 expected-failure entries left
   (down from 198).

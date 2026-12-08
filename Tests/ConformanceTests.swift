@@ -133,10 +133,7 @@ final class ConformanceTests: XCTestCase {
             events.append(.finish(code: parser.finish().code))
         }
 
-        // Filter empty lines from both sides. The parser never emits empty
-        // lines, and the only empty lines in the expected log are the
-        // markdown-fence artifact (the newline right after the ```log fence),
-        // which llhttp's own runner tolerates.
+        // Filter empty lines from both sides, as llhttp's own runner does.
         let produced = events.map { LogFormatter.line(for: $0) }.filter { !$0.isEmpty }
         let expected = c.expected.map { $0.value }.filter { !$0.isEmpty }
 
@@ -149,10 +146,16 @@ final class ConformanceTests: XCTestCase {
     }
 
     /// Map a case's pause name (e.g. `on_header_value_complete`) to the
-    /// llhttp callback name the machine dispatches (e.g.
-    /// `llhttp__on_header_value_complete`).
-    private static func callbackName(for pause: String) -> String {
-        "llhttp__" + pause
+    /// llhttp callback that returns the pause, as llhttp's
+    /// `test/fixtures/extra.c` does it. The two chunk-extension pause modes
+    /// pause in the `_complete` callback, not the span callback.
+    static func callbackName(for pause: String) -> String {
+        switch pause {
+        case "on_chunk_extension_name", "on_chunk_extension_value":
+            return "llhttp__" + pause + "_complete"
+        default:
+            return "llhttp__" + pause
+        }
     }
 
     static func options(for c: ConformanceCase) -> ParserOptions {

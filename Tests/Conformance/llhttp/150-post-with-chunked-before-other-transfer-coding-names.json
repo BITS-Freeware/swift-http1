@@ -7,12 +7,8 @@
   "noScan": true,
   "pause": null,
   "skipBody": false,
-  "input": "UE9TVCAvcG9zdF9pZGVudGl0eV9ib2R5X3dvcmxkP3E9c2VhcmNoI2hleSBIVFRQLzEuMQ0KQWNjZXB0OiAqLyoNClRyYW5zZmVyLUVuY29kaW5nOiBjaHVua2VkLCBkZWZsYXRlDQoNCldvcmxkDQo=",
+  "input": "UE9TVCAvcG9zdF9pZGVudGl0eV9ib2R5X3dvcmxkP3E9c2VhcmNoI2hleSBIVFRQLzEuMQ0KQWNjZXB0OiAqLyoNClRyYW5zZmVyLUVuY29kaW5nOiBjaHVua2VkLCBkZWZsYXRlDQoNCldvcmxk",
   "expected": [
-    {
-      "kind": "text",
-      "value": ""
-    },
     {
       "kind": "text",
       "value": "off=0 message begin"

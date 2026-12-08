@@ -9,12 +9,8 @@
   "noScan": false,
   "pause": null,
   "skipBody": false,
-  "input": "R0VUIC9kZW1vIEhUVFAvMS4xDQpIb3N0OiBleGFtcGxlLmNvbQ0KQ29ubmVjdGlvbjogU29tZXRoaW5nLA0KIFVwZ3JhZGUsICxLZWVwLUFsaXZlDQpTZWMtV2ViU29ja2V0LUtleTI6IDEyOTk4IDUgWTMgMSAgLlAwMA0KU2VjLVdlYlNvY2tldC1Qcm90b2NvbDogc2FtcGxlDQpVcGdyYWRlOiBXZWJTb2NrZXQNClNlYy1XZWJTb2NrZXQtS2V5MTogNCBAMSAgNDY1NDZ4VyUwbCAxIDUNCk9yaWdpbjogaHR0cDovL2V4YW1wbGUuY29tDQoNCkhvdCBkaWdnaXR5IGRvZ2cNCg==",
+  "input": "R0VUIC9kZW1vIEhUVFAvMS4xDQpIb3N0OiBleGFtcGxlLmNvbQ0KQ29ubmVjdGlvbjogU29tZXRoaW5nLA0KIFVwZ3JhZGUsICxLZWVwLUFsaXZlDQpTZWMtV2ViU29ja2V0LUtleTI6IDEyOTk4IDUgWTMgMSAgLlAwMA0KU2VjLVdlYlNvY2tldC1Qcm90b2NvbDogc2FtcGxlDQpVcGdyYWRlOiBXZWJTb2NrZXQNClNlYy1XZWJTb2NrZXQtS2V5MTogNCBAMSAgNDY1NDZ4VyUwbCAxIDUNCk9yaWdpbjogaHR0cDovL2V4YW1wbGUuY29tDQoNCkhvdCBkaWdnaXR5IGRvZ2c=",
   "expected": [
-    {
-      "kind": "text",
-      "value": ""
-    },
     {
       "kind": "text",
       "value": "off=0 message begin"

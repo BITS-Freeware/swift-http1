@@ -7,12 +7,8 @@
   "noScan": false,
   "pause": null,
   "skipBody": false,
-  "input": "DQpHRVQgL3Rlc3QgSFRUUC8xLjENCg0KDQo=",
+  "input": "DQpHRVQgL3Rlc3QgSFRUUC8xLjENCg0K",
   "expected": [
-    {
-      "kind": "text",
-      "value": ""
-    },
     {
       "kind": "text",
       "value": "off=2 message begin"
