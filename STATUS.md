@@ -1,11 +1,11 @@
 # Status
 
-- **Current milestone:** M2 (Bodies and framing) — started.
-- **Last done:** llhttp conformance at 266 of 266 with `expected-failures.txt`
-  empty, and the chunk-split property tested (`ChunkSplitTests`). The fixes were
-  in the transpiler, the fixture converter, and `Parser.accept` (decision 0003).
-- **Next step:** M2 step 1 in ROADMAP "How to do M2": spans carry bytes. Then
-  the high-level API (step 2), then close M2 (step 3).
+- **Current milestone:** M2 (Bodies and framing) — in progress.
+- **Last done:** M2 steps 1 and 2 — spans carry bytes (decision 0004) and a
+  high-level `MessageParser` (decision 0005) built on the fine-grained events.
+  266/266 llhttp cases pass; 56 tests green.
+- **Next step:** M2 step 3 — make `pauseCallback` internal (it exists for the
+  llhttp tests only), update STATUS, and start M3.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
@@ -14,6 +14,8 @@
 
 ## Log
 
+- 2026-12-07: spans carry bytes (decision 0004); 266/266 conformance green.
+- 2026-12-07: high-level MessageParser (decision 0005); 56 tests green.
 - 2026-12-08: llhttp cases 266 of 266 (from 69); transpiler, converter, and
   pause fixes; chunk-split test added; llhttp license in THIRD_PARTY_NOTICES.md.
 - 2026-12-07: M2 groundwork — transpiler now emits the missing top-level helpers;
