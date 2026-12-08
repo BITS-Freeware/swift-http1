@@ -14,6 +14,22 @@ public struct Message: Equatable {
     public let trailers: Fields?
     public let finished: Bool
     public let finishState: FinishState
+
+    /// Whether the peer requested that the connection close after this message.
+    public var closeRequested: Bool {
+        let v = headers.first("connection")?.lowercased() ?? ""
+        return v.split(whereSeparator: { $0 == " " || $0 == "," }).contains("close")
+    }
+
+    /// Whether the connection may be reused for another message after this one.
+    /// HTTP/1.1: keep-alive unless `Connection: close`. HTTP/1.0: `Connection: keep-alive`.
+    public var shouldKeepAlive: Bool {
+        let v = headers.first("connection")?.lowercased() ?? ""
+        let tokens = v.split(whereSeparator: { $0 == " " || $0 == "," }).map { String($0) }
+        if tokens.contains("close") { return false }
+        if versionMajor == 1 && versionMinor >= 1 { return true }
+        return tokens.contains("keep-alive")
+    }
 }
 
 /// High-level parser: feeds bytes to the fine-grained parser and builds

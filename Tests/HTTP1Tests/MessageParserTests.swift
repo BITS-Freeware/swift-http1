@@ -64,3 +64,28 @@ final class MessageParserTests: XCTestCase {
         XCTAssertNil(p.nextMessage())
     }
 }
+
+final class KeepAliveTests: XCTestCase {
+    func testKeepAliveByDefaultHTTP11() {
+        let p = MessageParser(type: .request)
+        p.accept(Array("GET / HTTP/1.1\r\nHost: example.com\r\n\r\n".utf8))
+        p.finish()
+        XCTAssertTrue(p.message().shouldKeepAlive)
+    }
+
+    func testConnectionCloseRequest() {
+        let p = MessageParser(type: .request)
+        p.accept(Array("GET / HTTP/1.1\r\nHost: example.com\r\nConnection: close\r\n\r\n".utf8))
+        p.finish()
+        let m = p.message()
+        XCTAssertTrue(m.closeRequested)
+        XCTAssertFalse(m.shouldKeepAlive)
+    }
+
+    func testHTTP10KeepAlive() {
+        let p = MessageParser(type: .request)
+        p.accept(Array("GET / HTTP/1.0\r\nHost: example.com\r\nConnection: keep-alive\r\n\r\n".utf8))
+        p.finish()
+        XCTAssertTrue(p.message().shouldKeepAlive)
+    }
+}
