@@ -1,13 +1,13 @@
 # Status
 
-- **Current milestone:** M7 (Docs + v0.1.0) — README + CHANGELOG + tag v0.1.0.
-- **Last done:** M6 — benchmark executable + docs/PERF.md; 91 tests green, DIAG 266/266, pushed. M7 started — README rewritten with test-verified API examples, CHANGELOG.md added, version bumped to 0.1.0.
-- **Next step:** tag v0.1.0 and push, then list "Move to BITS-Freeware" under Needs the Maintainer.
+- **Current milestone:** M7 (Docs + v0.1.0) — done. Tag v0.1.0 pushed; CI green.
+- **Last done:** M7 — README rewritten (test-verified), CHANGELOG.md added, version 0.1.0, tag v0.1.0 pushed, 99 tests green, DIAG 266/266.
+- **Next step:** none — M7 done. CI green on the tag.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
 
-- Nothing yet.
+- Move the repository to BITS-Freeware (needs Mahler's approval).
 
 ## Log
 - 2026-12-08: M7 — README rewritten (test-verified examples via ReadmeTests), CHANGELOG.md added, HTTP1.version bumped to 0.1.0, 99 tests green, DIAG 266/266
