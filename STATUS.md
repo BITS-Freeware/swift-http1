@@ -1,11 +1,11 @@
 # Status
 
-- **Current milestone:** M2 (Bodies and framing) — in progress.
-- **Last done:** M2 steps 1 and 2 — spans carry bytes (decision 0004) and a
-  high-level `MessageParser` (decision 0005) built on the fine-grained events.
-  266/266 llhttp cases pass; 56 tests green.
-- **Next step:** M2 step 3 — make `pauseCallback` internal (it exists for the
-  llhttp tests only), update STATUS, and start M3.
+- **Current milestone:** M3 (Connection handling) — next.
+- **Last done:** M2 closed — spans carry bytes (decision 0004), a high-level
+  `MessageParser` (decision 0005), `pauseCallback` made internal. 266/266 llhttp
+  cases pass; 56 tests green.
+- **Next step:** M3 — keep-alive and `Connection: close`, pipelined requests,
+  `Expect: 100-continue`, and the upgrade handoff.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
@@ -14,6 +14,7 @@
 
 ## Log
 
+- 2026-12-07: M2 closed — pauseCallback internal; STATUS updated.
 - 2026-12-07: spans carry bytes (decision 0004); 266/266 conformance green.
 - 2026-12-07: high-level MessageParser (decision 0005); 56 tests green.
 - 2026-12-08: llhttp cases 266 of 266 (from 69); transpiler, converter, and
