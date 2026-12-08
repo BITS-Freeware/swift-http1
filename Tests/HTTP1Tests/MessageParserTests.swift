@@ -102,3 +102,20 @@ final class UpgradeTests: XCTestCase {
         XCTAssertEqual(String(decoding: remaining!, as: UTF8.self), "RAW-BODY")
     }
 }
+
+final class ExpectTests: XCTestCase {
+    func testExpectContinue() {
+        let p = MessageParser(type: .request)
+        p.accept(Array("POST / HTTP/1.1\r\nHost: example.com\r\nExpect: 100-continue\r\nContent-Length: 10\r\n\r\n".utf8))
+        p.finish()
+        let m = p.message()
+        XCTAssertTrue(m.expectContinue)
+    }
+
+    func testNoExpectByDefault() {
+        let p = MessageParser(type: .request)
+        p.accept(Array("GET / HTTP/1.1\r\nHost: example.com\r\n\r\n".utf8))
+        p.finish()
+        XCTAssertFalse(p.message().expectContinue)
+    }
+}

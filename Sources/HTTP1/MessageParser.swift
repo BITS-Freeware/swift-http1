@@ -21,6 +21,14 @@ public struct Message: Equatable {
         return v.split(whereSeparator: { $0 == " " || $0 == "," }).contains("close")
     }
 
+    /// Whether the message requests a `100 Continue` from the peer.
+    public var expectContinue: Bool {
+        kind == .request && (headers.first("expect")?.lowercased().contains("100-continue") ?? false)
+    }
+
+    /// The bytes of a `100 Continue` response line a server should send.
+    public static var hundredContinueBytes: [UInt8] { Array("HTTP/1.1 100 Continue\r\n\r\n".utf8) }
+
     /// Whether the connection may be reused for another message after this one.
     /// HTTP/1.1: keep-alive unless `Connection: close`. HTTP/1.0: `Connection: keep-alive`.
     public var shouldKeepAlive: Bool {
