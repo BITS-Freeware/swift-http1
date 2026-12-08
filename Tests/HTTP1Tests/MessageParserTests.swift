@@ -119,3 +119,20 @@ final class ExpectTests: XCTestCase {
         XCTAssertFalse(p.message().expectContinue)
     }
 }
+
+final class PipelinedSplitTests: XCTestCase {
+    func testPipelinedSplitEveryByte() {
+        let s = "GET /a HTTP/1.1\r\nHost: example.com\r\n\r\nGET /b HTTP/1.1\r\nHost: example.com\r\n\r\n"
+        let bytes = Array(s.utf8)
+        for split in 1..<bytes.count {
+            let p = MessageParser(type: .request)
+            p.accept(Array(bytes[..<split]))
+            p.accept(Array(bytes[split...]))
+            p.finish()
+            let first = p.nextMessage()
+            let second = p.nextMessage()
+            XCTAssertEqual(first?.target, "/a", "split at \(split): first message wrong")
+            XCTAssertEqual(second?.target, "/b", "split at \(split): second message wrong")
+        }
+    }
+}

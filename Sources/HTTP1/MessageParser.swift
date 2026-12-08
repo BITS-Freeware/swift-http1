@@ -67,6 +67,7 @@ public final class MessageParser {
     private var pendingName = ""
     private var pendingValue = ""
     private var currentName: String? = nil
+    private var versionText = ""
 
     private var completedMessages: [Message] = []
     private var totalBytes: [UInt8] = []
@@ -156,6 +157,7 @@ public final class MessageParser {
         versionMajor = 0; versionMinor = 0
         headers = Fields(); body = []; trailerFields = Fields()
         inTrailers = false; sawZeroChunk = false
+        versionText = ""
         finished = false; finishState = .unsafe
         pendingName = ""; pendingValue = ""; currentName = nil
     }
@@ -163,14 +165,14 @@ public final class MessageParser {
     private func handle(_ e: Event) {
         switch e {
         case .span(_, _, .method, .value, let b):
-            method = String(decoding: b, as: UTF8.self)
+            method += String(decoding: b, as: UTF8.self)
         case .span(_, _, .url, .value, let b):
-            target = String(decoding: b, as: UTF8.self)
+            target += String(decoding: b, as: UTF8.self)
         case .span(_, _, .status, .value, let b):
-            reason = String(decoding: b, as: UTF8.self)
+            reason += String(decoding: b, as: UTF8.self)
         case .span(_, _, .version, .value, let b):
-            let s = String(decoding: b, as: UTF8.self)
-            let parts = s.split(separator: ".")
+            versionText += String(decoding: b, as: UTF8.self)
+            let parts = versionText.split(separator: ".")
             if parts.count == 2 {
                 versionMajor = Int(parts[0]) ?? 0
                 versionMinor = Int(parts[1]) ?? 0
@@ -178,9 +180,9 @@ public final class MessageParser {
         case .span(_, _, .body, .value, let b):
             body.append(contentsOf: b)
         case .span(_, _, .headerField, .value, let b):
-            pendingName = String(decoding: b, as: UTF8.self)
+            pendingName += String(decoding: b, as: UTF8.self)
         case .span(_, _, .headerValue, .value, let b):
-            pendingValue = String(decoding: b, as: UTF8.self)
+            pendingValue += String(decoding: b, as: UTF8.self)
         case .headerFieldComplete(_):
             currentName = pendingName
             pendingName = ""
