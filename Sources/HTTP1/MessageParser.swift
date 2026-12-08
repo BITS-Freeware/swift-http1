@@ -61,6 +61,8 @@ public final class MessageParser {
     private var currentName: String? = nil
 
     private var completedMessages: [Message] = []
+    private var totalBytes: [UInt8] = []
+    private var upgradeOffset: Int? = nil
 
     public init(type: ParserType = .request, options: ParserOptions = ParserOptions()) {
         self.machine = Parser(type: type, options: options)
@@ -68,10 +70,23 @@ public final class MessageParser {
     }
 
     public func accept(_ bytes: [UInt8]) -> [Event] {
+        totalBytes.append(contentsOf: bytes)
         let events = machine.accept(bytes)
         for e in events { handle(e) }
         return events
     }
+
+    /// The bytes left in the stream after the headers of an upgraded
+    /// connection (the parser paused at the end of the headers).
+    /// Returns nil when the parser did not pause for an upgrade.
+    public func upgradeRemaining() -> [UInt8]? {
+        guard let off = upgradeOffset else { return nil }
+        return Array(totalBytes.dropFirst(off))
+    }
+
+    /// True when the parser paused because of an upgrade (CONNECT/Upgrade
+    /// or PRI/Upgrade). The connection body begins after the headers.
+    public var upgraded: Bool { upgradeOffset != nil }
 
     public func finish() -> FinishState {
         finishState = machine.finish()
@@ -181,6 +196,9 @@ public final class MessageParser {
                 versionMinor = minor
             }
         case .messageComplete(_):
+            finished = true
+        case .error(let off, let code, _) where code == 22 || code == 23:
+            upgradeOffset = off
             finished = true
         case .reset(_):
             // A new message is being started; the previous one is complete.

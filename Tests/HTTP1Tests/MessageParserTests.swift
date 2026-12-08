@@ -89,3 +89,16 @@ final class KeepAliveTests: XCTestCase {
         XCTAssertTrue(p.message().shouldKeepAlive)
     }
 }
+
+final class UpgradeTests: XCTestCase {
+    func testUpgradeHandoff() {
+        let p = MessageParser(type: .request)
+        let s = "GET / HTTP/1.1\r\nHost: example.com\r\nConnection: Upgrade\r\nUpgrade: websocket\r\n\r\nRAW-BODY"
+        let events = p.accept(Array(s.utf8))
+        _ = p.finish()
+        XCTAssertTrue(p.upgraded)
+        let remaining = p.upgradeRemaining()
+        XCTAssertNotNil(remaining)
+        XCTAssertEqual(String(decoding: remaining!, as: UTF8.self), "RAW-BODY")
+    }
+}
