@@ -2,8 +2,9 @@ import XCTest
 import Foundation
 @testable import HTTP1
 
-/// TEMPORARY diagnostic: prints the diff for every conformance case that
-/// fails. Used to find systematic bugs; deleted before commit.
+/// Diagnostic: prints a pass count and the first differing log lines for
+/// every llhttp case that fails. It never fails itself; run it with
+/// `swift test --filter ConfDiagTests` to see what the harness is missing.
 final class ConfDiagTests: XCTestCase {
     func testPrintDiffs() throws {
         let dir = try ConformanceTests.conformanceDir()
@@ -17,7 +18,7 @@ final class ConfDiagTests: XCTestCase {
             guard let inputBytes = Data(base64Encoded: c.input) else { failures.append((c.id, "bad base64")); continue }
             let parser = Parser(type: c.kind == "response" ? .response : .request, options: ConformanceTests.options(for: c))
             if c.skipBody { parser.skipBody = true }
-            if let p = c.pause { parser.pauseCallback = "llhttp__" + p }
+            if let p = c.pause { parser.pauseCallback = ConformanceTests.callbackName(for: p) }
             var events: [Event] = []
             events.append(contentsOf: parser.accept(Array(inputBytes)))
             if c.finish { events.append(.finish(code: parser.finish().code)) }
@@ -35,7 +36,7 @@ final class ConfDiagTests: XCTestCase {
             failures.append((c.id, lines.joined(separator: "\n")))
         }
         print("DIAG total=\(total) pass=\(pass) fail=\(failures.count)")
-        for (id, d) in failures.prefix(30) {
+        for (id, d) in failures {
             print("=== \(id) ===")
             print(d)
         }

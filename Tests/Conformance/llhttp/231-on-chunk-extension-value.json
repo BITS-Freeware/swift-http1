@@ -7,12 +7,8 @@
   "noScan": false,
   "pause": "on_chunk_extension_value",
   "skipBody": false,
-  "input": "SFRUUC8xLjEgMjAwIE9LDQpUcmFuc2Zlci1FbmNvZGluZzogY2h1bmtlZA0KDQphO2Zvbz1iYXINCjAxMjM0NTY3ODkNCjANCg0KDQo=",
+  "input": "SFRUUC8xLjEgMjAwIE9LDQpUcmFuc2Zlci1FbmNvZGluZzogY2h1bmtlZA0KDQphO2Zvbz1iYXINCjAxMjM0NTY3ODkNCjANCg0K",
   "expected": [
-    {
-      "kind": "text",
-      "value": ""
-    },
     {
       "kind": "text",
       "value": "off=0 message begin"

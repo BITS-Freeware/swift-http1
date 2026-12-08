@@ -21,6 +21,29 @@ Done when: unit tests cover every rule in RFC 9112 sections 3 to 5 and RFC 9110 
 Message body length exactly as RFC 9112 section 6.3 orders the rules (HEAD and 1xx, 204 and 304 responses, CONNECT 2xx, Transfer-Encoding, Content-Length, read until close for responses), chunked transfer coding with chunk extensions and trailers, and the incremental event API.
 Done when: every llhttp case passes in strict mode and `expected-failures.txt` is empty, and the chunk-split property holds.
 
+### How to do M2
+
+Status on 2026-12-08: all 266 llhttp cases pass (69 did before these fixes), `expected-failures.txt` is empty, and `ChunkSplitTests` checks the chunk-split property on every case llhttp itself scans. Every failure had a cause in our tooling, not in llhttp's rules. Decision 0003 has the details.
+
+| Cause, in the order fixed | Cases it fixed | Fixed in |
+| --- | --- | --- |
+| The transpiler stopped before running states that consume no input at the end of the buffer, dropped `match` in switch defaults and lookups, misread C escapes such as `'\r'`, missed the three lowercasing switches, and did not move `p` to the end in `consume_content_length` | 106 | `scripts/transpile-llhttp.py` |
+| The fixture converter kept one extra CRLF at the end of every input (it removed the fence's leading newline instead of the block's trailing one) | 45 | `scripts/convert-llhttp.py` |
+| A callback pause returned before the callback ran, so its event was lost, and the two chunk-extension pause modes named the wrong callback | 22 | transpiler `invoke`, `ConformanceTests.callbackName` |
+| The upgrade pause (code 22) was logged as `pause`; llhttp's runner reports it as an error | 15 | transpiler pause states |
+| Empty spans were not logged (`len=0 span[...]=""`) | 7 | transpiler `spanEmit` |
+| A pause at the very end of the input did not resume, so `message complete` after the last chunk was lost | 2 | `Parser.accept` |
+| Open spans were closed at the end of each `accept`, and offsets restarted at 0 in each chunk (found by the chunk-split test) | (split only) | transpiler `execute`, `Parser.accept` |
+
+Rules for the rest of the work:
+- Never edit `Sources/HTTP1/LLMachine.swift` by hand. Fix `scripts/transpile-llhttp.py`, then regenerate it from llhttp's `release` branch `src/llhttp.c` (decision 0003 records the file's SHA-256).
+- To see what fails, run `swift test --filter ConfDiagTests`. It prints the pass count and the first differing lines of every failing case.
+
+What is left, in order (one pull request each):
+1. **Spans carry bytes.** `Event.span` holds a `String`, so body bytes that are not UTF-8, and a multibyte character split across two chunks, are lost. Give the span its bytes (`[UInt8]`), and make `LogFormatter` decode them for the log line only. Test: a binary body and a split `ü` come through byte for byte. Then the cases `130-extended-characters`, `131-255-ascii-in-header-value` and `250-non-ascii-in-status-line` pass `ChunkSplitTests` too, even though llhttp marks them `noScan`; add them to that test. The other `noScan` cases end in an error, and there llhttp also reports the span piece before the chunk boundary, so they stay out.
+2. **The high-level API from decision 0001.** A `MessageParser` on top of `Parser` that emits the request or response head (method or status, target, version, `Fields`), body data as bytes, trailers as `Fields`, and the end of the message. Test it on the llhttp cases and with every split point.
+3. **Close M2.** Make `pauseCallback` internal (it exists for the llhttp tests only), update STATUS, and start M3.
+
 ## M3: Connection handling
 Keep-alive and `Connection: close` for each HTTP version, pipelined requests in one input stream, `Expect: 100-continue`, and the upgrade handoff (the parser stops at the end of the headers and hands back the remaining bytes).
 Done when: tests cover each case, including several pipelined messages split at every byte.

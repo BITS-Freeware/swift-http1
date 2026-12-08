@@ -7,12 +7,8 @@
   "noScan": false,
   "pause": "on_header_value_complete",
   "skipBody": false,
-  "input": "UE9TVCAvIEhUVFAvMS4xDQpDb250ZW50LUxlbmd0aDogMw0KDQphYmMNCg==",
+  "input": "UE9TVCAvIEhUVFAvMS4xDQpDb250ZW50LUxlbmd0aDogMw0KDQphYmM=",
   "expected": [
-    {
-      "kind": "text",
-      "value": ""
-    },
     {
       "kind": "text",
       "value": "off=0 message begin"

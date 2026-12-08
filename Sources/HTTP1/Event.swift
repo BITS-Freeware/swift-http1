@@ -50,6 +50,8 @@ public enum SpanKind: Equatable {
 
 /// A single parser event, matching one line of llhttp's test log.
 ///
+/// Offsets count from the first byte ever fed to the parser, across every
+/// `accept(_:)` call, so the events are the same however the input is split.
 /// Each event carries the byte offset (`off`) at which it occurs, matching
 /// llhttp's convention:
 /// - `message begin`: offset of the first byte of the message.
@@ -124,6 +126,8 @@ public final class Parser {
 
     private let machine: LLMachine
     private var paused = false
+    /// Bytes fed by earlier `accept(_:)` calls; added to every event offset.
+    private var consumed = 0
     private var errorState: (code: Int, reason: String)? = nil
 
     /// When set, the parser emits a `skipBody` event after the headers
@@ -152,11 +156,18 @@ public final class Parser {
     /// reported once, then parsing continues from the same byte.
     public func accept(_ bytes: [UInt8]) -> [Event] {
         var events: [Event] = []
-        machine.emit = { events.append($0) }
+        let base = consumed
+        consumed += bytes.count
+        machine.emit = { events.append(base == 0 ? $0 : $0.shifted(by: base)) }
         machine.bytes = bytes
         var start = 0
         let end = bytes.count
-        while start < end {
+        // After a pause, execute again even with no bytes left: llhttp runs
+        // the states that consume no input (such as `on_message_complete`
+        // after the final chunk) on resume.
+        var resumed = false
+        while start < end || resumed {
+            resumed = false
             let code = machine.execute(start, end)
             if code == 0 {
                 break
@@ -172,6 +183,7 @@ public final class Parser {
                 self.paused = true
                 machine.error = 0
                 start = pos
+                resumed = true
                 continue
             }
             self.errorState = (code, machine.reason)
@@ -222,5 +234,35 @@ extension ParserOptions {
         if lenientSpacesAfterChunkSize { f |= 512 }
         if lenientHeaderValueRelaxed { f |= 1024 }
         return f
+    }
+}
+
+extension Event {
+    /// The same event with its offset moved `k` bytes later.
+    func shifted(by k: Int) -> Event {
+        switch self {
+        case .messageBegin(let o): return .messageBegin(off: o + k)
+        case .span(let o, let l, let s, let kind, let v): return .span(off: o + k, len: l, s, kind, v)
+        case .methodComplete(let o): return .methodComplete(off: o + k)
+        case .urlComplete(let o): return .urlComplete(off: o + k)
+        case .protocolComplete(let o): return .protocolComplete(off: o + k)
+        case .versionComplete(let o): return .versionComplete(off: o + k)
+        case .statusComplete(let o): return .statusComplete(off: o + k)
+        case .headerFieldComplete(let o): return .headerFieldComplete(off: o + k)
+        case .headerValueComplete(let o): return .headerValueComplete(off: o + k)
+        case .headersComplete(let o, let kind, let method, let status, let major, let minor, let flags, let length):
+            return .headersComplete(off: o + k, kind: kind, method: method, status: status, versionMajor: major,
+                                    versionMinor: minor, flags: flags, contentLength: length)
+        case .messageComplete(let o): return .messageComplete(off: o + k)
+        case .chunkHeader(let o, let l): return .chunkHeader(off: o + k, len: l)
+        case .chunkExtensionNameComplete(let o): return .chunkExtensionNameComplete(off: o + k)
+        case .chunkExtensionValueComplete(let o): return .chunkExtensionValueComplete(off: o + k)
+        case .chunkComplete(let o): return .chunkComplete(off: o + k)
+        case .pause(let o): return .pause(off: o + k)
+        case .reset(let o): return .reset(off: o + k)
+        case .skipBody(let o): return .skipBody(off: o + k)
+        case .finish: return self
+        case .error(let o, let c, let r): return .error(off: o + k, code: c, reason: r)
+        }
     }
 }

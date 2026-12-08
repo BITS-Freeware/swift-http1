@@ -22,8 +22,8 @@ import sys
 def decode_input(raw: str) -> bytes:
     """Reproduce llhttp's input decoding (test/md-test.ts runTest)."""
     s = raw
-    # Remove trailing newline
-    s = s.replace("\n", "", 1) if s.endswith("\n") else s
+    # Remove trailing newline (JS: input.replace(/\n$/, ''))
+    s = s[:-1] if s.endswith("\n") else s
     # Remove escaped newlines: a backslash directly before a newline drops the newline
     s = re.sub(r"\\(\r\n|\r|\n)", "", s)
     # Normalize all newlines to CRLF
@@ -123,8 +123,9 @@ def parse_file(path: str):
             continue  # a group heading, not a test
         name = re.sub(r"^#+\s*", "", l).strip()
         meta = parse_meta(block)
-        http_raw = re.search(r"^```http\s*$(.*?)^```\s*$", block, re.S | re.M).group(1)
-        log_raw = re.search(r"^```log\s*$(.*?)^```\s*$", block, re.S | re.M).group(1)
+        # The fence's own newline is not part of the code block's text.
+        http_raw = re.search(r"^```http[ \t]*\n(.*?)^```\s*$", block, re.S | re.M).group(1)
+        log_raw = re.search(r"^```log[ \t]*\n(.*?)^```\s*$", block, re.S | re.M).group(1)
         yield name, meta, http_raw, log_raw
 
 
