@@ -1,10 +1,10 @@
 # Status
 
 - **Current milestone:** M3 (Connection handling) — next.
-- **Last done:** M2 closed — spans carry bytes (decision 0004), a high-level
+- **Last done:** M3 — pipelined split-at-every-byte test added (spans now accumulate across accept calls); 64 tests green, DIAG 266/266, pushed ec92d8d. M3 remaining: close the milestone (final full check). — spans carry bytes (decision 0004), a high-level
   `MessageParser` (decision 0005), `pauseCallback` made internal. 266/266 llhttp
   cases pass; 56 tests green.
-- **Next step:** M3 — keep-alive and `Connection: close`, pipelined requests,
+- **Next step:** M3 — verify the milestone done-when; then M4 (Serializer). `Connection: close`, pipelined requests,
   `Expect: 100-continue`, and the upgrade handoff.
 - **Blocked on:** nothing.
 
@@ -13,6 +13,7 @@
 - Nothing yet.
 
 ## Log
+- 2026-12-08: M3 pipelined split-at-every-byte test; spans accumulate across chunk accepts; 64 tests green, DIAG 266/266, pushed ec92d8d
 - 2026-12-08: M3 Expect: 100-continue — expectContinue/hundredContinueBytes; 63 tests green, DIAG 266/266, pushed dbed264
 - 2026-12-08: M3 upgrade handoff — upgraded/upgradeRemaining(); 61 tests green, DIAG 266/266, pushed acccc20
 - 2026-12-08: M3 keep-alive/close — Message.shouldKeepAlive/closeRequested; 60 tests green, DIAG 266/266, pushed 0a4187d
