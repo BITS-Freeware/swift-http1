@@ -115,7 +115,18 @@ public struct ParserOptions: Equatable {
     public var lenientSpacesAfterChunkSize = false
     public var lenientDataAfterClose = false
 
-    public init() {}
+    /// Safety limits enforced while parsing. Default is unlimited so
+    /// existing callers are unchanged; pass `.strict` for the recommended
+    /// caps, or `var limits: Limits(...)` for custom values.
+    public var limits: Limits = .unlimited
+
+    /// Strict defaults: reject everything llhttp rejects, plus
+    /// `.limits = .strict`. Use `ParserOptions()` for unlimited lenient.
+    public static let `strict` = ParserOptions(limits: .strict)
+
+    public init(limits: Limits = .unlimited) {
+        self.limits = limits
+    }
 }
 
 /// A push parser for HTTP/1.1 messages. Bytes are fed with `accept(_:)` in

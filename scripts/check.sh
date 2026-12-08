@@ -6,4 +6,5 @@ set -eu
 cd "$(dirname "$0")/.."
 
 swift build
+export HTTP1_FUZZ_INPUTS=${HTTP1_FUZZ_INPUTS:-5000}
 swift test

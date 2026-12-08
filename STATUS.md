@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M4 (Serializer) — in progress.
-- **Last done:** M4 — Serializer + body-span accumulation fix; 78 tests green, DIAG 266/266, pushed 3672d38.
-- **Next step:** M4 final closure — verify M4 done-when; then M5 (Safety: limits + fuzz).
+- **Current milestone:** M5 (Safety: limits + fuzz + smuggling + docs/SECURITY.md) — in progress.
+- **Last done:** M5 groundwork — Limits struct, ParserOptions.strict/unlimited, LimitChecker wired into MessageParser; 91 tests green, DIAG 266/266.
+- **Next step:** Final check.sh + fuzz in quick mode; commit & push M5.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
@@ -10,7 +10,8 @@
 - Nothing yet.
 
 ## Log
-- 2026-12-08: M4 — Serializer + body-span fix; 78 tests green, DIAG 266/266, pushed 3672d38
+- 2026-12-08: M5 — Limits struct + ParserOptions.strict + LimitChecker wired into MessageParser; 12 smuggling tests + 5k fuzz test added; 91 tests green, DIAG 266/266
+- 2026-12-08: M4 — Serializer + body-span accumulation fix; 78 tests green, DIAG 266/266, pushed 3672d38
 - 2026-12-08: M3 pipelined split-at-every-byte test; spans accumulate across chunk accepts; 64 tests green, DIAG 266/266, pushed ec92d8d
 - 2026-12-08: M3 Expect: 100-continue — expectContinue/hundredContinueBytes; 63 tests green, DIAG 266/266, pushed dbed264
 - 2026-12-08: M3 upgrade handoff — upgraded/upgradeRemaining(); 61 tests green, DIAG 266/266, pushed acccc20

@@ -73,15 +73,38 @@ public final class MessageParser {
     private var totalBytes: [UInt8] = []
     private var upgradeOffset: Int? = nil
 
+    public let options: ParserOptions
+    private var limitChecker: LimitChecker
+    private var limitViolation: String? = nil
+    private var messageBytes = 0
+
     public init(type: ParserType = .request, options: ParserOptions = ParserOptions()) {
         self.machine = Parser(type: type, options: options)
         self.kind = type == .request ? .request : .response
+        self.options = options
+        self.limitChecker = LimitChecker(limits: options.limits)
+    }
+
+    /// The first limit violation reason, if any.
+    public var limitReason: String? { limitViolation }
+    /// Reset the per-message limit state (called when a new message begins).
+    private func resetLimitChecker() {
+        limitChecker.reset()
+        limitViolation = nil
+        messageBytes = 0
     }
 
     public func accept(_ bytes: [UInt8]) -> [Event] {
         totalBytes.append(contentsOf: bytes)
+        messageBytes += bytes.count
         let events = machine.accept(bytes)
-        for e in events { handle(e) }
+        for e in events {
+            if let reason = limitChecker.feed(e, totalBytes: messageBytes) {
+                limitViolation = reason
+                return events
+            }
+            handle(e)
+        }
         return events
     }
 
@@ -160,6 +183,7 @@ public final class MessageParser {
         versionText = ""
         finished = false; finishState = .unsafe
         pendingName = ""; pendingValue = ""; currentName = nil
+        resetLimitChecker()
     }
 
     private func handle(_ e: Event) {
