@@ -1,15 +1,16 @@
 # Status
 
-- **Current milestone:** M8 (close the gaps, 0.1.1) — DONE. All five bullets hold, `scripts/check.sh` and CI pass, `CHANGELOG.md` has a 0.1.1 entry, and tag `v0.1.1` is pushed on `912468f` (CI green on both platforms).
+- **Current milestone:** none. All milestones (M0 to M8) are done; M8 closed the gaps found in 0.1.0, and tag `v0.1.1` is pushed on `912468f` (CI green on both platforms).
 - **Last done:** pushed tag `v0.1.1` on `912468f` (Bump version to 0.1.1 and add CHANGELOG entry), whose CI is green. M8 is complete.
-- **Next step:** none — M8 is done. Awaiting the maintainer's call on moving the repository to BITS-Freeware.
+- **Next step:** nothing to build. The repository moved to BITS-Freeware on 2026-12-10.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
 
-- Move the repository to BITS-Freeware (the v0.1.1 tag is pushed; the move is a maintainer action).
+- Nothing.
 
 ## Log
+- 2026-12-10: moved to BITS-Freeware/swift-http1; README gains an Install section.
 - 2026-12-10: M8 done — tag `v0.1.1` pushed on `912468f` (CI green); 129 tests green, DIAG 266/266; "Move to BITS-Freeware" listed under Needs the Maintainer.
 - 2026-12-10: M8 bullet 5 — SECURITY.md lists each smuggling pattern with its test name; SmugglingTests covers CL sign/inner-space/list and TE unknown-token/chunked-not-last/space-or-tab-before-colon/duplicated; 129 tests green, DIAG 266/266, pushed a0e1b70.
 - 2026-12-10: M8 bullet 4 — PipelinedSplitTests pipelines of three (CL + chunked, requests + responses) split at every byte and every pair of positions; 116 tests green, DIAG 266/266, pushed b6dc488.
