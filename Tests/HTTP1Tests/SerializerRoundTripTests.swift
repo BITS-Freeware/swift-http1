@@ -144,7 +144,11 @@ final class SerializerRoundTripTests: XCTestCase {
     }
 
     func testSeededRandomRoundTrip() throws {
-        // 10,000 seeded random messages.
+        // 10,000 seeded random messages: chunked and Content-Length bodies
+        // (empty and multi-chunk), trailers, HTTP/1.0 and HTTP/1.1, 1xx/204/
+        // 304 responses, empty and space-containing header values, and
+        // repeated field names. Each message is serialized, parsed back, and
+        // compared whole.
         var seed: UInt64 = 0x5eed
         func randomUInt64() -> UInt64 {
             // splitmix64
@@ -154,65 +158,79 @@ final class SerializerRoundTripTests: XCTestCase {
             z = (z ^ (z >> 27)) &* 0x94D049BB133111EB
             return z ^ (z >> 31)
         }
+        func pick<T>(_ a: [T]) -> T { a[Int(randomUInt64() % UInt64(a.count))] }
+
         let methods = ["GET", "POST", "PUT", "DELETE", "HEAD", "OPTIONS"]
-        let statuses = [200, 201, 204, 301, 400, 404, 500]
-        let reasons = ["OK", "No content", "Not Found", "Internal Server Error"]
+        let statuses: [(Int, String)] = [
+            (103, "Early Hints"), (200, "OK"), (201, "Created"), (204, "No Content"),
+            (301, "Moved Permanently"), (304, "Not Modified"), (400, "Bad Request"),
+            (404, "Not Found"), (500, "Internal Server Error"),
+        ]
+        let targets = ["/", "/a", "/a/b/c", "/x?y=1", "/path?a=b&c=d"]
         let headerNames = ["Host", "Content-Type", "X-Test", "Accept", "User-Agent", "If-None-Match"]
-        let headerValues = ["example.com", "text/html", "application/json", "alice", "v1", "*/*"]
-        let targetPaths = ["/", "/a", "/a/b/c", "/x?y=1", "/path?a=b&c=d"]
+        // Includes empty values and values with trailing/internal spaces.
+        // (A leading space is not representable: the serializer writes one
+        // space after the colon and the parser trims leading OWS, so a value
+        // that starts with a space is normalized on parse.)
+        let headerValues = ["example.com", "text/html", "application/json", "alice", "v1", "*/*",
+                            "", "trailing ", "a b c"]
+        let trailerNames = ["X-Trail", "Checksum", "ETag"]
+        let trailerValues = ["yes", "abc123", "\"xyz\"", ""]
 
         for _ in 0..<10_000 {
             let isRequest = randomUInt64() % 2 == 0
             let kind: HeaderKind = isRequest ? .request : .response
-            let method = isRequest ? methods[Int(randomUInt64() % UInt64(methods.count))] : nil
-            let status = isRequest ? nil : statuses[Int(randomUInt64() % UInt64(statuses.count))]
-            let reason = isRequest ? nil : reasons[Int(randomUInt64() % UInt64(reasons.count))]
-            let target = isRequest ? targetPaths[Int(randomUInt64() % UInt64(targetPaths.count))] : nil
-            let bodyLen = Int(randomUInt64() % 32)
-            let body = (0..<bodyLen).map { _ in UInt8(32 + randomUInt64() % 95) }
-            // Validate body: response 204/304 have no body; keep it simple —
-            // only generate bodies with a 200-ish status.
             let versionMinor = (randomUInt64() % 2 == 0) ? 1 : 0
+            let method = isRequest ? pick(methods) : nil
+            let target = isRequest ? pick(targets) : nil
+            let (status, reason) = isRequest ? (0, "") : pick(statuses)
+            let bodiless = !isRequest && (status / 100 == 1 || status == 204 || status == 304)
+
+            // Framing choice: Content-Length (no trailers) or chunked (with
+            // trailers). The serializer picks the framing from the trailers.
+            let useChunked = randomUInt64() % 2 == 0
+            let bodyLen = Int(randomUInt64() % 40)
+            let body = (0..<bodyLen).map { _ in UInt8(32 + randomUInt64() % 95) }
+            let effectiveBody = bodiless ? [] : body
 
             var headers = Fields()
-            let nHeaders = Int(randomUInt64() % 4)
+            let nHeaders = Int(randomUInt64() % 5)
             for _ in 0..<nHeaders {
-                let name = headerNames[Int(randomUInt64() % UInt64(headerNames.count))]
-                let value = headerValues[Int(randomUInt64() % UInt64(headerValues.count))]
-                if headers.contains(name) { continue }
-                headers.append(name: name, value: value)
+                // Repeated field names are allowed; the parser keeps them in
+                // order and the serializer re-emits them in order.
+                headers.append(name: pick(headerNames), value: pick(headerValues))
             }
-            // Avoid Content-Length header conflicts; we never generate one.
+            var trailers: Fields? = nil
+            if useChunked && !bodiless {
+                var t = Fields()
+                let nTrailers = Int(randomUInt64() % 3)
+                for _ in 0..<nTrailers {
+                    t.append(name: pick(trailerNames), value: pick(trailerValues))
+                }
+                trailers = t
+            }
+
             let message = Message(
                 kind: kind,
-                method: isRequest ? method : nil,
-                target: isRequest ? target : nil,
-                status: isRequest ? nil : (status == 204 || status == 304 ? 200 : status),
+                method: method,
+                target: target,
+                status: isRequest ? nil : status,
                 reason: isRequest ? nil : reason,
                 versionMajor: 1,
                 versionMinor: versionMinor,
                 headers: headers,
-                body: body,
-                trailers: nil,
+                body: effectiveBody,
+                trailers: trailers,
                 finished: false,
                 finishState: .safe
             )
-            if let reason = message.reason, message.kind == .response {
-                if [204, 304].contains(message.status ?? 0) { continue }
-            }
             let bytes = try! Serializer.serialize(message).get()
             let type: ParserType = isRequest ? .request : .response
             let parser = MessageParser(type: type)
             parser.accept(bytes)
             parser.finish()
             let m2 = parser.message()
-            XCTAssertEqual(m2.body, message.body, "body mismatch")
-            if isRequest {
-                XCTAssertEqual(m2.target, message.target)
-                XCTAssertEqual(m2.method, message.method)
-            } else {
-                XCTAssertEqual(m2.status, message.status)
-            }
+            assertSameMessage(message, m2, "random")
         }
     }
 }
