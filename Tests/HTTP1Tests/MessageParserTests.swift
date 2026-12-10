@@ -135,6 +135,83 @@ final class PipelinedSplitTests: XCTestCase {
             XCTAssertEqual(second?.target, "/b", "split at \(split): second message wrong")
         }
     }
+
+    /// Feed a pipeline in chunks, then verify every message (target or
+    /// status, and body) comes out in order and nothing extra does.
+    private func checkPipeline(
+        _ s: String, type: ParserType,
+        expect: [(target: String?, status: Int?, body: [UInt8])]
+    ) {
+        let bytes = Array(s.utf8)
+        func run(_ chunks: [[UInt8]]) {
+            let p = MessageParser(type: type)
+            for c in chunks { p.accept(c) }
+            p.finish()
+            for (i, e) in expect.enumerated() {
+                let m = p.nextMessage()
+                XCTAssertNotNil(m, "message \(i) missing")
+                guard let m else { continue }
+                XCTAssertEqual(m.target, e.target, "message \(i) target")
+                XCTAssertEqual(m.status, e.status, "message \(i) status")
+                XCTAssertEqual(m.body, e.body, "message \(i) body")
+            }
+            XCTAssertNil(p.nextMessage(), "no extra message")
+        }
+        // Split at every byte (two chunks).
+        for i in 1..<bytes.count {
+            run([Array(bytes[..<i]), Array(bytes[i...])])
+        }
+        // Split at every pair of positions (three chunks).
+        for i in 1..<bytes.count {
+            for j in (i + 1)..<bytes.count {
+                run([Array(bytes[..<i]), Array(bytes[i..<j]), Array(bytes[j...])])
+            }
+        }
+    }
+
+    func testPipelinedThreeCLRequests() {
+        let s = "POST /a HTTP/1.1\r\nHost: x\r\nContent-Length: 3\r\n\r\nabc"
+               + "POST /b HTTP/1.1\r\nHost: x\r\nContent-Length: 3\r\n\r\nxyz"
+               + "POST /c HTTP/1.1\r\nHost: x\r\nContent-Length: 3\r\n\r\n123"
+        checkPipeline(s, type: .request, expect: [
+            (target: "/a", status: nil, body: Array("abc".utf8)),
+            (target: "/b", status: nil, body: Array("xyz".utf8)),
+            (target: "/c", status: nil, body: Array("123".utf8)),
+        ])
+    }
+
+    func testPipelinedThreeChunkedRequests() {
+        let s = "POST /a HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: chunked\r\n\r\n3\r\nabc\r\n0\r\n\r\n"
+              + "POST /b HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: chunked\r\n\r\n3\r\nxyz\r\n0\r\n\r\n"
+              + "POST /c HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: chunked\r\n\r\n3\r\n123\r\n0\r\n\r\n"
+        checkPipeline(s, type: .request, expect: [
+            (target: "/a", status: nil, body: Array("abc".utf8)),
+            (target: "/b", status: nil, body: Array("xyz".utf8)),
+            (target: "/c", status: nil, body: Array("123".utf8)),
+        ])
+    }
+
+    func testPipelinedThreeCLResponses() {
+        let s = "HTTP/1.1 200 OK\r\nContent-Length: 3\r\n\r\nabc"
+              + "HTTP/1.1 201 Created\r\nContent-Length: 3\r\n\r\nxyz"
+              + "HTTP/1.1 500 Internal Server Error\r\nContent-Length: 3\r\n\r\n123"
+        checkPipeline(s, type: .response, expect: [
+            (target: nil, status: 200, body: Array("abc".utf8)),
+            (target: nil, status: 201, body: Array("xyz".utf8)),
+            (target: nil, status: 500, body: Array("123".utf8)),
+        ])
+    }
+
+    func testPipelinedThreeChunkedResponses() {
+        let s = "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n3\r\nabc\r\n0\r\n\r\n"
+              + "HTTP/1.1 201 Created\r\nTransfer-Encoding: chunked\r\n\r\n3\r\nxyz\r\n0\r\n\r\n"
+              + "HTTP/1.1 500 Internal Server Error\r\nTransfer-Encoding: chunked\r\n\r\n3\r\n123\r\n0\r\n\r\n"
+        checkPipeline(s, type: .response, expect: [
+            (target: nil, status: 200, body: Array("abc".utf8)),
+            (target: nil, status: 201, body: Array("xyz".utf8)),
+            (target: nil, status: 500, body: Array("123".utf8)),
+        ])
+    }
 }
 
 /// `Message.finished` means "this message completed"; the stream state
