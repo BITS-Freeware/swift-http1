@@ -151,4 +151,119 @@ final class SerializerTests: XCTestCase {
         XCTAssertEqual(back.body, [])
         XCTAssertTrue(back.headers.first("content-length") == "0")
     }
+
+    // The strict parser treats the body as chunked when "chunked" is the last
+    // transfer-encoding; the serializer must accept and round-trip it.
+    func testTransferEncodingChunkedLastAccepted() {
+        var f = Fields()
+        f.append(name: "Transfer-Encoding", value: "deflate, chunked")
+        var m = request()
+        m = Message(kind: m.kind, method: m.method, target: m.target, status: nil,
+                    reason: nil, versionMajor: m.versionMajor, versionMinor: m.versionMinor,
+                    headers: f, body: Array("World".utf8), trailers: nil,
+                    finished: false, finishState: .safe)
+        let bytes = try! Serializer.serialize(m).get()
+        let back = roundTrip(m)
+        XCTAssertEqual(back.body, m.body)
+        XCTAssertEqual(back.headers.first("transfer-encoding"), "chunked")
+    }
+
+    // Multiple Transfer-Encoding headers are allowed by the strict parser; the
+    // body is chunked when the last token of the last header is "chunked".
+    func testMultipleTransferEncodingHeadersAccepted() {
+        var f = Fields()
+        f.append(name: "Transfer-Encoding", value: "deflate")
+        f.append(name: "Transfer-Encoding", value: "chunked")
+        var m = request()
+        m = Message(kind: m.kind, method: m.method, target: m.target, status: nil,
+                    reason: nil, versionMajor: m.versionMajor, versionMinor: m.versionMinor,
+                    headers: f, body: Array("World".utf8), trailers: nil,
+                    finished: false, finishState: .safe)
+        let bytes = try! Serializer.serialize(m).get()
+        let back = roundTrip(m)
+        XCTAssertEqual(back.body, m.body)
+    }
+
+    // A Transfer-Encoding whose last token is not "chunked" is not
+    // representable by this serializer.
+    func testTransferEncodingIdentityRefused() {
+        var f = Fields()
+        f.append(name: "Transfer-Encoding", value: "identity")
+        var m = request()
+        m = Message(kind: m.kind, method: m.method, target: m.target, status: nil,
+                    reason: nil, versionMajor: m.versionMajor, versionMinor: m.versionMinor,
+                    headers: f, body: Array("World".utf8), trailers: nil,
+                    finished: false, finishState: .safe)
+        XCTAssertThrowsError(try Serializer.serialize(m).get())
+    }
+
+    // An empty Transfer-Encoding value is an error in the strict parser.
+    func testEmptyTransferEncodingRefused() {
+        var f = Fields()
+        f.append(name: "Transfer-Encoding", value: "")
+        var m = request()
+        m = Message(kind: m.kind, method: m.method, target: m.target, status: nil,
+                    reason: nil, versionMajor: m.versionMajor, versionMinor: m.versionMinor,
+                    headers: f, body: Array("World".utf8), trailers: nil,
+                    finished: false, finishState: .safe)
+        XCTAssertThrowsError(try Serializer.serialize(m).get())
+    }
+
+    // 304 carries no body; the strict parser skips it and ignores
+    // Content-Length, so the serializer accepts it and emits no body.
+    func testStatus304WithContentLengthAccepted() {
+        var f = Fields()
+        f.append(name: "Content-Length", value: "10")
+        var m = response()
+        m = Message(kind: m.kind, method: nil, target: nil, status: 304,
+                    reason: "Not Modified", versionMajor: m.versionMajor, versionMinor: m.versionMinor,
+                    headers: f, body: [], trailers: nil,
+                    finished: false, finishState: .safe)
+        let bytes = try! Serializer.serialize(m).get()
+        let back = roundTrip(m)
+        XCTAssertEqual(back.status, 304)
+        XCTAssertEqual(back.body, [])
+    }
+
+    // 204 carries no body either.
+    func testStatus204WithContentLengthAccepted() {
+        var f = Fields()
+        f.append(name: "Content-Length", value: "10")
+        var m = response()
+        m = Message(kind: m.kind, method: nil, target: nil, status: 204,
+                    reason: "No Content", versionMajor: m.versionMajor, versionMinor: m.versionMinor,
+                    headers: f, body: [], trailers: nil,
+                    finished: false, finishState: .safe)
+        let bytes = try! Serializer.serialize(m).get()
+        let back = roundTrip(m)
+        XCTAssertEqual(back.status, 204)
+        XCTAssertEqual(back.body, [])
+    }
+
+    // A 1xx informational response carries no body.
+    func testStatus103WithContentLengthAccepted() {
+        var f = Fields()
+        f.append(name: "Content-Length", value: "10")
+        var m = response()
+        m = Message(kind: m.kind, method: nil, target: nil, status: 103,
+                    reason: "Early Hints", versionMajor: m.versionMajor, versionMinor: m.versionMinor,
+                    headers: f, body: [], trailers: nil,
+                    finished: false, finishState: .safe)
+        let bytes = try! Serializer.serialize(m).get()
+        let back = roundTrip(m)
+        XCTAssertEqual(back.status, 103)
+        XCTAssertEqual(back.body, [])
+    }
+
+    // A non-bodiless status still enforces Content-Length.
+    func testStatus200ContentLengthMismatchRefused() {
+        var f = Fields()
+        f.append(name: "Content-Length", value: "10")
+        var m = response()
+        m = Message(kind: m.kind, method: nil, target: nil, status: 200,
+                    reason: "OK", versionMajor: m.versionMajor, versionMinor: m.versionMinor,
+                    headers: f, body: Array("hi".utf8), trailers: nil,
+                    finished: false, finishState: .safe)
+        XCTAssertThrowsError(try Serializer.serialize(m).get())
+    }
 }

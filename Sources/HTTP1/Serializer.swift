@@ -80,23 +80,45 @@ public enum Serializer {
             guard isValidFieldValue(field.value) else { return .failure(.badFieldValue) }
         }
 
-        // Framing validation.
+        // Framing validation. Mirror the LLMachine's strict rules:
+        //  - duplicate Content-Length is an error (029);
+        //  - Content-Length together with Transfer-Encoding is an error (030, 147);
+        //  - an empty Transfer-Encoding value is an error (133, 254);
+        //  - multiple Transfer-Encoding headers are allowed (156); the body is
+        //    chunked when the last token of the last TE header is "chunked"
+        //    (155, 156).
         let clValues = message.headers.all("content-length")
         let teValues = message.headers.all("transfer-encoding")
-        if clValues.count > 1 || teValues.count > 1 {
+        if clValues.count > 1 {
             return .failure(.duplicateFraming)
         }
         if !clValues.isEmpty && !teValues.isEmpty {
             return .failure(.conflictingFraming)
         }
-        if let cl = clValues.first {
+        for te in teValues where te.isEmpty {
+            return .failure(.unsupportedTransferEncoding)
+        }
+        // Bodiless responses (1xx, 204, 304) carry no body; the strict parser
+        // skips the body and ignores Content-Length (LLMachine
+        // hAfterHeadersComplete). The serializer mirrors that: it accepts the
+        // message and emits no body.
+        let bodiless = message.kind == .response
+            && (message.status! / 100 == 1
+                || message.status! == 204
+                || message.status! == 304)
+        if let cl = clValues.first, !bodiless {
             guard let n = Int(cl), n == message.body.count else {
                 return .failure(.contentLengthMismatch)
             }
         }
-        if let te = teValues.first {
-            let normalized = te.lowercased().split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
-            guard normalized == ["chunked"] else {
+        // The body is chunked when the last token of the last Transfer-Encoding
+        // header is "chunked" (LLMachine flag 8). Any other last token (e.g.
+        // "identity") is not representable by this serializer.
+        if let te = teValues.last {
+            let tokens = te.lowercased().split(separator: ",").map {
+                $0.trimmingCharacters(in: .whitespaces)
+            }
+            guard let last = tokens.last, last == "chunked" else {
                 return .failure(.unsupportedTransferEncoding)
             }
         }
@@ -130,6 +152,12 @@ public enum Serializer {
         }
 
         // Body framing.
+        if bodiless {
+            // 1xx/204/304 carry no body; the strict parser skips it, so emit
+            // no framing header and no body.
+            out += Array("\r\n".utf8)
+            return .success(out)
+        }
         let useChunked = !trailers.isEmpty || teValues.first != nil
         if useChunked {
             out += Array("Transfer-Encoding: chunked\r\n".utf8)

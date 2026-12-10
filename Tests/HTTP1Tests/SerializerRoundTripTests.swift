@@ -48,6 +48,39 @@ final class SerializerRoundTripTests: XCTestCase {
         return nil
     }
 
+    /// Compare two messages whole: start line, version, every header and
+    /// trailer name+value in order (Content-Length and Transfer-Encoding may
+    /// differ), and the body.
+    private func assertSameMessage(_ a: Message, _ b: Message, _ id: String) {
+        XCTAssertEqual(a.kind, b.kind, "kind mismatch for \(id)")
+        XCTAssertEqual(a.versionMajor, b.versionMajor, "version major for \(id)")
+        XCTAssertEqual(a.versionMinor, b.versionMinor, "version minor for \(id)")
+        if a.kind == .request {
+            XCTAssertEqual(a.method, b.method, "method mismatch for \(id)")
+            XCTAssertEqual(a.target, b.target, "target mismatch for \(id)")
+        } else {
+            XCTAssertEqual(a.status, b.status, "status mismatch for \(id)")
+            XCTAssertEqual(a.reason, b.reason, "reason mismatch for \(id)")
+        }
+        func framing(_ f: Fields) -> [(String, String)] {
+            f.all.filter { $0.name.lowercased() != "content-length"
+                          && $0.name.lowercased() != "transfer-encoding" }
+                .map { ($0.name, $0.value) }
+        }
+        func sameFields(_ a: [(String, String)], _ b: [(String, String)], _ what: String) {
+            XCTAssertEqual(a.count, b.count, "\(what) count for \(id)")
+            for (i, x) in a.enumerated() {
+                XCTAssertEqual(x.0, b[i].0, "\(what) name[\(i)] for \(id)")
+                XCTAssertEqual(x.1, b[i].1, "\(what) value[\(i)] for \(id)")
+            }
+        }
+        sameFields(framing(a.headers), framing(b.headers), "headers")
+        XCTAssertEqual(a.body, b.body, "body mismatch for \(id)")
+        let ta = a.trailers?.all.map { ($0.name, $0.value) } ?? []
+        let tb = b.trailers?.all.map { ($0.name, $0.value) } ?? []
+        sameFields(ta, tb, "trailers")
+    }
+
     func testValidCasesRoundTrip() throws {
         let cases = try loadCases()
         var valid = 0
@@ -66,40 +99,45 @@ final class SerializerRoundTripTests: XCTestCase {
             // for this HTTP/1.1 serializer.
             let proto = extractProtocol(inputBytes)
             guard proto == "HTTP" else { continue }
-            let parser = MessageParser(type: type)
-            parser.accept(inputBytes)
-            parser.finish()
-            let message = parser.message()
 
-            // Skip cases that are pipelined (more than one message).
-            guard message.finished else { continue }
+            // Strict rules (all lenient flags off), unlimited limits: the
+            // conformance oracle. A case the strict parser rejects
+            // (lenient-only) is skipped.
+            let parser = MessageParser(type: type, options: ParserOptions())
+            parser.accept(inputBytes)
+            let finishState = parser.finish()
+            guard finishState != .error else { continue }
+
+            // Drain every completed message in order.
+            var msgs: [Message] = []
+            while let m = parser.nextMessage() { msgs.append(m) }
+            guard !msgs.isEmpty else { continue }
             valid += 1
 
-            let result = Serializer.serialize(message)
-            switch result {
-            case .success(let bytes):
-                let parser2 = MessageParser(type: type)
-                parser2.accept(bytes)
-                parser2.finish()
-                let m2 = parser2.message()
-                XCTAssertEqual(m2.body, message.body, "body mismatch for \(c.id)")
-                // Ignore framing headers the serializer drops/re-adds.
-                let names = m2.headers.all.map { $0.name.lowercased() }
-                    .filter { $0 != "content-length" && $0 != "transfer-encoding" }.sorted()
-                let origNames = message.headers.all.map { $0.name.lowercased() }
-                    .filter { $0 != "content-length" && $0 != "transfer-encoding" }.sorted()
-                XCTAssertEqual(names, origNames, "header names mismatch for \(c.id)")
-                if let tb = message.trailers {
-                    XCTAssertEqual(m2.trailers?.all.count ?? 0, tb.all.count,
-                                   "trailer count mismatch for \(c.id)")
+            // Serialize each message and concatenate.
+            var out: [UInt8] = []
+            var refused = false
+            for m in msgs {
+                switch Serializer.serialize(m) {
+                case .success(let bytes): out += bytes
+                case .failure(let err):
+                    print("REFUSED \(c.id): \(err)")
+                    refused = true
                 }
-                roundTripped += 1
-            case .failure:
-                // Serializer refuses some cases its stricter validation rejects
-                // (e.g. lenient targets the harness accepts); they don't count.
-                valid -= 1
-                continue
             }
+            if refused { valid -= 1; continue }
+
+            // Parse the concatenated output and compare the whole event list.
+            let parser2 = MessageParser(type: type, options: ParserOptions())
+            parser2.accept(out)
+            parser2.finish()
+            var msgs2: [Message] = []
+            while let m = parser2.nextMessage() { msgs2.append(m) }
+            XCTAssertEqual(msgs2.count, msgs.count, "message count for \(c.id)")
+            for (i, m) in msgs.enumerated() {
+                assertSameMessage(m, msgs2[i], "\(c.id)[\(i)]")
+            }
+            roundTripped += 1
         }
         XCTAssertEqual(roundTripped, valid, "not every valid case round-tripped")
         XCTAssertGreaterThan(roundTripped, 0)
