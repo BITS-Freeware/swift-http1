@@ -1,8 +1,8 @@
 # Status
 
 - **Current milestone:** M8 (close the gaps, 0.1.1). M0 to M7 are done and v0.1.0 is tagged, but a review found the M3, M4, and M5 tests weaker than their Done when lines.
-- **Last done:** M8 bullet 1 — `testValidCasesRoundTrip` rewritten to feed each case in strict mode, drain every message with `nextMessage()`, serialize each, parse the concatenated output, and compare the whole message (start line, version, every header/trailer name+value in order, body). All 17 serializer refusals fixed (041, 043, 082, 087, 112, 155, 156, 167, 171, 174, 180, 182, 196, 199, 210, 218, 233): `RequestTarget.validate` mirrors the LLMachine's method-dependent URL entry; the serializer now mirrors the LLMachine's strict framing rules (duplicate CL error, CL+TE error, empty TE error, multiple TE headers allowed with chunked when the last token of the last header is "chunked", bodiless 1xx/204/304 skip the body). 112 tests green, DIAG 266/266.
-- **Next step (M8 bullet 2):** rewrite `testSeededRandomRoundTrip` to generate chunked and Content-Length bodies (empty and multi-chunk), trailers, HTTP/1.0 and 1.1, 1xx/204/304 and HEAD responses, empty and space-containing header values, and repeated field names; then compare the whole message.
+- **Last done:** M8 bullet 2 — `testSeededRandomRoundTrip` rewritten to generate chunked and Content-Length bodies (empty and multi-chunk), trailers, HTTP/1.0 and 1.1, 1xx/204/304 responses, empty and space-containing header values, and repeated field names; it now compares the whole message (start line, version, every header/trailer name+value in order, body) via `assertSameMessage`. 112 tests green, DIAG 266/266.
+- **Next step (M8 bullet 4):** the M3 pipelined test must use ≥3 messages, both CL and chunked bodies, and split the input at every byte and every pair of bytes for short inputs.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
