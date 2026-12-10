@@ -1,223 +1,134 @@
 import Foundation
 
-/// Request-target validation (RFC 9112 §3.2).
+/// Request-target validation, aligned with the strict parser (LLMachine).
 ///
-/// The four forms:
-/// - origin-form: `absolute-path [ "?" query ]` (RFC 9112 §3.2.1)
-/// - absolute-form: `absolute-URI` (RFC 9112 §3.2.2)
-/// - authority-form: `uri-host ":" port`, CONNECT only (RFC 9112 §3.2.3)
-/// - asterisk-form: `"*"`, OPTIONS only (RFC 9112 §3.2.4)
+/// This mirrors the LLMachine's URL state machine exactly (decision 0007),
+/// so the serializer accepts every target the strict parser accepts and
+/// rejects every target it rejects.
 ///
-/// No whitespace is allowed in the request-target (RFC 9112 §3.2).
+/// The LLMachine has a method-dependent URL entry: `invokeIsEqualMethod`
+/// routes CONNECT to `urlEntryConnect` → `urlServer` (the authority state
+/// machine), and every other method to `urlEntryNormal` → `urlStart`.
+///
+///   - CONNECT: the whole target is validated as a server (authority-form).
+///     `urlServer` accepts `*`, `/`, `:`, `@`, `?` and the server byte set,
+///     so `example.com`, `a:b`, `a/b`, `a?b`, `a@b`, `*`, `/a` are all valid.
+///   - other methods: `urlStart` routes `*` → asterisk-form, `/` →
+///     origin-form, alpha → `urlSchema` (absolute-form, requires `://`).
+///     An alpha-first target without `://` (authority-form) is rejected.
+///
+/// The per-state byte acceptance matches the LLMachine lookup tables
+/// (`lookup_urlStart`, `lookup_urlSchema`, `lookup_urlPath`,
+/// `lookup_urlQuery`, `lookup_urlFragment`, `lookup_urlServer`).
 public enum RequestTarget {
     /// Validate a request-target for the given method.
     public static func validate(_ t: [UInt8], method: String) -> Bool {
         guard !t.isEmpty else { return false }
-        // No whitespace or control characters anywhere (RFC 9112 §3.2).
-        for b in t where b == 0x20 || b == 0x09 || Grammar.isCTL(b) {
-            return false
-        }
-        if t == [0x2A] {
-            return method == "OPTIONS"
-        }
+        // CONNECT enters urlServer directly (urlEntryConnect): the whole
+        // target is the authority, validated by the server byte set.
         if method == "CONNECT" {
-            return validateAuthorityForm(t)
+            return validateServer(t)
         }
-        if t[0] == 0x2F {
-            return validateOriginForm(t)
-        }
-        return validateAbsoluteForm(t)
-    }
-
-    // MARK: - origin-form
-
-    /// origin-form = absolute-path [ "?" query ] (RFC 9112 §3.2.1).
-    ///
-    /// absolute-path = 1*( "/" segment ) (RFC 9110 §4.1);
-    /// segment = *( unreserved / pct-encoded / sub-delims / ":" / "@" )
-    /// (RFC 3986 §3.3); query = *( pchar / "/" / "?" ) (RFC 3986 §3.4).
-    private static func validateOriginForm(_ t: [UInt8]) -> Bool {
-        guard t[0] == 0x2F else { return false }
-        var i = 1
-        var inQuery = false
-        while i < t.count {
-            let b = t[i]
-            if b == 0x25 {
-                guard Grammar.isPctEncoded(t, at: i) else { return false }
-                i += 3
-                continue
-            }
-            if b == 0x3F {
-                inQuery = true
-                i += 1
-                continue
-            }
-            let ok = inQuery
-                ? (isUnreserved(b) || isSubDelim(b) || b == 0x3A || b == 0x40 || b == 0x2F || b == 0x3F)
-                : (isUnreserved(b) || isSubDelim(b) || b == 0x3A || b == 0x40 || b == 0x2F)
-            guard ok else { return false }
-            i += 1
-        }
-        return true
-    }
-
-    // MARK: - absolute-form
-
-    /// absolute-form = absolute-URI (RFC 9112 §3.2.2).
-    ///
-    /// absolute-URI = scheme ":" hier-part [ "?" query ] (RFC 3986 §4.3).
-    /// Strict mode accepts the forms used in practice:
-    ///   scheme ":" "//" authority [ path-abempty ] [ "?" query ]
-    ///   scheme ":" "/" path-absolute [ "?" query ]
-    private static func validateAbsoluteForm(_ t: [UInt8]) -> Bool {
-        var i = 0
-        guard i < t.count, Grammar.isAlpha(t[i]) else { return false }
-        i += 1
-        while i < t.count {
-            let b = t[i]
-            if Grammar.isAlpha(b) || Grammar.isDigit(b) || b == 0x2B || b == 0x2D || b == 0x2E {
-                i += 1
-                continue
-            }
-            break
-        }
-        guard i < t.count, t[i] == 0x3A else { return false }
-        i += 1
-        guard i < t.count, t[i] == 0x2F else { return false }
-        i += 1
-        if i < t.count, t[i] == 0x2F {
-            // "//" authority path-abempty
-            i += 1
-            // authority = [ userinfo "@" ] host [ ":" port ] (RFC 3986 §3.2)
-            guard let end = authorityEnd(t, from: i) else { return false }
-            i = end
-            return validatePathAndQuery(t, from: i)
-        }
-        // "/" path-absolute
-        return validatePathAndQuery(t, from: i)
-    }
-
-    // MARK: - authority-form
-
-    /// authority-form = uri-host ":" port (RFC 9112 §3.2.3). The port is
-    /// mandatory.
-    private static func validateAuthorityForm(_ t: [UInt8]) -> Bool {
-        // If the host is an IP-literal (starts with '['), the separator is
-        // the first ':' after the ']'.
-        if t[0] == 0x5B {
-            guard let close = t.firstIndex(of: 0x5D) else { return false }
-            for b in t[1..<close] where !(Grammar.isDigit(b) || Grammar.isAlpha(b) || b == 0x3A || b == 0x2E || b == 0x2D) {
-                return false
-            }
-            var i = close + 1
-            guard i < t.count, t[i] == 0x3A else { return false }
-            i += 1
-            guard i < t.count, t[i...].allSatisfy(Grammar.isDigit) else { return false }
+        // All other methods enter urlStart (urlEntryNormal).
+        switch t[0] {
+        case 0x2A: // `*` → urlPath (asterisk-form), any method.
             return true
-        }
-        guard let at = t.lastIndex(of: 0x40) else {
-            return validateHostAndPort(t, portRequired: true)
-        }
-        // userinfo = *( unreserved / pct-encoded / sub-delims / ":" )
-        for b in t[..<at] where !(Grammar.isUnreserved(b) || Grammar.isSubDelim(b) || b == 0x3A || b == 0x25) {
+        case 0x2F: // `/` → urlPath (origin-form), any method.
+            return validatePath(t, from: 0)
+        default:
+            if Grammar.isAlpha(t[0]) {
+                // alpha → urlSchema (absolute-form), requires `://`.
+                return validateAbsolute(t)
+            }
+            // Any other first byte is rejected by urlStart (error94).
             return false
         }
-        return validateHostAndPort(Array(t[(at + 1)...]), portRequired: true)
     }
 
-    /// host [ ":" port ], where host is a reg-name or IPv4address
-    /// (RFC 3986 §3.2.2). When `portRequired` is true, the port must be
-    /// present (authority-form).
-    private static func validateHostAndPort(_ h: [UInt8], portRequired: Bool) -> Bool {
-        guard !h.isEmpty else { return false }
-        if let colon = h.lastIndex(of: 0x3A) {
-            let port = Array(h[(colon + 1)...])
-            guard !port.isEmpty, port.allSatisfy(Grammar.isDigit) else { return false }
-            return validateHost(Array(h[..<colon]))
-        }
-        guard !portRequired else { return false }
-        return validateHost(h)
-    }
+    // MARK: - origin-form / asterisk-form (urlPath → urlQuery → urlFragment)
 
-    private static func validateHost(_ h: [UInt8]) -> Bool {
-        guard !h.isEmpty else { return false }
-        for b in h {
-            guard Grammar.isUnreserved(b) || Grammar.isSubDelim(b) || b == 0x25 else {
-                return false
-            }
-        }
-        var i = 0
-        while i < h.count {
-            if h[i] == 0x25 {
-                guard Grammar.isPctEncoded(h, at: i) else { return false }
-                i += 3
-            } else {
-                i += 1
-            }
-        }
-        // If the host is all digits and dots, it must be a valid
-        // IPv4address (RFC 3986 §3.2.2): 1*3DIGIT 3*( "." 1*3DIGIT ).
-        if h.allSatisfy({ Grammar.isDigit($0) || $0 == 0x2E }) {
-            let octets = h.split(separator: 0x2E)
-            guard octets.count == 4 else { return false }
-            for o in octets {
-                guard o.count >= 1, o.count <= 3 else { return false }
-                guard let n = Int(String(decoding: o, as: UTF8.self)), n <= 255 else {
-                    return false
-                }
-            }
-        }
-        return true
-    }
-
-    // MARK: - Shared helpers
-
-    /// The index just past the authority in `t`, starting at `from`.
-    private static func authorityEnd(_ t: [UInt8], from: Int) -> Int? {
+    /// urlPath: stay on 0x21–0x7E except `#` (0x23) and `?` (0x3F), which
+    /// delimit into fragment/query; space (0x20) ends the URL; HTAB/FF
+    /// and DEL/high bytes are errors.
+    private static func validatePath(_ t: [UInt8], from: Int) -> Bool {
         var i = from
         while i < t.count {
             let b = t[i]
-            if b == 0x5B {
-                guard let close = t[i...].firstIndex(of: 0x5D) else { return nil }
-                i = close + 1
-                continue
-            }
-            if b == 0x2F || b == 0x3F {
-                return i
-            }
-            i += 1
-        }
-        return i
-    }
-
-    /// Validate a path-abempty / path-absolute and optional query, from
-    /// `from` to the end of `t`.
-    private static func validatePathAndQuery(_ t: [UInt8], from: Int) -> Bool {
-        var i = from
-        var inQuery = false
-        while i < t.count {
-            let b = t[i]
-            if b == 0x25 {
-                guard Grammar.isPctEncoded(t, at: i) else { return false }
-                i += 3
-                continue
-            }
-            if b == 0x3F {
-                inQuery = true
-                i += 1
-                continue
-            }
-            let ok = inQuery
-                ? (isUnreserved(b) || isSubDelim(b) || b == 0x3A || b == 0x40 || b == 0x2F || b == 0x3F)
-                : (isUnreserved(b) || isSubDelim(b) || b == 0x3A || b == 0x40 || b == 0x2F)
-            guard ok else { return false }
+            if b == 0x23 { return validateFragment(t, from: i + 1) }
+            if b == 0x3F { return validateQuery(t, from: i + 1) }
+            if b == 0x20 { return true } // space ends the URL
+            if b < 0x21 || b > 0x7E { return false }
             i += 1
         }
         return true
     }
 
-    // MARK: - URI character classes (RFC 3986, adopted by RFC 9110 §4.1)
+    /// urlQuery: stay on 0x20–0x7E (including space); `?` (0x3F) delimits
+    /// into fragment; CR/LF end the URL.
+    private static func validateQuery(_ t: [UInt8], from: Int) -> Bool {
+        var i = from
+        while i < t.count {
+            let b = t[i]
+            if b == 0x3F { return validateFragment(t, from: i + 1) }
+            if b < 0x20 || b > 0x7E { return false }
+            i += 1
+        }
+        return true
+    }
 
-    private static func isUnreserved(_ b: UInt8) -> Bool { Grammar.isUnreserved(b) }
-    private static func isSubDelim(_ b: UInt8) -> Bool { Grammar.isSubDelim(b) }
+    /// urlFragment: stay on 0x20–0x7E (including space); CR/LF end the URL.
+    private static func validateFragment(_ t: [UInt8], from: Int) -> Bool {
+        var i = from
+        while i < t.count {
+            let b = t[i]
+            if b < 0x20 || b > 0x7E { return false }
+            i += 1
+        }
+        return true
+    }
+
+    // MARK: - absolute-form (urlSchema → urlSchemaDelim → urlServer)
+
+    /// urlSchema: 1+ alpha, then `:` (urlSchemaDelim), then `//`
+    /// (urlSchemaDelim1), then the server (authority) part.
+    private static func validateAbsolute(_ t: [UInt8]) -> Bool {
+        var i = 1
+        while i < t.count, Grammar.isAlpha(t[i]) { i += 1 }
+        guard i < t.count, t[i] == 0x3A else { return false } // `:`
+        i += 1
+        guard i < t.count, t[i] == 0x2F else { return false } // first `/`
+        i += 1
+        guard i < t.count, t[i] == 0x2F else { return false } // second `/`
+        i += 1
+        return validateServer(t, from: i)
+    }
+
+    // MARK: - authority-form (urlServer → urlServerWithAt → urlPath/Query)
+
+    /// urlServer / urlServerWithAt: the host part. Stay on the server
+    /// byte set; `/` (0x2F) delimits into path, `?` (0x3F) into query,
+    /// `@` (0x40) into serverWithAt (userinfo). Rejected: `"`, `#`, `<`,
+    /// `>`, backslash, backtick, DEL, high bytes.
+    private static func validateServer(_ t: [UInt8], from: Int = 0) -> Bool {
+        var i = from
+        while i < t.count {
+            let b = t[i]
+            if b == 0x2F { return validatePath(t, from: i + 1) }
+            if b == 0x3F { return validateQuery(t, from: i + 1) }
+            if b == 0x40 { i += 1; continue } // userinfo `@`
+            if !isServerByte(b) { return false }
+            i += 1
+        }
+        return true
+    }
+
+    /// The urlServer stay set: `! $ % & ' ( ) * + , - . 0-9 : ; = A-Z [ ] _ a-z ~`.
+    private static func isServerByte(_ b: UInt8) -> Bool {
+        switch b {
+        case 0x21, 0x24...0x3B, 0x3D, 0x41...0x5A, 0x5B, 0x5D, 0x5F, 0x61...0x7A, 0x7E:
+            return true
+        default:
+            return false
+        }
+    }
 }

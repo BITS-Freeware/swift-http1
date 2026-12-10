@@ -81,7 +81,17 @@ final class StartLineTests: XCTestCase {
     // MARK: - RFC 9112 §3.2 request-target
 
     func test_9112_3_2_1_origin_form_valid() {
-        for t in ["/", "/a", "/a/b", "/a/b?c=d", "/a/b?c=d&e=f", "/a%20b", "/a/b:c@d"] {
+        // The strict parser accepts any printable byte (0x21–0x7E) in the
+        // origin-form path/query/fragment, so non-pchar bytes like `"`, `|`,
+        // `#` and incomplete pct-encodings are accepted (decision 0007).
+        for t in [
+            "/", "/a", "/a/b", "/a/b?c=d", "/a/b?c=d&e=f", "/a%20b", "/a/b:c@d",
+            "/a\"b", "/a|b", "/a%2", "/a%2g",
+            "/post_identity_body_world?q=search#hey",
+            "/with_\"lovely\"_quotes?foo=\\\"bar\\\"",
+            "/test.cgi?query=|",
+            "/forums/1/topics/2375?page=1#posts-17408",
+        ] {
             let r = StartLine.parseRequest(req("GET \(t) HTTP/1.1\r\n"))
             guard case .success(let line) = r else {
                 return XCTFail("expected success for \(t), got \(r)")
@@ -96,11 +106,11 @@ final class StartLineTests: XCTestCase {
         XCTAssertEqual(reqErr(StartLine.parseRequest(req("GET  HTTP/1.1\r\n"))), .badSeparator)
         XCTAssertEqual(reqErr(StartLine.parseRequest(req("GET /a b HTTP/1.1\r\n"))), .badSeparator)
         XCTAssertEqual(reqErr(StartLine.parseRequest(req("GET /a?b c HTTP/1.1\r\n"))), .badSeparator)
-        // Non-space invalid pchar / incomplete pct-encoding: badTarget.
-        for t in ["/a\tb", "/a\"b", "/a|b", "/a%2", "/a%2g"] {
-            XCTAssertEqual(reqErr(StartLine.parseRequest(req("GET \(t) HTTP/1.1\r\n"))), .badTarget,
-                           "expected badTarget for \(t)")
-        }
+        // HTAB (0x09) is not a printable byte, so the strict parser rejects
+        // it and target validation fails. (The other former cases — `"`, `|`,
+        // incomplete pct-encoding — are now accepted, matching the parser;
+        // see test_9112_3_2_1_origin_form_valid, decision 0007.)
+        XCTAssertEqual(reqErr(StartLine.parseRequest(req("GET /a\tb HTTP/1.1\r\n"))), .badTarget)
     }
 
     func test_9112_3_2_2_absolute_form_valid() {
@@ -110,6 +120,10 @@ final class StartLineTests: XCTestCase {
             "https://example.com:8001/a?b=c",
             "http://user:pass@example.com/a",
             "http://[::1]/a",
+            // Non-pchar bytes and incomplete pct-encodings are accepted in
+            // the path, matching the strict parser (decision 0007).
+            "http://example.com/a\"b",
+            "http://example.com/a%2",
         ] {
             let r = StartLine.parseRequest(req("GET \(t) HTTP/1.1\r\n"))
             guard case .success(let line) = r else {
@@ -124,12 +138,10 @@ final class StartLineTests: XCTestCase {
         // so the error is badSeparator, not badTarget.
         XCTAssertEqual(reqErr(StartLine.parseRequest(req("GET http://example.com/a b HTTP/1.1\r\n"))), .badSeparator)
         XCTAssertEqual(reqErr(StartLine.parseRequest(req("GET ht tp://example.com HTTP/1.1\r\n"))), .badSeparator)
-        // No slash after the scheme: not a valid absolute-URI.
+        // No `//` after the scheme: not a valid absolute-form.
         XCTAssertEqual(reqErr(StartLine.parseRequest(req("GET http:example.com HTTP/1.1\r\n"))), .badTarget)
-        // Quote is not a pchar.
-        XCTAssertEqual(reqErr(StartLine.parseRequest(req("GET http://example.com/a\"b HTTP/1.1\r\n"))), .badTarget)
-        // Incomplete pct-encoded sequence.
-        XCTAssertEqual(reqErr(StartLine.parseRequest(req("GET http://example.com/a%2 HTTP/1.1\r\n"))), .badTarget)
+        // A digit in the scheme is rejected (scheme is alpha-only).
+        XCTAssertEqual(reqErr(StartLine.parseRequest(req("GET a1://b HTTP/1.1\r\n"))), .badTarget)
     }
 
     func test_9112_3_2_3_authority_form_connect_only() {
@@ -144,28 +156,47 @@ final class StartLineTests: XCTestCase {
         XCTAssertEqual(reqErr(StartLine.parseRequest(req("GET example.com:443 HTTP/1.1\r\n"))), .badTarget)
     }
 
-    func test_9112_3_2_3_authority_form_invalid() {
-        XCTAssertEqual(reqErr(StartLine.parseRequest(req("CONNECT example.com: HTTP/1.1\r\n"))), .badTarget)
-        XCTAssertEqual(reqErr(StartLine.parseRequest(req("CONNECT example.com:44x HTTP/1.1\r\n"))), .badTarget)
-        // IPv4address is a valid uri-host (RFC 3986 §3.2.2).
-        let ok = StartLine.parseRequest(req("CONNECT 1.2.3.4:80 HTTP/1.1\r\n"))
-        guard case .success(let line) = ok else {
-            return XCTFail("expected success, got \(ok)")
+    func test_9112_3_2_3_authority_form_valid() {
+        // The strict parser does not validate the port numerically or the
+        // IPv4 octet range — it only checks the server byte set (decision
+        // 0007). So a trailing colon, a non-numeric port, and an
+        // out-of-range octet are all accepted.
+        for t in [
+            "example.com",
+            "example.com:443",
+            "example.com:",
+            "example.com:44x",
+            "1.2.3.4:80",
+            "999.1.2.3:80",
+            "[::1]",
+            "[::1]:443",
+        ] {
+            let r = StartLine.parseRequest(req("CONNECT \(t) HTTP/1.1\r\n"))
+            guard case .success(let line) = r else {
+                return XCTFail("expected success for \(t), got \(r)")
+            }
+            XCTAssertEqual(line.target, t)
         }
-        XCTAssertEqual(line.target, "1.2.3.4:80")
-        // An out-of-range IPv4 octet is rejected.
-        XCTAssertEqual(reqErr(StartLine.parseRequest(req("CONNECT 999.1.2.3:80 HTTP/1.1\r\n"))), .badTarget)
     }
 
-    func test_9112_3_2_4_asterisk_form_options_only() {
-        let r = StartLine.parseRequest(req("OPTIONS * HTTP/1.1\r\n"))
-        guard case .success(let line) = r else {
-            return XCTFail("expected success, got \(r)")
+    func test_9112_3_2_3_authority_form_invalid() {
+        // Bytes outside the urlServer set are rejected: `"`, `|`, `#`, HTAB.
+        for t in ["a\"b:80", "a|b:80", "a#b:80", "a\tb:80"] {
+            XCTAssertEqual(reqErr(StartLine.parseRequest(req("CONNECT \(t) HTTP/1.1\r\n"))), .badTarget,
+                           "expected badTarget for \(t)")
         }
-        XCTAssertEqual(line.target, "*")
-        // Asterisk-form with any other method is rejected.
-        XCTAssertEqual(reqErr(StartLine.parseRequest(req("GET * HTTP/1.1\r\n"))), .badTarget)
-        XCTAssertEqual(reqErr(StartLine.parseRequest(req("POST * HTTP/1.1\r\n"))), .badTarget)
+    }
+
+    func test_9112_3_2_4_asterisk_form_any_method() {
+        // The strict parser accepts asterisk-form for any method (decision
+        // 0007), not just OPTIONS.
+        for m in ["OPTIONS", "GET", "POST", "M-SEARCH"] {
+            let r = StartLine.parseRequest(req("\(m) * HTTP/1.1\r\n"))
+            guard case .success(let line) = r else {
+                return XCTFail("expected success for \(m) *, got \(r)")
+            }
+            XCTAssertEqual(line.target, "*")
+        }
     }
 
     func test_9112_3_2_no_whitespace_in_target() {
