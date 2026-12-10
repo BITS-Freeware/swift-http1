@@ -1,15 +1,16 @@
 # Status
 
-- **Current milestone:** M7 (Docs + v0.1.0) — done. Tag v0.1.0 pushed; CI green.
+- **Current milestone:** M8 (close the gaps, 0.1.1). M0 to M7 are done and v0.1.0 is tagged, but a review found the M3, M4, and M5 tests weaker than their Done when lines.
 - **Last done:** M7 — README rewritten (test-verified), CHANGELOG.md added, version 0.1.0, tag v0.1.0 pushed, 99 tests green, DIAG 266/266.
-- **Next step:** none — M7 done. CI green on the tag.
+- **Next step:** M8, first bullet: rewrite `testValidCasesRoundTrip` to compare whole messages, then fix the serializer refusals it shows.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
 
-- Move the repository to BITS-Freeware (needs Mahler's approval).
+- Nothing until M8 is done (the move to BITS-Freeware waits for v0.1.1).
 
 ## Log
+- 2026-12-10: M8 added after a review of 0.1.0 against the M3, M4, and M5 Done when lines.
 - 2026-12-08: M7 — README rewritten (test-verified examples via ReadmeTests), CHANGELOG.md added, HTTP1.version bumped to 0.1.0, 99 tests green, DIAG 266/266
 - 2026-12-08: M6 — benchmark executable + docs/PERF.md; 91 tests green, DIAG 266/266, quick bench in check.sh
 - 2026-12-08: M5 — Limits struct + ParserOptions.strict + LimitChecker wired into MessageParser; 12 smuggling tests + 5k fuzz test added; 91 tests green, DIAG 266/266
