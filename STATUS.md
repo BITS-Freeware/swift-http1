@@ -1,8 +1,8 @@
 # Status
 
 - **Current milestone:** M8 (close the gaps, 0.1.1). M0 to M7 are done and v0.1.0 is tagged, but a review found the M3, M4, and M5 tests weaker than their Done when lines.
-- **Last done:** M8 bullet 2 — `testSeededRandomRoundTrip` rewritten to generate chunked and Content-Length bodies (empty and multi-chunk), trailers, HTTP/1.0 and 1.1, 1xx/204/304 responses, empty and space-containing header values, and repeated field names; it now compares the whole message (start line, version, every header/trailer name+value in order, body) via `assertSameMessage`. 112 tests green, DIAG 266/266.
-- **Next step (M8 bullet 4):** the M3 pipelined test must use ≥3 messages, both CL and chunked bodies, and split the input at every byte and every pair of bytes for short inputs.
+- **Last done:** M8 bullet 4 — `PipelinedSplitTests` now has pipelines of three messages with Content-Length and chunked bodies, for requests and responses, split at every byte and every pair of positions; each verifies every message (target or status, body) in order and that no extra message is returned. 116 tests green, DIAG 266/266.
+- **Next step (M8 bullet 5):** `docs/SECURITY.md` — add obfuscated `Transfer-Encoding` values (`xchunked`, `chunked, identity`, `chunked` not last in a request, a space before the colon, tabs, duplicated headers), `Content-Length` values with a sign, inner spaces, or a list (`10, 10`), and give each pattern its test name in the file.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
