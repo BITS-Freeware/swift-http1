@@ -1,15 +1,16 @@
 # Status
 
-- **Current milestone:** M8 (close the gaps, 0.1.1). All five bullets are done; the only remaining "Done when" item is pushing tag `v0.1.1` on a commit whose CI is green on both platforms.
-- **Last done:** M8 bullet 5 — `docs/SECURITY.md` lists each smuggling pattern with its test name; `SmugglingTests` covers `Content-Length` values with a sign/inner space/list and `Transfer-Encoding` values with an unknown token, `chunked` not last, a space/tab before the colon, and duplicated headers (valid forms accepted). 129 tests green, DIAG 266/266. Version bumped to 0.1.1, CHANGELOG 0.1.1 entry added.
-- **Next step:** wait for CI green on `912468f` (Bump version to 0.1.1), then push tag `v0.1.1` on that commit, then list "Move to BITS-Freeware" under Needs the Maintainer.
-- **Blocked on:** CI on `912468f` (running).
+- **Current milestone:** M8 (close the gaps, 0.1.1) — DONE. All five bullets hold, `scripts/check.sh` and CI pass, `CHANGELOG.md` has a 0.1.1 entry, and tag `v0.1.1` is pushed on `912468f` (CI green on both platforms).
+- **Last done:** pushed tag `v0.1.1` on `912468f` (Bump version to 0.1.1 and add CHANGELOG entry), whose CI is green. M8 is complete.
+- **Next step:** none — M8 is done. Awaiting the maintainer's call on moving the repository to BITS-Freeware.
+- **Blocked on:** nothing.
 
 ## Needs the Maintainer
 
-- Nothing until M8 is done (the move to BITS-Freeware waits for v0.1.1).
+- Move the repository to BITS-Freeware (the v0.1.1 tag is pushed; the move is a maintainer action).
 
 ## Log
+- 2026-12-10: M8 done — tag `v0.1.1` pushed on `912468f` (CI green); 129 tests green, DIAG 266/266; "Move to BITS-Freeware" listed under Needs the Maintainer.
 - 2026-12-10: M8 bullet 5 — SECURITY.md lists each smuggling pattern with its test name; SmugglingTests covers CL sign/inner-space/list and TE unknown-token/chunked-not-last/space-or-tab-before-colon/duplicated; 129 tests green, DIAG 266/266, pushed a0e1b70.
 - 2026-12-10: M8 bullet 4 — PipelinedSplitTests pipelines of three (CL + chunked, requests + responses) split at every byte and every pair of positions; 116 tests green, DIAG 266/266, pushed b6dc488.
 - 2026-12-10: M8 bullet 2 — testSeededRandomRoundTrip generates chunked/CL bodies, trailers, 1.0/1.1, 1xx/204/304, empty/space values, repeated names; compares whole message; 112 green, pushed e04b850.
