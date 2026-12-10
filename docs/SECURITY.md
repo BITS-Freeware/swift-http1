@@ -26,15 +26,43 @@ Pass `ParserOptions(limits: yourCustomLimits)` to override any of these.
 Each pattern below is covered by `Tests/HTTP1Tests/SmugglingTests.swift` and
 tested against `ParserOptions.strict`.
 
-- Duplicate `Content-Length` — rejected by llhttp.
-- `Content-Length` combined with `Transfer-Encoding` (CL+TE) — rejected.
-- Duplicate `Transfer-Encoding` — rejected.
-- `Transfer-Encoding` followed by `Content-Length` (TE+CL) — rejected.
-- Obs-fold (header line continuation) — rejected.
-- Bare LF or bare CR in place of CRLF — rejected.
-- Chunk-size overflow — rejected.
-- Empty request line — rejected.
-- Header without a colon — rejected.
+- Duplicate `Content-Length` — rejected by llhttp. (`testDuplicateContentLength`)
+- `Content-Length` combined with `Transfer-Encoding` (CL+TE) — rejected. (`testContentLengthAndTransferEncoding`)
+- Duplicate `Transfer-Encoding` — rejected. (`testDuplicateTransferEncoding`)
+- `Transfer-Encoding` followed by `Content-Length` (TE+CL) — rejected. (`testTransferEncodingThenContentLength`)
+- Obs-fold (header line continuation) — rejected. (`testObsFoldRejected`)
+- Bare LF or bare CR in place of CRLF — rejected. (`testBareLfRejected`, `testBareCrRejected`)
+- Chunk-size overflow — rejected. (`testChunkSizeOverflow`)
+- Empty request line — rejected. (`testEmptyRequestLine`)
+- Header without a colon — rejected. (`testHeaderWithoutColon`)
+
+### `Content-Length` value smuggling
+
+A `Content-Length` value must be a single non-negative integer. Anything else
+is rejected:
+
+- A sign (`+5`, `-5`) — rejected. (`testContentLengthWithSign`)
+- An inner space (`1 0`) — rejected. (`testContentLengthWithInnerSpace`)
+- A list (`10, 10`) — rejected. (`testContentLengthList`)
+- A plain integer is the only accepted form. (`testContentLengthPlainIntegerAccepted`)
+
+### `Transfer-Encoding` value smuggling
+
+A `Transfer-Encoding` value must be a list of known tokens with `chunked`
+last. Anything else is rejected:
+
+- An unknown token (`xchunked`) — rejected. (`testTransferEncodingUnknownToken`)
+- `chunked, identity` (chunked not last) — rejected. (`testTransferEncodingChunkedIdentity`)
+- `chunked, gzip` (chunked not last) — rejected. (`testTransferEncodingChunkedNotLast`)
+- A space before the colon — rejected. (`testTransferEncodingSpaceBeforeColon`)
+- A tab before the colon — rejected. (`testTransferEncodingTabBeforeColon`)
+- Duplicated `Transfer-Encoding` headers — rejected. (`testTransferEncodingDuplicatedHeaders`)
+
+Valid forms that must be accepted:
+
+- `identity, chunked` (chunked last). (`testTransferEncodingIdentityChunkedAccepted`)
+- OWS around the value (a leading tab). (`testTransferEncodingTabInValueAccepted`)
+- `gzip` then `chunked` (chunked last). (`testTransferEncodingGzipChunkedAccepted`)
 
 ## Fuzz testing
 
