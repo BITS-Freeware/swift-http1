@@ -121,8 +121,11 @@ public final class MessageParser {
     public var upgraded: Bool { upgradeOffset != nil }
 
     public func finish() -> FinishState {
+        // `finishState` is the stream state (safe / unsafe / error). It is
+        // kept separate from `finished`, which means "this message completed"
+        // (set when the machine emits `.messageComplete`). A stream can end
+        // mid-body (`.unsafe`) while the last message has not completed.
         finishState = machine.finish()
-        finished = true
         return finishState
     }
 

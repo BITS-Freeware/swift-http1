@@ -136,3 +136,52 @@ final class PipelinedSplitTests: XCTestCase {
         }
     }
 }
+
+/// `Message.finished` means "this message completed"; the stream state
+/// (`finishState`) is separate. A stream can end mid-body (`.unsafe`) while
+/// the last message has not completed.
+final class MessageFinishedTests: XCTestCase {
+    func testCompleteMessageFinishedTrue() {
+        let p = MessageParser(type: .request)
+        p.accept(Array("GET /a HTTP/1.1\r\nHost: x\r\n\r\n".utf8))
+        let fs = p.finish()
+        let m = p.message()
+        XCTAssertTrue(m.finished)
+        XCTAssertEqual(fs, .safe)
+    }
+
+    func testIncompleteMessageFinishedFalse() {
+        // Content-Length says 100 but only 3 body bytes are present.
+        let p = MessageParser(type: .request)
+        p.accept(Array("POST /a HTTP/1.1\r\nHost: x\r\nContent-Length: 100\r\n\r\nabc".utf8))
+        let fs = p.finish()
+        let m = p.message()
+        XCTAssertFalse(m.finished, "a message that stopped mid-body must not be finished")
+        XCTAssertEqual(fs, .unsafe, "the stream state is separate from finished")
+    }
+
+    func testNextMessageSkipsIncompleteLastMessage() {
+        // Two completed messages then a third that is cut off mid-body.
+        let s = "GET /a HTTP/1.1\r\nHost: x\r\n\r\nGET /b HTTP/1.1\r\nHost: x\r\n\r\nPOST /c HTTP/1.1\r\nHost: x\r\nContent-Length: 5\r\n\r\nab"
+        let p = MessageParser(type: .request)
+        p.accept(Array(s.utf8))
+        _ = p.finish()
+        XCTAssertEqual(p.nextMessage()?.target, "/a")
+        XCTAssertEqual(p.nextMessage()?.target, "/b")
+        XCTAssertNil(p.nextMessage(), "the incomplete third message must not be returned")
+    }
+
+    func testPipelinedCompletedMessagesAllFinished() {
+        let s = "GET /a HTTP/1.1\r\nHost: x\r\n\r\nGET /b HTTP/1.1\r\nHost: x\r\n\r\n"
+        let p = MessageParser(type: .request)
+        p.accept(Array(s.utf8))
+        _ = p.finish()
+        let first = p.nextMessage()
+        let second = p.nextMessage()
+        XCTAssertEqual(first?.target, "/a")
+        XCTAssertEqual(second?.target, "/b")
+        XCTAssertTrue(first?.finished ?? false)
+        XCTAssertTrue(second?.finished ?? false)
+        XCTAssertNil(p.nextMessage())
+    }
+}
