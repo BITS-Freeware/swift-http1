@@ -90,6 +90,6 @@ final class ReadmeTests: XCTestCase {
     }
 
     func testVersionBumped() {
-        XCTAssertEqual(HTTP1.version, "0.1.0")
+        XCTAssertEqual(HTTP1.version, "0.1.1")
     }
 }

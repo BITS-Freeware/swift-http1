@@ -4,5 +4,5 @@
 ///
 public enum HTTP1 {
     /// The library version.
-    public static let version = "0.1.0"
+    public static let version = "0.1.1"
 }

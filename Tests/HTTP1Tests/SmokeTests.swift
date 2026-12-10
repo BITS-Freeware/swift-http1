@@ -3,6 +3,6 @@ import XCTest
 
 final class SmokeTests: XCTestCase {
     func testSmoke() {
-        XCTAssertEqual(HTTP1.version, "0.1.0")
+        XCTAssertEqual(HTTP1.version, "0.1.1")
     }
 }
